@@ -349,7 +349,7 @@ const books3=w=>`<svg viewBox="0 0 220 170" width="${w}" aria-hidden="true"><g t
 const floor='background:#c9a274;background-image:repeating-linear-gradient(0deg,transparent 0 38px,#b48d5f 38px 40px)';
 const ski=$('#ski'),hero=document.querySelector('header.hero');
 const bub=$('#bub'),sho=$('#shoong');
-if(ski&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let tk=false;const T0=.08;const mv=()=>{tk=false;const h=hero.offsetHeight,p=Math.min(1,Math.max(0,scrollY/(h*.8))),sw=ski.offsetWidth,base=sw*.28,span=innerWidth*1.2+sw*.3;let x=base,y=0,rot=0,r=0;
+if(ski&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let tk=false;const T0=.22;const mv=()=>{tk=false;const h=hero.offsetHeight,p=Math.min(1,Math.max(0,scrollY/(h*.8))),sw=ski.offsetWidth,base=sw*.28,span=innerWidth*1.2+sw*.3;let x=base,y=0,rot=0,r=0;
 if(p<.15){rot=15*(p/.15)}else{r=(p-.15)/.85;rot=15-15*r;x=base-r*span;y=r*90}
 bub.classList.toggle('on',p>.03&&r<T0);
 const rl=Math.max(T0,r-.07),sx=ski.offsetLeft+base-rl*span+sw*.8,sy=ski.offsetTop+rl*90+ski.offsetHeight*.28;
@@ -365,7 +365,7 @@ const start=scrollY+dR.top-innerHeight*.92,end=Math.max(start+1,start+(document.
 let p=still?1:Math.min(1,Math.max(0,(scrollY-start)/(end-start)));const stop=mR.left-sr.left-sw*1.12;const cx=-sw*.6+p*(stop+sw*.6)+sw*.5;
 const u=Math.min(1199,Math.max(1,cx/sx)),y=yAt(u),y2=yAt(Math.min(1199,u+8)),ang=Math.atan2((y2-y)*sy,8*sx)*180/Math.PI;
 sl.style.transform=`translate3d(${(cx-sw*.5).toFixed(1)}px,${(dTop+y*sy-sh*.9).toFixed(1)}px,0) rotate(${ang.toFixed(1)}deg)`;
-sl.querySelector('.sb').style.transform=`rotate(${(-ang).toFixed(1)}deg)`;rr.setAttribute('width',Math.max(0,(cx-sw*.4)/sx).toFixed(1));sl.classList.toggle('talk',p>.9)};
+sl.querySelector('.sb').style.transform=`rotate(${(-ang).toFixed(1)}deg)`;rr.setAttribute('width',Math.max(0,(cx-sw*.4)/sx).toFixed(1));sl.classList.add('talk')};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(mv)}},{passive:true});addEventListener('resize',mv);addEventListener('load',mv);mv()}}
 const book=(c1,c2,t)=>`<svg viewBox="0 0 90 120" width="${t}" aria-hidden="true"><rect x="4" y="4" width="82" height="112" rx="6" fill="${c1}"/><rect x="4" y="4" width="10" height="112" rx="4" fill="#0002"/><circle cx="50" cy="52" r="22" fill="${c2}"/><rect x="24" y="86" width="52" height="7" rx="3" fill="#fff9"/><rect x="32" y="98" width="36" height="5" rx="2" fill="#fff7"/></svg>`;
 const S=[
