@@ -47,11 +47,11 @@ h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:10px}h3{font-size:21px}
 .meta{font-size:14px;color:#b8cdea!important}
 .ski{position:relative;width:min(400px,100%);justify-self:center;will-change:transform;z-index:2;transform-origin:90% 96%}
 .ski .cut{width:100%;display:block;filter:drop-shadow(0 14px 16px rgba(0,0,0,.25))}
-.bubble{position:absolute;left:30%;top:-34px;white-space:nowrap;opacity:0;transform:scale(.6);transform-origin:70% 100%;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);z-index:3;background:#fff;color:#1f5fb0;font-family:Jua,"Noto Sans KR",sans-serif;font-size:22px;padding:8px 16px;border-radius:18px;box-shadow:0 6px 16px -6px #0006;}
+.bubble{position:absolute;left:30%;top:-34px;white-space:nowrap;opacity:0;transform-origin:70% 100%;z-index:3;background:#fff;color:#1f5fb0;font-family:Jua,"Noto Sans KR",sans-serif;font-size:22px;padding:8px 16px;border-radius:18px;box-shadow:0 6px 16px -6px #0006;}
 .bubble.on{opacity:1;transform:none}
 .shoong{position:absolute;left:0;top:0;z-index:1;background:#fff;color:#1f5fb0;font-family:Jua,"Noto Sans KR",sans-serif;font-size:24px;padding:8px 16px;border-radius:18px;box-shadow:0 6px 16px -6px #0006;opacity:0;pointer-events:none;will-change:opacity,transform}
 .shoong::after{content:"";position:absolute;left:14px;bottom:-9px;border:9px solid transparent;border-top-color:#fff;border-bottom:0;transform:skewX(25deg)}
-.bubble.on.pop span{animation:pop2 .3s cubic-bezier(.3,1.6,.5,1),bob 1.6s .3s ease-in-out infinite}
+
 @keyframes pop2{0%{transform:scale(.7)}100%{transform:scale(1)}}
 .bubble span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
 .swoosh{position:absolute;right:-4%;top:30%;font-family:Jua,"Noto Sans KR",sans-serif;font-size:44px;color:#ffd34d;transform:rotate(-12deg);opacity:0;text-shadow:0 3px 0 #17457f;pointer-events:none}
@@ -297,7 +297,7 @@ th{font-size:14px;color:var(--mute);font-weight:500}td:first-child{font-weight:7
 .ask input{width:22px;height:22px;margin-top:3px;accent-color:var(--blue)}
 .ask span{color:var(--mute);font-size:15px;display:block}
 .prog{margin:14px 0 0;font-weight:700;color:var(--hl)}
-footer{background:#e6eef8;color:#53627a;font-size:14px;min-height:34vh}footer p{margin:4px 0}
+footer{background:#e6eef8;color:#53627a;font-size:14px;min-height:52vh}footer p{margin:4px 0}
 </style>
 <section class="band alt">
   <div class="wrap">
@@ -316,7 +316,7 @@ footer{background:#e6eef8;color:#53627a;font-size:14px;min-height:34vh}footer p{
 .sled img{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
 .sled .sb{position:absolute;right:62%;bottom:88%;background:#fff;color:#1f5fb0;font-family:Jua,"Noto Sans KR",sans-serif;font-size:16px;white-space:nowrap;padding:6px 12px;border-radius:14px;box-shadow:0 6px 14px -6px #0006;opacity:0;transition:opacity .25s}
 .sled .sb::after{content:"";position:absolute;right:14px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
-.sled.talk .sb{opacity:1}
+.sled.talk .sb{opacity:1}.sled .sb{transition:none}
 .track{fill:none;stroke:#b9cce4;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:6 5}
 .close .wrap{position:relative;z-index:2}
 .close h2{font-size:clamp(28px,3.8vw,42px);margin-bottom:14px}
@@ -349,11 +349,11 @@ const books3=w=>`<svg viewBox="0 0 220 170" width="${w}" aria-hidden="true"><g t
 const floor='background:#c9a274;background-image:repeating-linear-gradient(0deg,transparent 0 38px,#b48d5f 38px 40px)';
 const ski=$('#ski'),hero=document.querySelector('header.hero');
 const bub=$('#bub'),sho=$('#shoong');
-if(ski&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let tk=false;const T0=.38;const mv=()=>{tk=false;const h=hero.offsetHeight,p=Math.min(1,Math.max(0,scrollY/(h*.8))),sw=ski.offsetWidth,base=sw*.28,span=innerWidth*1.2+sw*.3;let x=base,y=0,rot=0,r=0;
+if(ski&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let tk=false;const T0=.08;const mv=()=>{tk=false;const h=hero.offsetHeight,p=Math.min(1,Math.max(0,scrollY/(h*.8))),sw=ski.offsetWidth,base=sw*.28,span=innerWidth*1.2+sw*.3;let x=base,y=0,rot=0,r=0;
 if(p<.15){rot=15*(p/.15)}else{r=(p-.15)/.85;rot=15-15*r;x=base-r*span;y=r*90}
-bub.classList.toggle('on',p>.03&&r<.1);
+bub.classList.toggle('on',p>.03&&r<T0);
 const rl=Math.max(T0,r-.07),sx=ski.offsetLeft+base-rl*span+sw*.8,sy=ski.offsetTop+rl*90+ski.offsetHeight*.28;
-sho.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) scale(${r<T0?.7:Math.min(1,.7+(r-T0)*6).toFixed(2)})`;
+sho.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) `;
 sho.style.opacity=r<T0?0:1;
 ski.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg)`};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(mv)}},{passive:true});addEventListener('resize',mv);mv()}else if(bub){bub.classList.add('on')}
 {const sec=document.querySelector('.close'),dr=$('#drift'),rid=$('#ridge'),sl=$('#sled'),rr=$('#trkr'),sm=document.querySelector('.snowman');
@@ -361,7 +361,7 @@ if(sec&&rid){const L=rid.getTotalLength(),pts=[];for(let i=0;i<=240;i++)pts.push
 const yAt=u=>{let a=pts[0],b=pts[pts.length-1];for(let i=1;i<pts.length;i++){if(pts[i].x>=u){a=pts[i-1];b=pts[i];break}}const t=b.x===a.x?0:(u-a.x)/(b.x-a.x);return a.y+(b.y-a.y)*t};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let tk=false;
 const mv=()=>{tk=false;const sr=sec.getBoundingClientRect(),dR=dr.getBoundingClientRect(),mR=sm.getBoundingClientRect(),W=dR.width,Hd=dR.height,sx=W/1200,sy=Hd/110,dTop=dR.top-sr.top,sw=sl.offsetWidth,sh=sl.offsetHeight;
-const start=scrollY+dR.top-innerHeight*.92,end=Math.max(start+1,start+(document.documentElement.scrollHeight-innerHeight-start)*.82);
+const start=scrollY+dR.top-innerHeight*.92,end=Math.max(start+1,start+(document.documentElement.scrollHeight-innerHeight-start)*.95);
 let p=still?1:Math.min(1,Math.max(0,(scrollY-start)/(end-start)));const stop=mR.left-sr.left-sw*1.12;const cx=-sw*.6+p*(stop+sw*.6)+sw*.5;
 const u=Math.min(1199,Math.max(1,cx/sx)),y=yAt(u),y2=yAt(Math.min(1199,u+8)),ang=Math.atan2((y2-y)*sy,8*sx)*180/Math.PI;
 sl.style.transform=`translate3d(${(cx-sw*.5).toFixed(1)}px,${(dTop+y*sy-sh*.9).toFixed(1)}px,0) rotate(${ang.toFixed(1)}deg)`;
