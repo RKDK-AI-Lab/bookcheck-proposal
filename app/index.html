@@ -6,6 +6,11 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1f5fb0">
 <title>책꼬지</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="책꼬지">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#1f5fb0;--blue2:#eaf2fc;--ink:#152238;--mute:#53627a;--line:#dbe3ee;--red:#d23a3a;--gold:#d99a00;--ok:#17734f}
@@ -43,6 +48,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .loans li small{color:var(--mute);white-space:nowrap}
 .note{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
 #fbBtn{margin-top:18px}
+.a2hs{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px 12px 14px;margin-bottom:12px}
+.a2hs .a2i{font-size:26px}.a2hs div{flex:1}.a2hs b{display:block}.a2hs small{color:var(--mute);font-size:13px}
+.a2hs .btn.sm{width:auto;min-height:40px;padding:0 14px;font-size:15px}.a2hs .x{border:0;background:none;font-size:22px;color:var(--mute);width:36px;height:40px;cursor:pointer}
+.a2steps{margin:0;padding-left:1.3em;display:grid;gap:10px;font-size:16px}.a2steps b{color:var(--blue)}
 .newfam{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px}.newfam p{margin:0;color:var(--mute)}
 #req{flex:1;display:flex;flex-direction:column;gap:8px}.ttl{font-size:28px;margin-top:6px}.sub{margin:0 0 10px;color:var(--mute)}
 .lab{font-weight:700;margin-top:8px}.fld{width:100%;min-height:52px;font:inherit;font-size:18px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
@@ -152,6 +161,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 <section id="home" hidden>
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><small id="ver">v0.1</small></div>
   <div class="hello"><h1 id="hi">환영합니다</h1><p>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</p></div>
+  <div class="a2hs" id="a2hs" hidden><span class="a2i" aria-hidden="true">📲</span><div><b>홈 화면에 추가하기</b><small>다음부터 앱처럼 한 번에 열려요</small></div><button class="btn sm" id="a2Go">추가</button><button class="x" id="a2X" aria-label="닫기">×</button></div>
   <button class="btn big" id="goLend">대여</button>
   <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
   <p class="note">반납은 현관 반납 책꽂이에서 해요.</p>
@@ -202,6 +212,12 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="act" style="grid-template-columns:1fr 1fr"><button class="btn" id="tyes">맞아요</button><button class="btn ghost" id="tskip">건너뛰기</button></div>
 </dialog>
 
+<dialog id="dlgA2" aria-labelledby="a2q">
+  <p class="q" id="a2q">홈 화면에 추가하기</p>
+  <ol class="a2steps" id="a2steps"></ol>
+  <div class="act" style="grid-template-columns:1fr"><button class="btn" id="a2Close">알겠어요</button></div>
+</dialog>
+
 <dialog id="dlg3" aria-labelledby="fbq">
   <p class="q" id="fbq">책꼬지에 의견 보내기</p>
   <p class="why">불편한 점, 좋은 점, 바라는 기능 무엇이든 괜찮아요. 운영자가 읽고 반영할게요.</p>
@@ -216,7 +232,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.8';
+const VER='v0.9';
 
 const $=s=>document.querySelector(s);
 const show=id=>{for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -254,12 +270,32 @@ let kid=null;
 async function enter(c){
   $('#joinErr').textContent='';$('#codeGo').disabled=true;
   try{const r=await api('checkCode',{code:c});code=c;kid=r.kid;store.set('bc-code',c);
-    if(location.search)history.replaceState(null,'',location.pathname);goHome()}
+    keepCodeInUrl();goHome()}
   catch(e){
-    if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);if(location.search)history.replaceState(null,'',location.pathname);showWait(e.data.kid);return}
+    if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);keepCodeInUrl();showWait(e.data.kid);return}
     store.del('bc-code');show('join');$('#codeIn').value=c;$('#joinErr').textContent=e.message}
   finally{$('#codeGo').disabled=false}
 }
+
+/* 주소에 초대코드를 남겨 둬요. 홈 화면 아이콘이나 다른 브라우저로 열어도 바로 이어지게요. */
+function keepCodeInUrl(){try{history.replaceState(null,'',location.pathname+'?c='+code)}catch(e){}}
+
+/* ----- 홈 화면에 추가하기 ----- */
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isKakao=/KAKAOTALK/i.test(UA),isInApp=isKakao||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(UA);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;showA2()});
+addEventListener('appinstalled',()=>{$('#a2hs').hidden=true;store.set('bc-a2hs','done')});
+function showA2(){if(standalone||store.get('bc-a2hs'))return;$('#a2hs').hidden=false}
+$('#a2X').onclick=()=>{$('#a2hs').hidden=true;store.set('bc-a2hs','x')};
+$('#a2Close').onclick=()=>$('#dlgA2').close();
+$('#a2Go').onclick=async()=>{
+  if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;if(r&&r.outcome==='accepted'){$('#a2hs').hidden=true;store.set('bc-a2hs','done')}return}
+  const st=isInApp?(isIOS?['카카오톡 안에서는 홈 화면 추가가 안 돼요.','화면 오른쪽 아래 <b>⋯</b> 또는 <b>공유</b> 버튼을 눌러요.','<b>Safari로 열기</b>(다른 브라우저로 열기)를 눌러요.','Safari에서 열린 화면에서 이 버튼을 다시 눌러 주세요.']
+                         :['카카오톡 안에서는 홈 화면 추가가 안 돼요.','화면 오른쪽 위 <b>⋮</b> 버튼을 눌러요.','<b>다른 브라우저로 열기</b>를 눌러 크롬이나 삼성 인터넷으로 열어요.','새로 열린 화면에서 이 버튼을 다시 눌러 주세요.'])
+    :isIOS?['화면 아래(또는 위)의 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러요.','목록을 올려서 <b>홈 화면에 추가</b>를 눌러요.','오른쪽 위 <b>추가</b>를 누르면 끝이에요.']
+    :['브라우저 오른쪽 위(삼성 인터넷은 아래)의 <b>⋮</b> 또는 <b>≡</b> 메뉴를 눌러요.','<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러요.','<b>추가</b>를 누르면 끝이에요.'];
+  $('#a2steps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('#dlgA2').showModal()};
 
 /* ----- 가족 신청과 승인 기다리기 ----- */
 let pollT=null;
@@ -280,14 +316,14 @@ $('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');code='';show('join'
 $('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim();
   if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
   $('#reqGo').disabled=true;$('#reqErr').textContent='';
-  try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);showWait({cls,name})}
+  try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);keepCodeInUrl();showWait({cls,name})}
   catch(e){$('#reqErr').textContent=e.message}finally{$('#reqGo').disabled=false}};
 $('#codeGo').onclick=()=>{const c=$('#codeIn').value.trim().toUpperCase();if(c.length!==6){$('#joinErr').textContent='초대코드 6자리를 넣어 주세요.';return}enter(c)};
 $('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('#joinErr').textContent=''};
 
 /* ----- 홈 ----- */
 async function goHome(){
-  show('home');$('#hi').textContent=`${kid.cls} ${kid.name} 가족`;
+  show('home');showA2();$('#hi').textContent=`${kid.cls} ${kid.name} 가족`;
   const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';
   try{const r=await api('myLoans',{code});
     ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.textContent=String(l.since).slice(5,10)||'';li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]))}
