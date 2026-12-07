@@ -163,7 +163,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="camBack" style="width:auto;min-height:40px">닫기</button></div>
   <div class="view" id="view">
     <video id="v" playsinline muted autoplay></video>
-    <div class="hint">사각형 안에 책을 담고 아래 동그란 버튼을 눌러 주세요</div>
+    <div class="hint">사각형 안에 책을 담고 아래 동그란 버튼을 눌러 주세요<br>뒤집혀 있어도, 책등만 보여도 괜찮아요</div>
     <div class="frame" id="frame"></div>
     <div class="flash" id="flash"></div>
     <button class="torch" id="torch" aria-pressed="false" aria-label="손전등" hidden>💡</button>
@@ -216,7 +216,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.7';
+const VER='v0.8';
 
 const $=s=>document.querySelector(s);
 const show=id=>{for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -337,7 +337,7 @@ async function openCam(){
   cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');$('#manual').hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('이 브라우저는 카메라를 쓸 수 없어요. [제목으로 찾기]를 써 주세요.');return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
-    v.srcObject=stream;await v.play();setupTorch();say('책을 사각형 안에 담고 동그란 버튼을 눌러 주세요. 여러 권도 한 번에 돼요.')}
+    v.srcObject=stream;await v.play();setupTorch();say('여러 권을 한 번에 찍어도 되고, 책이 뒤집혀 있거나 책등만 보여도 괜찮아요.')}
   catch(e){say(({NotAllowedError:'카메라 권한을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.',NotFoundError:'카메라를 찾지 못했어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요.'}[e.name]||'카메라를 열지 못했어요.')+' [제목으로 찾기]로도 빌릴 수 있어요.')}
 }
 function closeCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;hideLoad();$('#torch').hidden=true;$('#torch').setAttribute('aria-pressed','false')}
