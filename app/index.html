@@ -43,6 +43,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .loans li small{color:var(--mute);white-space:nowrap}
 .note{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
 #fbBtn{margin-top:18px}
+.newfam{margin-top:18px;border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px}.newfam p{margin:0;color:var(--mute)}
+#req{flex:1;display:flex;flex-direction:column;gap:8px}.ttl{font-size:28px;margin-top:6px}.sub{margin:0 0 10px;color:var(--mute)}
+.lab{font-weight:700;margin-top:8px}.fld{width:100%;min-height:52px;font:inherit;font-size:18px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.hintp{margin:2px 0 10px;font-size:14px;color:var(--mute)}
+#wait{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center}#wait p{margin:0}
+.hourglass{font-size:56px;animation:hg 2.4s ease-in-out infinite}@keyframes hg{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
 .kinds button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
 .kinds button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
@@ -115,6 +121,30 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <input class="code" id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="초대코드 6자리" placeholder="······">
   <button class="btn" id="codeGo">시작하기</button>
   <p class="err" id="joinErr" role="alert"></p>
+  <div class="newfam"><p>처음 오셨나요?</p><button class="btn ghost" id="goReq">가족 신청하기</button></div>
+</section>
+
+<section id="req" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="reqBack" style="width:auto;min-height:40px">뒤로</button></div>
+  <h1 class="ttl">가족 신청하기</h1>
+  <p class="sub">반과 아이 이름을 적어 주세요. 운영자가 확인하면 바로 시작돼요.</p>
+  <label class="lab" for="reqCls">반</label>
+  <select class="fld" id="reqCls"></select>
+  <input class="fld" id="reqClsTxt" placeholder="예: 파랑새반" hidden>
+  <label class="lab" for="reqName">아이 이름 (가운데 글자는 O로)</label>
+  <input class="fld" id="reqName" maxlength="12" placeholder="예: 홍O동" autocomplete="off">
+  <p class="hintp">아이 이름은 가운데 글자를 가려서만 저장해요. 다른 가족에게는 보이지 않아요.</p>
+  <button class="btn" id="reqGo">신청하기</button>
+  <p class="err" id="reqErr" role="alert"></p>
+</section>
+
+<section id="wait" hidden>
+  <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
+  <div class="hourglass" aria-hidden="true">⏳</div>
+  <h1>신청했어요!</h1>
+  <p id="waitWho"></p>
+  <p class="sub">운영자가 확인하면 이 화면이 저절로 시작 화면으로 바뀌어요. 창을 닫았다가 나중에 다시 열어도 돼요.</p>
+  <button class="btn ghost" id="waitOther" style="max-width:320px">초대코드를 받았어요</button>
 </section>
 
 <section id="home" hidden>
@@ -180,10 +210,10 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.3';
+const VER='v0.4';
 
 const $=s=>document.querySelector(s);
-const show=id=>{for(const s of ['join','home','cam','done'])$('#'+s).hidden=s!==id};
+const show=id=>{for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
@@ -195,14 +225,16 @@ async function api(action,data){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),60000);
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal:ctl.signal});
-    const j=await r.json();if(!j.ok)throw new Error(j.error||'서버 오류');return j;
-  }catch(e){throw new Error(e.name==='AbortError'?'서버 응답이 너무 늦어요. 잠시 뒤 다시 해 주세요.':e.message)}
+    const j=await r.json();if(!j.ok){const er=new Error(j.error||'서버 오류');er.data=j;throw er}return j;
+  }catch(e){if(e.data)throw e;throw new Error(e.name==='AbortError'?'서버 응답이 너무 늦어요. 잠시 뒤 다시 해 주세요.':e.message)}
   finally{clearTimeout(t)}
 }
-let demoLoans=[];
+let demoLoans=[],demoPoll=0;
 async function fake(action,d){
   await new Promise(r=>setTimeout(r,action==='recognize'?1500:300));
-  if(action==='checkCode')return d.code.length===6?{ok:true,kid:{cls:'파랑새반',name:'체험'}}:Promise.reject(new Error('6자리를 넣어 주세요.'));
+  if(action==='checkCode'){if(d.code==='WAIT01'){if(++demoPoll<3){const er=new Error('운영자가 확인하고 있어요.');er.data={state:'대기',kid:{cls:'파랑새반',name:'체험'}};throw er}}return d.code.length===6?{ok:true,kid:{cls:'파랑새반',name:'체험'}}:Promise.reject(new Error('6자리를 넣어 주세요.'))}
+  if(action==='classes')return {ok:true,classes:['파랑새반','햇살반','꿈나무반']};
+  if(action==='request')return {ok:true,code:'WAIT01'};
   if(action==='myLoans')return {ok:true,loans:demoLoans};
   if(action==='recognize')return {ok:true,books:[{title:'숲속 꼬마 음악회',author:'제담이'}]};
   if(action==='search')return {ok:true,candidates:[{title:d.title,author:'제담이',pub:'그림책출판',year:'2021',isbn:'',img:''}]};
@@ -217,9 +249,33 @@ async function enter(c){
   $('#joinErr').textContent='';$('#codeGo').disabled=true;
   try{const r=await api('checkCode',{code:c});code=c;kid=r.kid;store.set('bc-code',c);
     if(location.search)history.replaceState(null,'',location.pathname);goHome()}
-  catch(e){store.del('bc-code');show('join');$('#codeIn').value=c;$('#joinErr').textContent=e.message}
+  catch(e){
+    if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);if(location.search)history.replaceState(null,'',location.pathname);showWait(e.data.kid);return}
+    store.del('bc-code');show('join');$('#codeIn').value=c;$('#joinErr').textContent=e.message}
   finally{$('#codeGo').disabled=false}
 }
+
+/* ----- 가족 신청과 승인 기다리기 ----- */
+let pollT=null;
+function stopPoll(){clearTimeout(pollT);pollT=null}
+function showWait(k){show('wait');$('#waitWho').textContent=k?`${k.cls} ${k.name} 가족`:'';stopPoll();
+  const tick=async()=>{if(document.hidden){pollT=setTimeout(tick,6000);return}
+    try{const r=await api('checkCode',{code});kid=r.kid;goHome();return}
+    catch(e){if(!(e.data&&e.data.state==='대기')){store.del('bc-code');show('join');$('#joinErr').textContent=e.message;return}}
+    pollT=setTimeout(tick,6000)};
+  pollT=setTimeout(tick,6000)}
+$('#goReq').onclick=async()=>{show('req');$('#reqErr').textContent='';const sel=$('#reqCls');sel.innerHTML='<option>반 목록을 불러오는 중…</option>';sel.disabled=true;
+  try{const r=await api('classes',{});const cl=r.classes||[];
+    if(cl.length){sel.replaceChildren(Object.assign(document.createElement('option'),{value:'',textContent:'반을 골라 주세요'}),...cl.map(c=>Object.assign(document.createElement('option'),{value:c,textContent:c})));sel.disabled=false;sel.hidden=false;$('#reqClsTxt').hidden=true}
+    else{sel.hidden=true;$('#reqClsTxt').hidden=false}}
+  catch(e){sel.hidden=true;$('#reqClsTxt').hidden=false}};
+$('#reqBack').onclick=()=>show('join');
+$('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');code='';show('join')};
+$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim();
+  if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
+  $('#reqGo').disabled=true;$('#reqErr').textContent='';
+  try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);showWait({cls,name})}
+  catch(e){$('#reqErr').textContent=e.message}finally{$('#reqGo').disabled=false}};
 $('#codeGo').onclick=()=>{const c=$('#codeIn').value.trim().toUpperCase();if(c.length!==6){$('#joinErr').textContent='초대코드 6자리를 넣어 주세요.';return}enter(c)};
 $('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('#joinErr').textContent=''};
 
@@ -300,7 +356,7 @@ function titleOnly(b,pos){return new Promise(res=>{$('#tq').textContent='책 제
   $('#tskip').onclick=()=>{dlg2.close();res()};dlg2.showModal()})}
 async function confirmBook(b,k,tot){
   const pos=tot>1?` (${tot}권 중 ${k}번째)`:'';
-  let c=[];try{c=(await api('search',{title:b.title,author:b.author})).candidates||[]}catch(e){}
+  let c=[];try{c=(await api('search',{code,title:b.title,author:b.author})).candidates||[]}catch(e){}
   hideLoad();
   if(!c.length)return titleOnly(b,pos);
   return new Promise(res=>{let i=0;
