@@ -48,6 +48,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .loans li small{color:var(--mute);white-space:nowrap}
 .note{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
 #fbBtn{margin-top:18px}
+#splash{position:fixed;inset:0;z-index:20;background:var(--blue);display:flex;align-items:center;justify-content:center}
+#splash .spl{display:flex;flex-direction:column;align-items:center;gap:14px}
+#splash .logo{font-size:44px;color:#fff;background:none}#splash p{margin:0;color:#dce8f7;font-size:15px}
+#splash .dots{display:flex;gap:8px}#splash .dots i{width:9px;height:9px;border-radius:50%;background:#ffd34d;animation:dt 1s infinite ease-in-out}
+#splash .dots i:nth-child(2){animation-delay:.15s}#splash .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
 .a2hs{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px 12px 14px;margin-bottom:12px}
 .a2hs .a2i{font-size:26px}.a2hs div{flex:1}.a2hs b{display:block}.a2hs small{color:var(--mute);font-size:13px}
 .a2hs .btn.sm{width:auto;min-height:40px;padding:0 14px;font-size:15px}.a2hs .x{border:0;background:none;font-size:22px;color:var(--mute);width:36px;height:40px;cursor:pointer}
@@ -124,6 +130,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </head>
 <body>
 <main>
+<section id="splash"><div class="spl"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><p>우리 어린이집 책 대여</p><div class="dots" aria-label="불러오는 중"><i></i><i></i><i></i></div></div></section>
 
 <section id="join" hidden>
   <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
@@ -233,10 +240,10 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.12';
+const VER='v0.13';
 
 const $=s=>document.querySelector(s);
-const show=id=>{for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
+const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
@@ -270,12 +277,12 @@ let code=(new URLSearchParams(location.search).get('c')||store.get('bc-code')||'
 let kid=null;
 async function enter(c){
   $('#joinErr').textContent='';$('#codeGo').disabled=true;
-  try{const r=await api('checkCode',{code:c});code=c;kid=r.kid;store.set('bc-code',c);
+  try{const r=await api('checkCode',{code:c});code=c;kid=r.kid;store.set('bc-code',c);store.set('bc-kid',JSON.stringify({code:c,...r.kid}));
     keepCodeInUrl();goHome()}
   catch(e){
     if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);keepCodeInUrl();showWait(e.data.kid);return}
     show('join');$('#codeIn').value=c;
-    if(e.data){store.del('bc-code');$('#joinErr').textContent=e.message}
+    if(e.data){store.del('bc-code');store.del('bc-kid');$('#joinErr').textContent=e.message}
     else $('#joinErr').textContent='서버에 연결하지 못했어요. 잠시 뒤 [시작하기]를 다시 눌러 주세요. 초대코드는 그대로 기억하고 있어요.'}
   finally{$('#codeGo').disabled=false}
 }
@@ -307,7 +314,7 @@ function stopPoll(){clearTimeout(pollT);pollT=null}
 function showWait(k){show('wait');$('#waitWho').textContent=k?`${k.cls} ${k.name} 가족`:'';stopPoll();
   const tick=async()=>{if(document.hidden){pollT=setTimeout(tick,6000);return}
     try{const r=await api('checkCode',{code});kid=r.kid;goHome();return}
-    catch(e){if(!(e.data&&e.data.state==='대기')){store.del('bc-code');show('join');$('#joinErr').textContent=e.message;return}}
+    catch(e){if(e.data&&e.data.state!=='대기'){store.del('bc-code');store.del('bc-kid');show('join');$('#joinErr').textContent=e.message;return}}
     pollT=setTimeout(tick,6000)};
   pollT=setTimeout(tick,6000)}
 $('#goReq').onclick=async()=>{show('req');$('#reqErr').textContent='';const sel=$('#reqCls');sel.innerHTML='<option>반 목록을 불러오는 중…</option>';sel.disabled=true;
@@ -316,7 +323,7 @@ $('#goReq').onclick=async()=>{show('req');$('#reqErr').textContent='';const sel=
     else{sel.hidden=true;$('#reqClsTxt').hidden=false}}
   catch(e){sel.hidden=true;$('#reqClsTxt').hidden=false}};
 $('#reqBack').onclick=()=>show('join');
-$('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');code='';show('join')};
+$('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');store.del('bc-kid');code='';show('join')};
 $('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim();
   if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
   $('#reqGo').disabled=true;$('#reqErr').textContent='';
@@ -457,7 +464,13 @@ $('#fbSend').onclick=async()=>{const t=$('#fbText').value.trim();if(!t){$('#fbEr
 function alertDone(){const n=$('.note');const old=n.textContent;n.textContent='의견 고마워요! 잘 받았어요.';n.style.color='var(--ok)';setTimeout(()=>{n.textContent=old;n.style.color=''},4000)}
 
 /* ----- 첫 화면 결정 ----- */
-if(code)enter(code);else show('join');
+/* 다녀간 적 있는 폰이면 기억해 둔 이름으로 홈을 바로 보여 주고, 서버 확인은 뒤에서 해요 */
+let cachedKid=null;try{const x=JSON.parse(store.get('bc-kid')||'null');if(x&&x.code===code)cachedKid=x}catch(e){}
+if(code&&cachedKid){kid={cls:cachedKid.cls,name:cachedKid.name};keepCodeInUrl();goHome();
+  api('checkCode',{code}).then(r=>{kid=r.kid;store.set('bc-kid',JSON.stringify({code,...r.kid}))}).catch(e=>{
+    if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}
+    if(e.data){store.del('bc-code');store.del('bc-kid');show('join');$('#joinErr').textContent=e.message}})}
+else if(code)enter(code);else show('join');
 }
 </script>
 </body>
