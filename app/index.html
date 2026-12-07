@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1f5fb0">
+<title>책꼬지</title>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f5fb0;--blue2:#eaf2fc;--ink:#152238;--mute:#53627a;--line:#dbe3ee;--red:#d23a3a;--gold:#d99a00;--ok:#17734f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#f5f8fc;color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button,label,h1,h2,p,small{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.2}
+main{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+.logo{display:inline-flex;align-items:center;gap:.1em;font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:24px;letter-spacing:-.03em;color:var(--ink);line-height:1}.logo svg{width:1.15em;height:1.15em}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.top small{color:var(--mute)}
+.btn{font:inherit;font-weight:700;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--blue);color:#fff;cursor:pointer;width:100%}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.err{color:var(--red);font-size:14px;min-height:1.4em;margin:8px 0 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 시작 화면 */
+#join{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;text-align:center}
+#join .logo{font-size:44px;margin:0 auto}
+#join h1{font-size:30px}
+#join p{color:var(--mute);margin:0}
+.code{font:700 28px/1 "Noto Sans KR",sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;width:100%;min-height:64px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+
+/* 홈 */
+.hello{background:var(--blue);color:#fff;border-radius:22px;padding:22px 20px;margin-bottom:16px}
+.hello h1{font-size:26px}.hello p{margin:6px 0 0;color:#dce8f7}
+.big{min-height:120px;font-family:Jua,"Noto Sans KR",sans-serif;font-size:34px;font-weight:400;border-radius:22px;box-shadow:0 12px 24px -12px #1f5fb099;margin-bottom:16px}
+.loans h2{font-size:20px;margin-bottom:10px}
+.loans ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.loans li{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.loans li small{color:var(--mute);white-space:nowrap}
+.note{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
+#fbBtn{margin-top:18px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.kinds button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.kinds button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.fbt{width:100%;min-height:120px;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;resize:vertical}
+footer{margin-top:auto;padding-top:20px;text-align:center;color:var(--mute);font-size:12px}
+
+/* 카메라 */
+#cam{flex:1;display:flex;flex-direction:column}
+.view{position:relative;background:#000;border-radius:16px;overflow:hidden}
+video{width:100%;display:block}
+.frame{position:absolute;left:10%;right:10%;top:12%;bottom:18%;box-shadow:0 0 0 999px rgba(0,0,0,.42);pointer-events:none}
+.ring{position:absolute;inset:0;width:100%;height:100%}
+.ring path{fill:none;vector-effect:non-scaling-stroke}
+.ring .bg{stroke:rgba(255,255,255,.35);stroke-width:3}
+.ring .fg{stroke:#ffd34d;stroke-width:5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .15s linear}
+.shutter{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(255,255,255,.45),0 4px 12px rgba(0,0,0,.4);z-index:3;cursor:pointer}
+.shutter:active{transform:translateX(-50%) scale(.92)}
+.hint{position:absolute;left:0;right:0;top:3%;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
+.load{position:absolute;inset:0;z-index:4;display:grid;place-items:center}
+.load img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.load .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.load .lt{position:relative;color:#fff;text-align:center;font-weight:700;padding:0 20px;text-shadow:0 1px 3px #000}
+.spin{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#status{font-weight:700;text-align:center;margin:12px 0 0;min-height:1.6em}
+.picked{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.picked img{width:44px;height:60px;object-fit:cover;border-radius:6px;background:var(--line)}
+.camact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:14px}
+
+/* 확인 창 */
+dialog{width:min(92vw,460px);border:0;border-radius:20px;padding:18px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,40,.6)}
+.q{font-family:Jua,"Noto Sans KR",sans-serif;font-size:21px;margin:0 0 12px}
+.q small{font-family:"Noto Sans KR",sans-serif;font-size:13px;color:var(--mute)}
+.body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pic{aspect-ratio:3/4;background:var(--blue2);border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:13px}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.tbl{display:grid;grid-template:1fr 1fr/1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tbl div{background:#fff;padding:8px;display:flex;flex-direction:column;gap:4px}
+.tbl small{color:var(--mute);font-size:12px}
+.tbl b{font-size:14px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.act .btn{min-height:48px;padding:0 6px;font-size:15px}
+.ti{width:100%;min-height:52px;font:inherit;font-size:18px;padding:0 14px;border:2px solid var(--line);border-radius:12px;margin:4px 0 8px}
+.why{color:var(--mute);font-size:14px;margin:0 0 4px}
+
+/* 완료 */
+#done{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center}
+.stamp{font-family:Jua,"Noto Sans KR",sans-serif;font-size:52px;color:var(--red);border:6px solid var(--red);border-radius:18px;padding:4px 22px;transform:rotate(-10deg);animation:pop .5s ease-out both}
+@keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}70%{transform:scale(1.15) rotate(-10deg)}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+#done ul{list-style:none;padding:0;margin:0;color:var(--ink);font-weight:700}
+.demo{position:fixed;left:0;right:0;bottom:0;background:#fff3cd;color:#7d5200;font-size:12px;text-align:center;padding:4px;z-index:9}
+</style>
+</head>
+<body>
+<main>
+
+<section id="join" hidden>
+  <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
+  <h1>환영합니다</h1>
+  <p>받으신 초대 링크로 들어오면 바로 시작돼요.<br>초대코드 6자리를 직접 넣어도 돼요.</p>
+  <input class="code" id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="초대코드 6자리" placeholder="······">
+  <button class="btn" id="codeGo">시작하기</button>
+  <p class="err" id="joinErr" role="alert"></p>
+</section>
+
+<section id="home" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><small id="ver">v0.1</small></div>
+  <div class="hello"><h1 id="hi">환영합니다</h1><p>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</p></div>
+  <button class="btn big" id="goLend">대여</button>
+  <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
+  <p class="note">반납은 현관 반납 책꽂이에서 해요.</p>
+  <button class="btn ghost" id="fbBtn">의견 보내기</button>
+  <footer>책꼬지</footer>
+</section>
+
+<section id="cam" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="camBack" style="width:auto;min-height:40px">닫기</button></div>
+  <div class="view" id="view">
+    <video id="v" playsinline muted autoplay></video>
+    <div class="hint">사각형 안에 책을 담아 주세요. 여러 권도 괜찮아요.</div>
+    <div class="frame"><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M50 0H100V100H0V0Z" pathLength="100"/><path class="fg" id="ring" d="M50 0H100V100H0V0Z" pathLength="100"/></svg></div>
+    <button class="shutter" id="snap" aria-label="촬영"></button>
+    <div class="load" id="load" hidden><img id="frozen" alt=""><div class="dim"></div><div class="lt"><div class="spin"></div><span id="ltext">서버에서 도서 데이터 로딩 중</span></div></div>
+  </div>
+  <p id="status" role="status" aria-live="polite">카메라를 켜는 중…</p>
+  <div class="picked" id="picked"></div>
+  <div class="camact"><button class="btn ghost" id="camCancel">취소</button><button class="btn" id="camDone" disabled>대여하기 (0권)</button></div>
+</section>
+
+<section id="done" hidden>
+  <div class="stamp">CHECK!</div>
+  <h1 id="doneMsg">대여 완료!</h1>
+  <ul id="doneList"></ul>
+  <button class="btn" id="doneHome" style="max-width:320px">처음으로</button>
+</section>
+
+<dialog id="dlg">
+  <p class="q" id="dq">이 책이 맞나요?</p>
+  <div class="body">
+    <div class="pic" id="dpic"></div>
+    <div class="tbl"><div><small>제목</small><b id="d1"></b></div><div><small>저자</small><b id="d2"></b></div><div><small>출판사</small><b id="d3"></b></div><div><small>출간 연도</small><b id="d4"></b></div></div>
+  </div>
+  <div class="act"><button class="btn" id="yes">맞아요</button><button class="btn ghost" id="nx">다음 후보</button><button class="btn ghost" id="no">여기 없어요</button></div>
+</dialog>
+
+<dialog id="dlg2">
+  <p class="q" id="tq">책 제목만 확인해 주세요. 맞습니까?</p>
+  <p class="why">전집이나 학습지는 낱권 정보가 등록되어 있지 않아 검색되지 않을 수 있어요. 제목만 맞으면 그대로 빌릴 수 있어요.</p>
+  <input class="ti" id="ti" aria-label="책 제목">
+  <div class="act" style="grid-template-columns:1fr 1fr"><button class="btn" id="tyes">맞아요</button><button class="btn ghost" id="tskip">건너뛰기</button></div>
+</dialog>
+
+<dialog id="dlg3" aria-labelledby="fbq">
+  <p class="q" id="fbq">책꼬지에 의견 보내기</p>
+  <p class="why">불편한 점, 좋은 점, 바라는 기능 무엇이든 괜찮아요. 운영자가 읽고 반영할게요.</p>
+  <div class="kinds" id="kinds" role="group" aria-label="의견 종류"><button type="button" aria-pressed="true">좋아요</button><button type="button" aria-pressed="false">불편해요</button><button type="button" aria-pressed="false">바라는 기능</button><button type="button" aria-pressed="false">기타</button></div>
+  <textarea class="fbt" id="fbText" maxlength="1000" aria-label="의견 내용" placeholder="여기에 적어 주세요"></textarea>
+  <p class="err" id="fbErr" role="alert"></p>
+  <div class="act" style="grid-template-columns:1fr 1fr"><button class="btn" id="fbSend">보내기</button><button class="btn ghost" id="fbClose">닫기</button></div>
+</dialog>
+
+</main>
+<script>
+{
+/* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
+const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
+const VER='v0.2';
+
+const $=s=>document.querySelector(s);
+const show=id=>{for(const s of ['join','home','cam','done'])$('#'+s).hidden=s!==id};
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const demo=!API_URL;
+if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
+$('#ver').textContent=VER;
+
+/* ----- 서버 호출 ----- */
+async function api(action,data){
+  if(demo)return fake(action,data);
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),60000);
+  try{
+    const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal:ctl.signal});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'서버 오류');return j;
+  }catch(e){throw new Error(e.name==='AbortError'?'서버 응답이 너무 늦어요. 잠시 뒤 다시 해 주세요.':e.message)}
+  finally{clearTimeout(t)}
+}
+let demoLoans=[];
+async function fake(action,d){
+  await new Promise(r=>setTimeout(r,action==='recognize'?1500:300));
+  if(action==='checkCode')return d.code.length===6?{ok:true,kid:{cls:'파랑새반',name:'체험'}}:Promise.reject(new Error('6자리를 넣어 주세요.'));
+  if(action==='myLoans')return {ok:true,loans:demoLoans};
+  if(action==='recognize')return {ok:true,books:[{title:'숲속 꼬마 음악회',author:'제담이'}]};
+  if(action==='search')return {ok:true,candidates:[{title:d.title,author:'제담이',pub:'그림책출판',year:'2021',isbn:'',img:''}]};
+  if(action==='feedback')return {ok:true};
+  if(action==='lend'){d.books.forEach(b=>demoLoans.push({title:b.title,since:'방금'}));return {ok:true,saved:d.books.map(b=>b.title)}}
+}
+
+/* ----- 시작: 초대코드 ----- */
+let code=(new URLSearchParams(location.search).get('c')||store.get('bc-code')||'').toUpperCase();
+let kid=null;
+async function enter(c){
+  $('#joinErr').textContent='';$('#codeGo').disabled=true;
+  try{const r=await api('checkCode',{code:c});code=c;kid=r.kid;store.set('bc-code',c);
+    if(location.search)history.replaceState(null,'',location.pathname);goHome()}
+  catch(e){store.del('bc-code');show('join');$('#codeIn').value=c;$('#joinErr').textContent=e.message}
+  finally{$('#codeGo').disabled=false}
+}
+$('#codeGo').onclick=()=>{const c=$('#codeIn').value.trim().toUpperCase();if(c.length!==6){$('#joinErr').textContent='초대코드 6자리를 넣어 주세요.';return}enter(c)};
+$('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('#joinErr').textContent=''};
+
+/* ----- 홈 ----- */
+async function goHome(){
+  show('home');$('#hi').textContent=`${kid.cls} ${kid.name} 가족`;
+  const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';
+  try{const r=await api('myLoans',{code});
+    ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.textContent=String(l.since).slice(5,10)||'';li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]))}
+  catch(e){ul.innerHTML='';const li=document.createElement('li');li.textContent='목록을 불러오지 못했어요: '+e.message;ul.append(li)}
+}
+$('#goLend').onclick=()=>openCam();
+
+/* ----- 카메라 ----- */
+const v=$('#v'),ring=$('#ring'),st=$('#status'),dlg=$('#dlg'),dlg2=$('#dlg2');
+const W=48,H=36,TICK=150,R={x:.10,y:.12,w:.80,h:.70},TH=14,HOLD=1000;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d',{willReadFrequently:true});
+let stream=null,timer=null,prev=null,steady=0,armed=true,busy=false,cool=0,cart=[];
+const setRing=p=>{ring.style.strokeDashoffset=100-Math.min(100,p)};
+const say=t=>{st.textContent=t};
+const box=()=>({sx:R.x*v.videoWidth,sy:R.y*v.videoHeight,sw:R.w*v.videoWidth,sh:R.h*v.videoHeight});
+function crop(max){const b=box(),k=Math.min(1,max/Math.max(b.sw,b.sh)),c=document.createElement('canvas');c.width=Math.round(b.sw*k);c.height=Math.round(b.sh*k);c.getContext('2d').drawImage(v,b.sx,b.sy,b.sw,b.sh,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)}
+function still(){const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c.toDataURL('image/jpeg',.6)}
+let slowT=null;
+const showLoad=src=>{$('#frozen').src=src;$('#ltext').textContent='서버에서 도서 데이터 로딩 중';$('#load').hidden=false;clearTimeout(slowT);slowT=setTimeout(()=>{$('#ltext').textContent='평소보다 오래 걸리고 있어요. 조금만 기다려 주세요.'},8000)};
+const loadText=t=>{clearTimeout(slowT);$('#ltext').textContent=t};
+const hideLoad=()=>{clearTimeout(slowT);$('#load').hidden=true};
+function refreshCart(){$('#camDone').disabled=!cart.length;$('#camDone').textContent=`대여하기 (${cart.length}권)`;
+  $('#picked').replaceChildren(...cart.map(b=>{const im=new Image();im.alt=b.title;im.title=b.title;if(b.img)im.src=b.img;return im}))}
+
+async function openCam(){
+  cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('이 브라우저는 카메라를 쓸 수 없어요.');return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
+    v.srcObject=stream;await v.play();prev=null;steady=0;armed=true;timer=setInterval(tick,TICK);say('책을 사각형 안에 가만히 들거나, 아래 동그란 버튼을 눌러 주세요.')}
+  catch(e){say({NotAllowedError:'카메라 권한을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.',NotFoundError:'카메라를 찾지 못했어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요.'}[e.name]||'카메라를 열지 못했어요.')}
+}
+function closeCam(){clearInterval(timer);timer=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;hideLoad()}
+$('#camBack').onclick=$('#camCancel').onclick=()=>{closeCam();goHome()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream){closeCam();goHome()}});
+$('#snap').onclick=()=>{if(v.readyState<2||busy||dlg.open||dlg2.open)return;cool=0;run()};
+function tick(){
+  if(v.readyState<2||busy||dlg.open||dlg2.open)return;
+  const b=box();cx.drawImage(v,b.sx,b.sy,b.sw,b.sh,0,0,W,H);
+  const d=cx.getImageData(0,0,W,H).data,g=new Float32Array(W*H);
+  for(let i=0;i<g.length;i++)g[i]=d[i*4]*.299+d[i*4+1]*.587+d[i*4+2]*.114;
+  let diff=99;if(prev){diff=0;for(let i=0;i<g.length;i++)diff+=Math.abs(g[i]-prev[i]);diff/=g.length}prev=g;
+  if(diff<TH)steady+=TICK;else if(diff<TH*2.5)steady=Math.max(0,steady-TICK/2);else{steady=0;armed=true}
+  setRing(steady/HOLD*100);
+  if(armed&&steady>=HOLD&&Date.now()>cool)run();
+}
+async function run(){
+  busy=true;armed=false;steady=0;setRing(0);
+  const img=crop(1024),full=still();
+  try{
+    showLoad(full);
+    const r=await api('recognize',{code,image:img.split(',')[1]});
+    if(!r.books.length){hideLoad();say('사진에서 책을 찾지 못했어요. 책을 사각형 안에 더 가깝게 담아 주세요.');cool=Date.now()+2500}
+    for(let k=0;k<r.books.length;k++){loadText(`책 정보를 찾는 중… (${r.books.length}권 중 ${k+1}번째)`);await confirmBook(r.books[k],k+1,r.books.length)}
+    if(r.books.length)say(cart.length?`${cart.length}권을 담았어요. 더 비추거나 아래 [대여하기]를 눌러 주세요.`:'담은 책이 없어요. 다시 비춰 주세요.');
+  }catch(e){say('⚠ '+e.message);cool=Date.now()+4000}
+  hideLoad();busy=false;
+}
+function titleOnly(b,pos){return new Promise(res=>{$('#tq').textContent='책 제목만 확인해 주세요. 맞습니까?'+pos;$('#ti').value=b.title||'';
+  $('#tyes').onclick=()=>{const t=$('#ti').value.trim();dlg2.close();if(t)cart.push({title:t,author:b.author||'',pub:'',year:'',isbn:'',img:''});refreshCart();res()};
+  $('#tskip').onclick=()=>{dlg2.close();res()};dlg2.showModal()})}
+async function confirmBook(b,k,tot){
+  const pos=tot>1?` (${tot}권 중 ${k}번째)`:'';
+  let c=[];try{c=(await api('search',{title:b.title,author:b.author})).candidates||[]}catch(e){}
+  hideLoad();
+  if(!c.length)return titleOnly(b,pos);
+  return new Promise(res=>{let i=0;
+    const showC=()=>{const x=c[i];$('#dq').innerHTML='';$('#dq').append('이 책이 맞나요?',Object.assign(document.createElement('small'),{textContent:pos}));
+      const pic=$('#dpic');pic.replaceChildren();if(x.img){const im=new Image();im.alt=x.title;im.src=x.img;im.onerror=()=>{pic.textContent='표지 없음'};pic.append(im)}else pic.textContent='표지 없음';
+      $('#d1').textContent=x.title;$('#d2').textContent=x.author||'정보 없음';$('#d3').textContent=x.pub||'정보 없음';$('#d4').textContent=x.year||'정보 없음'};
+    $('#yes').onclick=()=>{dlg.close();cart.push(c[i]);refreshCart();res()};
+    $('#no').onclick=async()=>{dlg.close();await titleOnly(b,pos);res()};
+    $('#nx').hidden=c.length<2;$('#nx').onclick=()=>{i=(i+1)%c.length;showC()};
+    showC();dlg.showModal()})
+}
+dlg.oncancel=dlg2.oncancel=e=>e.preventDefault();
+
+/* ----- 대여 저장 ----- */
+$('#camDone').onclick=async()=>{
+  if(!cart.length)return;$('#camDone').disabled=true;say('기록하는 중…');
+  try{const r=await api('lend',{code,books:cart});closeCam();show('done');
+    $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
+    if(navigator.vibrate)navigator.vibrate(80)}
+  catch(e){say('⚠ 저장하지 못했어요: '+e.message);$('#camDone').disabled=false}
+};
+$('#doneHome').onclick=()=>goHome();
+
+/* ----- 의견 보내기 ----- */
+const dlg3=$('#dlg3');let fbKind='좋아요';
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;fbKind=b.textContent;for(const x of $('#kinds').children)x.setAttribute('aria-pressed',x===b)};
+$('#fbBtn').onclick=()=>{$('#fbErr').textContent='';$('#fbSend').disabled=false;$('#fbSend').textContent='보내기';dlg3.showModal()};
+$('#fbClose').onclick=()=>dlg3.close();
+$('#fbSend').onclick=async()=>{const t=$('#fbText').value.trim();if(!t){$('#fbErr').textContent='내용을 적어 주세요.';return}
+  $('#fbSend').disabled=true;$('#fbSend').textContent='보내는 중…';
+  try{await api('feedback',{code,kind:fbKind,text:t});$('#fbText').value='';dlg3.close();$('#hi').scrollIntoView();alertDone()}
+  catch(e){$('#fbErr').textContent='보내지 못했어요: '+e.message;$('#fbSend').disabled=false;$('#fbSend').textContent='보내기'}};
+function alertDone(){const n=$('.note');const old=n.textContent;n.textContent='의견 고마워요! 잘 받았어요.';n.style.color='var(--ok)';setTimeout(()=>{n.textContent=old;n.style.color=''},4000)}
+
+/* ----- 첫 화면 결정 ----- */
+if(code)enter(code);else show('join');
+}
+</script>
+</body>
+</html>
