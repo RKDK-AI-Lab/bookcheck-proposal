@@ -132,7 +132,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <input class="code" id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="초대코드 6자리" placeholder="······">
   <button class="btn" id="codeGo">시작하기</button>
   <p class="err" id="joinErr" role="alert"></p>
-  <div class="newfam"><p>처음 오셨나요?</p><button class="btn ghost" id="goReq">가족 신청하기</button></div>
+  <div class="newfam"><p>처음 오셨거나, 초대코드를 잃어버리셨나요?</p><button class="btn ghost" id="goReq">가족 신청하기</button></div>
 </section>
 
 <section id="req" hidden>
@@ -232,7 +232,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.9';
+const VER='v0.10';
 
 const $=s=>document.querySelector(s);
 const show=id=>{for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -273,7 +273,9 @@ async function enter(c){
     keepCodeInUrl();goHome()}
   catch(e){
     if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);keepCodeInUrl();showWait(e.data.kid);return}
-    store.del('bc-code');show('join');$('#codeIn').value=c;$('#joinErr').textContent=e.message}
+    show('join');$('#codeIn').value=c;
+    if(e.data){store.del('bc-code');$('#joinErr').textContent=e.message}
+    else $('#joinErr').textContent='서버에 연결하지 못했어요. 잠시 뒤 [시작하기]를 다시 눌러 주세요. 초대코드는 그대로 기억하고 있어요.'}
   finally{$('#codeGo').disabled=false}
 }
 

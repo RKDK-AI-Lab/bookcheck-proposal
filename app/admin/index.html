@@ -151,7 +151,7 @@ function draw(){
   $('#sWait').querySelector('b').textContent=w.length;$('#sWait').classList.toggle('hot',w.length>0);
   $('#sLoan').textContent=data.stats.onLoan||0;$('#sFeed').textContent=data.stats.newFeedback||0;
   $('#tWait').replaceChildren(...(w.length?w.map(k=>el('div',{className:'item'},
-      el('div',{className:'who'},el('b',{textContent:`${k.cls} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`})),
+      el('div',{className:'who'},el('b',{textContent:`${k.cls} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`+(data.kids.some(o=>o!==k&&o.state==='승인'&&o.cls===k.cls&&o.name===k.name)?' · 같은 이름 가족이 이미 있어요(코드를 잃어버린 재신청일 수 있어요)':'')})),
       el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절'))))):
     [el('div',{className:'empty',textContent:'기다리는 신청이 없어요.'})]));
   drawAll();drawCls();
