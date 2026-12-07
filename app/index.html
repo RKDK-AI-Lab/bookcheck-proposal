@@ -240,7 +240,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.14';
+const VER='v0.15';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -451,7 +451,7 @@ async function confirmBook(b,k,tot,shot){
     const showC=()=>{const x=c[i];$('#dq').innerHTML='';$('#dq').append('이 책이 맞나요?',Object.assign(document.createElement('small'),{textContent:pos}));
       const pic=$('#dpic');pic.replaceChildren();if(x.img){const im=new Image();im.alt=x.title;im.src=x.img;im.onerror=()=>{pic.textContent='표지 없음'};pic.append(im)}else pic.textContent='표지 없음';
       $('#d1').textContent=x.title;$('#d2').textContent=x.author||'정보 없음';$('#d3').textContent=x.pub||'정보 없음';$('#d4').textContent=x.year||'정보 없음';
-      $('#d5').textContent=`후보 ${i+1}/${c.length}`+(b.title&&b.title!==x.title?` · 읽은 제목: ${b.title}`:'')};
+      $('#d5').textContent=`후보 ${i+1}/${c.length}`+(b.title?` · AI가 읽은 제목: ${b.title}`:'')};
     $('#yes').onclick=()=>{dlg.close();addToCart(c[i],shot);res()};
     $('#no').onclick=async()=>{dlg.close();await titleOnly(b,pos,shot);res()};
     $('#nx').hidden=c.length<2;$('#nx').onclick=()=>{i=(i+1)%c.length;showC()};
