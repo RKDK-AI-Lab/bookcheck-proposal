@@ -232,7 +232,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.10';
+const VER='v0.11';
 
 const $=s=>document.querySelector(s);
 const show=id=>{for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -294,7 +294,7 @@ $('#a2Close').onclick=()=>$('#dlgA2').close();
 $('#a2Go').onclick=async()=>{
   if(installEvt){installEvt.prompt();const r=await installEvt.userChoice.catch(()=>null);installEvt=null;if(r&&r.outcome==='accepted'){$('#a2hs').hidden=true;store.set('bc-a2hs','done')}return}
   const st=isInApp?(isIOS?['카카오톡 안에서는 홈 화면 추가가 안 돼요.','화면 오른쪽 아래 <b>⋯</b> 또는 <b>공유</b> 버튼을 눌러요.','<b>Safari로 열기</b>(다른 브라우저로 열기)를 눌러요.','Safari에서 열린 화면에서 이 버튼을 다시 눌러 주세요.']
-                         :['카카오톡 안에서는 홈 화면 추가가 안 돼요.','화면 오른쪽 위 <b>⋮</b> 버튼을 눌러요.','<b>다른 브라우저로 열기</b>를 눌러 크롬이나 삼성 인터넷으로 열어요.','새로 열린 화면에서 이 버튼을 다시 눌러 주세요.'])
+                         :['카카오톡 안에서는 홈 화면 추가가 안 돼요.','화면 <b>오른쪽 아래</b>의 <b>⋮</b> 버튼을 눌러요.','<b>다른 브라우저로 열기</b>를 눌러 크롬이나 삼성 인터넷으로 열어요.','새로 열린 화면에서 이 버튼을 다시 눌러 주세요.'])
     :isIOS?['화면 아래(또는 위)의 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러요.','목록을 올려서 <b>홈 화면에 추가</b>를 눌러요.','오른쪽 위 <b>추가</b>를 누르면 끝이에요.']
     :['브라우저 오른쪽 위(삼성 인터넷은 아래)의 <b>⋮</b> 또는 <b>≡</b> 메뉴를 눌러요.','<b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러요.','<b>추가</b>를 누르면 끝이에요.'];
   $('#a2steps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('#dlgA2').showModal()};
