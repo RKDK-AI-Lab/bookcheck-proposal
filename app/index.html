@@ -75,7 +75,7 @@ footer{margin-top:auto;padding-top:20px;text-align:center;color:var(--mute);font
 #cam{flex:1;display:flex;flex-direction:column}
 .view{position:relative;background:#000;border-radius:16px;overflow:hidden}
 video{width:100%;display:block}
-.frame{position:absolute;left:10%;right:10%;top:12%;bottom:18%;box-shadow:0 0 0 999px rgba(0,0,0,.42);pointer-events:none}
+.frame{position:absolute;left:3%;right:3%;top:3%;bottom:15%;border-radius:22px;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 999px rgba(0,0,0,.28);pointer-events:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
 .flash.go{animation:fl .35s ease-out}
 @keyframes fl{0%{opacity:.85}100%{opacity:0}}
@@ -240,7 +240,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.16';
+const VER='v0.17';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -344,7 +344,7 @@ $('#goLend').onclick=()=>openCam();
 
 /* ----- 카메라 (버튼으로만 찍어요) ----- */
 const v=$('#v'),st=$('#status'),dlg=$('#dlg'),dlg2=$('#dlg2');
-const R={x:.10,y:.12,w:.80,h:.70};
+const R={x:.03,y:.03,w:.94,h:.82};
 let stream=null,busy=false,cart=[];
 const say=t=>{st.textContent=t};
 const box=()=>({sx:R.x*v.videoWidth,sy:R.y*v.videoHeight,sw:R.w*v.videoWidth,sh:R.h*v.videoHeight});
@@ -378,7 +378,7 @@ async function openCam(){
   cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');$('#manual').hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('이 브라우저는 카메라를 쓸 수 없어요. [제목으로 찾기]를 써 주세요.');return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
-    v.srcObject=stream;await v.play();setupTorch();say('여러 권을 한 번에 찍어도 되고, 책이 뒤집혀 있거나 책등만 보여도 괜찮아요.')}
+    v.srcObject=stream;await v.play();setupTorch();say('책이 겹치지 않게 놓고 찍어 주세요. 여러 권, 뒤집힌 책, 책등만 보여도 괜찮아요.')}
   catch(e){say(({NotAllowedError:'카메라 권한을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.',NotFoundError:'카메라를 찾지 못했어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요.'}[e.name]||'카메라를 열지 못했어요.')+' [제목으로 찾기]로도 빌릴 수 있어요.')}
 }
 function closeCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;hideLoad();$('#torch').hidden=true;$('#torch').setAttribute('aria-pressed','false')}
