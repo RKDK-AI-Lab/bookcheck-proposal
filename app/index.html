@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#1f5fb0">
 <title>책꼬지</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="책꼬지">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
+html{color-scheme:only light}
 :root{--blue:#1f5fb0;--blue2:#eaf2fc;--ink:#152238;--mute:#53627a;--line:#dbe3ee;--red:#d23a3a;--gold:#d99a00;--ok:#17734f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#f5f8fc;color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -80,7 +81,7 @@ video{width:100%;display:block}
 @keyframes fl{0%{opacity:.85}100%{opacity:0}}
 .torch{position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
 .torch[aria-pressed=true]{background:#ffd34d;color:#152238}
-.shutter{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 5px rgba(255,255,255,.45),0 4px 12px rgba(0,0,0,.4);z-index:3;cursor:pointer}
+.shutter{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 68'%3E%3Ccircle cx='34' cy='34' r='34' fill='%23ffffff'/%3E%3C/svg%3E") center/100% 100% no-repeat;forced-color-adjust:none;border:0;box-shadow:0 0 0 5px rgba(255,255,255,.45),0 4px 12px rgba(0,0,0,.4);z-index:3;cursor:pointer}
 .shutter:active{transform:translateX(-50%) scale(.92)}
 .hint{position:absolute;left:0;right:0;top:3%;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
 .load{position:absolute;inset:0;z-index:4;display:grid;place-items:center}
@@ -181,7 +182,6 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="camBack" style="width:auto;min-height:40px">닫기</button></div>
   <div class="view" id="view">
     <video id="v" playsinline muted autoplay></video>
-    <div class="hint">사각형 안에 책을 담고 아래 동그란 버튼을 눌러 주세요<br>뒤집혀 있어도, 책등만 보여도 괜찮아요</div>
     <div class="frame" id="frame"></div>
     <div class="flash" id="flash"></div>
     <button class="torch" id="torch" aria-pressed="false" aria-label="손전등" hidden>💡</button>
@@ -240,7 +240,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.13';
+const VER='v0.14';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -356,18 +356,26 @@ let skipT=null,skipFn=null;
 function armSkip(sec,fn){clearTimeout(skipT);$('#skipBtn').hidden=true;skipFn=fn;skipT=setTimeout(()=>{$('#skipBtn').hidden=false},sec*1000)}
 function disarmSkip(){clearTimeout(skipT);skipFn=null;$('#skipBtn').hidden=true}
 $('#skipBtn').onclick=()=>{const f=skipFn;disarmSkip();if(f)f()};
-const showLoad=src=>{$('#frozen').src=src;$('#ltext').textContent='사진 속 책 제목을 읽는 중';$('#load').hidden=false;clearTimeout(slowT);slowT=setTimeout(()=>{$('#ltext').textContent='평소보다 오래 걸리고 있어요. 조금만 기다려 주세요.'},8000)};
+const showLoad=src=>{$('#frozen').src=src;$('#load').hidden=false;phase(1)};
+/* 단계 안내: 1단계 AI 글자 읽기, 2단계 책 정보 서버(카카오) 찾기 */
+function phase(n,extra){clearTimeout(slowT);const t=n===1?'1/2 · AI가 사진 속 책 제목을 읽고 있어요':`2/2 · 책 정보 서버에서 찾고 있어요${extra||''}`;$('#ltext').textContent=t;
+  slowT=setTimeout(()=>{$('#ltext').textContent=n===1?'1/2 · AI가 붐벼서 글자 읽기가 늦어지고 있어요':'2/2 · 책 정보 서버의 답이 늦어지고 있어요'},n===1?8000:5000)}
 const loadText=t=>{clearTimeout(slowT);$('#ltext').textContent=t};
 const hideLoad=()=>{clearTimeout(slowT);disarmSkip();$('#load').hidden=true};
 /* AI가 알려 준 위치(box: 0~1000 좌표)로 책 한 권만 잘라 내고, 글자가 똑바로 서게 돌려요 */
-async function cutBook(src,box,rot){try{
+async function cutBook(src,box,ang){try{
   const im=new Image();im.src=src;await im.decode();const W0=im.naturalWidth,H0=im.naturalHeight;
-  let [y1,x1,y2,x2]=box;const py=(y2-y1)*.04,px=(x2-x1)*.04;y1=Math.max(0,y1-py);x1=Math.max(0,x1-px);y2=Math.min(1000,y2+py);x2=Math.min(1000,x2+px);
-  const sx=x1/1000*W0,sy=y1/1000*H0,sw=(x2-x1)/1000*W0,sh=(y2-y1)/1000*H0;if(sw<8||sh<8)return null;
-  const side=rot===90||rot===270,k=Math.min(1,220/Math.max(sw,sh)),dw=Math.round(sw*k),dh=Math.round(sh*k);
-  const c=document.createElement('canvas');c.width=side?dh:dw;c.height=side?dw:dh;const x=c.getContext('2d');
-  x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(im,sx,sy,sw,sh,-dw/2,-dh/2,dw,dh);
-  return c.toDataURL('image/jpeg',.75)}catch(e){return null}}
+  let [y1,x1,y2,x2]=box;const py=(y2-y1)*.03,px=(x2-x1)*.03;y1=Math.max(0,y1-py);x1=Math.max(0,x1-px);y2=Math.min(1000,y2+py);x2=Math.min(1000,x2+px);
+  const sx=x1/1000*W0,sy=y1/1000*H0,bw=(x2-x1)/1000*W0,bh=(y2-y1)/1000*H0;if(bw<8||bh<8)return null;
+  ang=((Math.round(ang)%360)+360)%360;const q=Math.round(ang/90)*90,t=(ang-q)*Math.PI/180;
+  /* 비스듬한 책: 기울기 t만큼 돌린 책(W×H)이 사각형(bw×bh)에 꼭 맞는다고 보고 책 크기를 거꾸로 구해요 */
+  const c=Math.abs(Math.cos(t)),sn=Math.abs(Math.sin(t)),den=c*c-sn*sn;
+  let W=bw,H=bh;if(sn>.02&&den>.15){W=(bw*c-bh*sn)/den;H=(bh*c-bw*sn)/den;if(W<bw*.25||H<bh*.25){W=bw;H=bh}}
+  const k=Math.min(1,220/Math.max(W,H)),side=(q/90)%2===1,ow=Math.round((side?H:W)*k),oh=Math.round((side?W:H)*k);
+  const cv=document.createElement('canvas');cv.width=ow;cv.height=oh;const x=cv.getContext('2d');
+  x.fillStyle='#e9eef5';x.fillRect(0,0,ow,oh);x.translate(ow/2,oh/2);x.rotate(ang*Math.PI/180);x.scale(k,k);
+  x.drawImage(im,sx,sy,bw,bh,-bw/2,-bh/2,bw,bh);
+  return cv.toDataURL('image/jpeg',.75)}catch(e){return null}}
 const sameBook=(a,b)=>(a.isbn&&b.isbn&&a.isbn===b.isbn)||String(a.title).replace(/\s/g,'')===String(b.title).replace(/\s/g,'');
 function addToCart(b,shot){
   if(cart.some(x=>sameBook(x,b))){say(`'${b.title}'은(는) 이미 담았어요.`);return}
@@ -397,7 +405,7 @@ $('#snap').onclick=()=>{if(!stream||v.readyState<2||busy||dlg.open||dlg2.open)re
 $('#mbtn').onclick=()=>{const m=$('#manual');m.hidden=!m.hidden;if(!m.hidden)$('#mt').focus()};
 $('#mt').onkeydown=e=>{if(e.key==='Enter')$('#madd').click()};
 $('#madd').onclick=async()=>{const t=$('#mt').value.trim();if(!t||busy)return;busy=true;$('#mt').value='';$('#manual').hidden=true;say('책 정보를 찾는 중…');
-  $('#frozen').removeAttribute('src');$('#load').hidden=false;loadText('책 정보를 찾는 중…');
+  $('#frozen').removeAttribute('src');$('#load').hidden=false;phase(2);
   await confirmBook({title:t,author:null},1,1,'');busy=false;say(cart.length?`${cart.length}권을 담았어요. 더 찍거나 [대여하기]를 눌러 주세요.`:'')};
 async function run(){
   busy=true;const fl=$('#flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');if(navigator.vibrate)navigator.vibrate(30);
@@ -406,12 +414,21 @@ async function run(){
     showLoad(full);
     const ext={};const SKIP={};
     const skipP=new Promise(res=>armSkip(8,()=>{ext.abort&&ext.abort();res(SKIP)}));
-    const r=await Promise.race([api('recognize',{code,image:img.split(',')[1]},45000,ext),skipP]);
+    const r=await Promise.race([api('recognize',{code,image:img.split(',')[1],noSearch:true},45000,ext),skipP]);
     if(r===SKIP){hideLoad();busy=false;$('#manual').hidden=false;$('#mt').focus();say('책 제목을 적고 [찾기]를 눌러 주세요.');return}
     disarmSkip();
     if(!r.books.length){hideLoad();say('사진에서 책을 찾지 못했어요. 더 가까이, 밝은 곳에서 다시 찍거나 [제목으로 찾기]를 써 주세요.')}
-    const shots=await Promise.all(r.books.map(b=>b.box?cutBook(img,b.box,b.rot||0):null));
-    for(let k=0;k<r.books.length;k++){$('#load').hidden=false;loadText(`책 정보를 찾는 중… (${r.books.length}권 중 ${k+1}번째)`);await confirmBook(r.books[k],k+1,r.books.length,shots[k]||shot)}
+    const shots=await Promise.all(r.books.map(b=>b.box?cutBook(img,b.box,b.angle!=null?b.angle:(b.rot||0)):null));
+    if(r.books.length&&!r.books.every(b=>Array.isArray(b.candidates))){
+      phase(2,` (${r.books.length}권)`);
+      const ext2={},SK=[];
+      const sk2=new Promise(res=>armSkip(5,()=>{ext2.abort&&ext2.abort();res(SK)}));
+      const m=await Promise.race([api('searchMany',{code,books:r.books.map(b=>({title:b.title,author:b.author}))},15000,ext2).catch(e=>e),sk2]);
+      if(m===SK)r.books.forEach(b=>b.candidates=[]);
+      else if(m&&m.candidates)r.books.forEach((b,i)=>b.candidates=m.candidates[i]||[]);
+      disarmSkip();
+    }
+    for(let k=0;k<r.books.length;k++){await confirmBook(r.books[k],k+1,r.books.length,shots[k]||shot)}
     if(r.books.length)say(cart.length?`${cart.length}권을 담았어요. 더 찍거나 [대여하기]를 눌러 주세요.`:'담은 책이 없어요. 다시 찍어 주세요.');
   }catch(e){say('⚠ '+e.message)}
   hideLoad();busy=false;
