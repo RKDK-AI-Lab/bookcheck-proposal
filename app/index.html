@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.19';
+const VER='v0.20';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -340,7 +340,7 @@ $('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^
 
 /* ----- 홈 ----- */
 async function goHome(){
-  show('home');showA2();$('#hi').textContent=`${kid.cls} ${kid.name} 가족`;
+  show('home');showA2();$('#hi').textContent=kid.name?`${kid.cls} ${kid.name} 가족`:'어서 오세요!';
   const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';
   try{const r=await api('myLoans',{code});
     ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.textContent=String(l.since).slice(5,10)||'';li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]))}
@@ -492,11 +492,13 @@ function alertDone(){const n=$('.note');const old=n.textContent;n.textContent='�
 /* ----- 첫 화면 결정 ----- */
 /* 다녀간 적 있는 폰이면 기억해 둔 이름으로 홈을 바로 보여 주고, 서버 확인은 뒤에서 해요 */
 let cachedKid=null;try{const x=JSON.parse(store.get('bc-kid')||'null');if(x&&x.code===code)cachedKid=x}catch(e){}
-if(code&&cachedKid){kid={cls:cachedKid.cls,name:cachedKid.name};keepCodeInUrl();goHome();
-  api('checkCode',{code}).then(r=>{kid=r.kid;store.set('bc-kid',JSON.stringify({code,...r.kid}))}).catch(e=>{
+/* 초대코드만 있어도(아이폰 홈 화면 첫 실행 등) 홈부터 바로 띄우고, 서버 확인은 뒤에서 해요 */
+if(code){kid=cachedKid?{cls:cachedKid.cls,name:cachedKid.name}:{cls:'',name:''};keepCodeInUrl();goHome();
+  api('checkCode',{code}).then(r=>{kid=r.kid;store.set('bc-code',code);store.set('bc-kid',JSON.stringify({code,...r.kid}));
+    if(!$('#home').hidden)$('#hi').textContent=`${kid.cls} ${kid.name} 가족`}).catch(e=>{
     if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}
     if(e.data){store.del('bc-code');store.del('bc-kid');show('join');$('#joinErr').textContent=e.message}})}
-else if(code)enter(code);else show('join');
+else show('join');
 }
 </script>
 </body>
