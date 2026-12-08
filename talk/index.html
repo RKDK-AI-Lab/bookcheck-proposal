@@ -201,15 +201,12 @@ footer a{color:var(--blue)}
 
 <section class="band" id="s5"><div class="wrap">
   <span class="kicker">5 · 검색창으로만 쓰기엔 아까워요</span>
-  <h2>검색하지 말고, 대화하세요</h2>
-  <p class="lead">제 생각이 바뀐 계기는 임현서 변호사님의 무료 강의 두 개였어요. 초엘리트 변호사인데도 엉뚱한 상상을 하고, 그걸 AI로 직접 해 보이더라고요. 같은 일도 묻는 방식에 따라 결과가 달라져요.</p>
-  <div class="seg" role="group" aria-label="질문 방식"><button aria-pressed="true" data-chat="search">검색하듯 묻기</button><button aria-pressed="false" data-chat="talk">대화하듯 묻기</button></div>
+  <h2>저는 이렇게 대화했어요</h2>
+  <p class="lead">제 생각이 바뀐 계기는 임현서 변호사님의 무료 강의 두 개였어요. 초엘리트 변호사인데도 엉뚱한 상상을 하고, 그걸 AI로 직접 해 보이더라고요. 그래서 저도 AI를 검색창이 아니라 대화 상대로 대했어요. 책꼬지를 만들며 실제로 나눈 대화 네 장면이에요.</p>
+  <div class="seg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="analogy">모르면 비유로</button><button aria-pressed="false" data-chat="lazy">번거롭다고 말하기</button><button aria-pressed="false" data-chat="catch">AI 실수 찾기</button><button aria-pressed="false" data-chat="dump">생각나는 대로</button></div>
   <div class="grid g2">
     <div class="chat" id="chatBox" aria-live="polite"></div>
-    <div>
-      <div class="say" style="margin-top:0" id="chatNote"></div>
-      <p style="color:var(--mute);font-size:15px">대화하듯 물을 때 기억할 세 가지: <b>누구에게</b> 보내는지, <b>어떤 말투</b>인지, <b>무엇이 꼭 들어가야</b> 하는지. 마음에 안 들면 "더 짧게", "더 따뜻하게"라고 한 번 더 말하면 돼요.</p>
-    </div>
+    <div><div class="say" style="margin-top:0" id="chatNote"></div></div>
   </div>
 </div></section>
 
@@ -312,10 +309,17 @@ seg('ba',v=>{$('#baBefore').hidden=v!=='before';$('#baAfter').hidden=v!=='after'
 $$('#lego .brick').forEach(b=>b.onclick=()=>{b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');const n=$$('#lego .brick[aria-expanded=true]').length;$('#legoEcho').textContent=n===5?'다섯 개 모두 이미 써 본 기능이죠? 저는 이걸 이어 붙였을 뿐이에요.':n?`${n}/5 맞혀 봤어요`:''});
 
 /* 5. 대화 비교 */
-const CH={search:{msgs:[['me','가정통신문 겨울 준비물'],['ai','겨울철 준비물 안내 예시입니다.\n1. 내복 2. 장갑 3. 여벌 옷 …\n(일반적인 목록이 나와요)']],note:'<p><b>검색하듯 물으면</b> 어디서나 볼 수 있는 평범한 답이 와요. 결국 내가 다시 고쳐 써야 해요.</p>'},
-talk:{msgs:[['me','만 5세 반 학부모님께 보낼 가정통신문을 써 줘. 다음 주 목요일 눈썰매장 체험이 있어서 장갑, 여벌 양말, 핫팩을 챙겨 달라는 내용이야. 따뜻하고 짧게, 다섯 문장 안으로.'],['ai','학부모님, 안녕하세요. 다음 주 목요일, 아이들과 눈썰매장에 다녀오려고 해요. 신나게 놀 수 있도록 장갑, 여벌 양말, 핫팩을 가방에 넣어 주세요. …'],['me','좋아. 마지막에 아이들이 기대하고 있다는 말 한 줄 넣어 줘.'],['ai','… 아이들이 벌써부터 눈썰매 탈 날을 손꼽아 기다리고 있답니다!']],note:'<p><b>대화하듯 물으면</b> 바로 쓸 수 있는 글이 와요. 마음에 안 들면 한 마디만 더 하면 돼요. 이게 "검색"과 "대화"의 차이예요.</p>'}};
-function showChat(k){const box=$('#chatBox');box.replaceChildren();CH[k].msgs.forEach(([w,t],i)=>{const d=document.createElement('div');d.className='msg '+w;const s=document.createElement('small');s.textContent=w==='me'?'선생님':'AI';d.append(s,document.createTextNode(t));d.style.whiteSpace='pre-line';d.style.opacity=0;box.append(d);setTimeout(()=>{d.style.transition='opacity .3s';d.style.opacity=1},150*i)});$('#chatNote').innerHTML=CH[k].note}
-seg('chat',showChat);showChat('search');
+const CH={
+analogy:{msgs:[['me','스크립트 속성이 무슨 뜻이에요?'],['ai','특정 객체 인스턴스에 대해 맞춤 속성을 정의하는…'],['me','하나도 모르겠어요. 가게 여는 걸로 빗대서 설명해 줘요.'],['ai','Apps Script는 구글이 무료로 빌려주는 알바생이에요. 스크립트 속성은 그 알바생만 여는 금고예요. 가게 열쇠(API 키)를 거기 넣어 두면 손님은 못 봐요.'],['me','아, 그럼 "스크립트 실행 중"은 알바생이 시킨 일을 열심히 하는 중이네요!']],
+ note:'<p><b>제가 한 것:</b> 어려운 말이 나오면 모르는 척하지 않고 "제가 아는 걸로 빗대서 말해 줘"라고 했어요.</p><p>그 뒤로는 서버도, API도, 배포도 다 가게 이야기로 이해했어요. 이 강의 자료의 "가게 비유"도 그렇게 생겼어요.</p>'},
+lazy:{msgs:[['me','고친 파일을 매번 제가 GitHub에 직접 올리는 게 너무 번잡해요.'],['ai','그럼 앞으로는 제가 바로 올릴게요. 올린 뒤에는 확인할 주소만 알려 드릴게요.'],['me','좋아요! 저는 폰으로 확인만 할게요.']],
+ note:'<p><b>제가 한 것:</b> 불편한 걸 참지 않고 그냥 "번거로워요"라고 말했어요.</p><p>그 뒤로는 제가 파일을 만질 일이 없어졌어요. 저는 폰으로 써 보고 "여기 이상해요"만 말하면 됐어요. 일하는 방식도 대화로 바꿀 수 있더라고요.</p>'},
+catch:{msgs:[['me','"책꼬지으로"? 이거 오타예요.'],['ai','맞아요. "책꼬지로"가 맞아요. 고칠게요.'],['me','카카오톡에서 오른쪽 위 ⋮를 누르라는데, 거기 없어요.'],['ai','안드로이드 카카오톡은 오른쪽 아래에 있네요. 제가 잘못 알려 드렸어요. 안내 문구도 고칠게요.'],['me','홈 화면에 추가를 눌렀다가 뒤로 가기를 했더니, 안내가 다시는 안 나와요.'],['ai','한 번 누르면 영영 숨기게 만들어 뒀네요. 언제든 다시 볼 수 있게 안내 링크를 항상 남겨 둘게요.']],
+ note:'<p><b>제가 한 것:</b> AI가 한 걸 그대로 믿지 않고 직접 써 보면서 이상한 걸 찾아냈어요.</p><p>AI는 자신 있게 틀릴 때가 있어요. 그걸 찾아내는 건 실제로 써 보는 사람의 몫이에요. 원장님과 시연하며 "로딩이 느려요"를 찾은 것도 그렇게요.</p>'},
+dump:{msgs:[['me','강의 초안이 필요할 것 같아. 내가 생각나는 걸 계속 말해 볼게. 손주은 예언 영상… 문돌이 오브 문돌이… 귀찮아서 시작했고… 무료지만 그래도 대단하지 않나…'],['ai','말씀하신 걸 20분 순서로 정리했어요. 오프닝, 자기소개, 왜, 어떻게, 시연, 써 보세요, 마무리예요. 영상은 2019년 강연이라 "7년 전"으로 고쳤어요.'],['me','그리고 선생님들께 전하고 싶은 건 결국 "겁먹지 마라"야.'],['ai','그 한 문장으로 전체를 꿸게요. 처음과 끝에 넣었어요.']],
+ note:'<p><b>제가 한 것:</b> 정리하지 않고 머릿속에 있는 걸 두서없이 꺼냈어요. 저도 제가 무슨 말을 하는지 모를 때가 많았어요.</p><p>그래도 AI가 말뜻을 정리하고, 더 키우고, 틀린 사실은 바로잡아 줬어요. 지금 보시는 이 자료도 그렇게 만들어졌어요.</p>'}};
+function showChat(k){const box=$('#chatBox');box.replaceChildren();CH[k].msgs.forEach(([w,t],i)=>{const d=document.createElement('div');d.className='msg '+w;const s=document.createElement('small');s.textContent=w==='me'?'저':'AI';d.append(s,document.createTextNode(t));d.style.whiteSpace='pre-line';d.style.opacity=0;box.append(d);setTimeout(()=>{d.style.transition='opacity .3s';d.style.opacity=1},150*i)});$('#chatNote').innerHTML=CH[k].note}
+seg('chat',showChat);showChat('analogy');
 
 /* 6. 카드 뒤집기 */
 $$('#flips .flip').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
