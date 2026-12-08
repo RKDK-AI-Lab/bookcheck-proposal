@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.21';
+const VER='v0.22';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -330,7 +330,9 @@ $('#goReq').onclick=async()=>{show('req');$('#reqErr').textContent='';const sel=
   catch(e){sel.hidden=true;$('#reqClsTxt').hidden=false}};
 $('#reqBack').onclick=()=>show('join');
 $('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');store.del('bc-kid');code='';show('join')};
-$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim();
+/* 아이 이름은 가운데 글자를 O로 가려서 보내요 (안이현 → 안O현) */
+const maskName=n=>{n=n.replace(/\s/g,'');if(/O/.test(n)||n.length<2)return n;return n.length===2?n[0]+'O':n[0]+'O'.repeat(n.length-2)+n[n.length-1]};
+$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=maskName($('#reqName').value.trim());
   if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
   $('#reqGo').disabled=true;$('#reqErr').textContent='';
   try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);keepCodeInUrl();showWait({cls,name})}
@@ -341,11 +343,20 @@ $('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^
 /* ----- 홈 ----- */
 async function goHome(){
   show('home');showA2();$('#hi').textContent=kid.name?`${kid.cls} ${kid.name} 가족`:'어서 오세요!';
-  const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';
-  try{const r=await api('myLoans',{code});
-    ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.textContent=String(l.since).slice(5,10)||'';li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]))}
-  catch(e){ul.innerHTML='';const li=document.createElement('li');li.textContent='목록을 불러오지 못했어요: '+e.message;ul.append(li)}
+  loadLoans();
 }
+async function loadLoans(){
+  const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';
+  let r=null,err=null;
+  for(let t=0;t<2&&!r;t++){try{r=await api('myLoans',{code},20000)}catch(e){err=e;if(e.data)break}}
+  if(r){ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.textContent=String(l.since).slice(5,10)||'';li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]));return}
+  ul.innerHTML='';const li=document.createElement('li');li.textContent='목록을 불러오지 못했어요. ';
+  const bt=document.createElement('button');bt.type='button';bt.textContent='다시 불러오기';bt.style.cssText='border:0;background:none;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;padding:0';bt.onclick=loadLoans;
+  li.append(bt);ul.append(li);
+}
+/* 다른 앱에 갔다가 돌아오면 목록을 새로 불러와요 */
+let lastBg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){lastBg=Date.now();return}
+  if(!$('#home').hidden&&code&&Date.now()-lastBg>3000)loadLoans()});
 $('#goLend').onclick=()=>openCam();
 
 /* ----- 카메라 (버튼으로만 찍어요) ----- */
