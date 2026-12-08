@@ -123,6 +123,7 @@ nav.toc .logo{margin-right:8px;flex:none}
 #bqBody{margin-top:16px}#bqBody .pts{margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips span{background:var(--blue2);color:var(--ink,#152238);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
 .chatseg button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}.chatseg .who{font-size:11px;font-weight:700;opacity:.75}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}.pgrid div{background:var(--blue2);border-radius:12px;padding:12px 14px}.pgrid b{display:block;margin-bottom:4px}.pgrid span{font-size:14px;color:var(--mute);line-height:1.5}
 .rv-done{color:var(--green);font-weight:700}
 .rvd{display:flex;gap:6px}.rvd i{width:7px;height:7px;border-radius:50%;background:#c9d6e8}.rvd i.on{background:var(--blue);width:18px;border-radius:4px}
 /* 레고 매칭 */
@@ -319,10 +320,19 @@ footer a{color:var(--blue)}
   <h2>저는 이렇게 대화했어요</h2>
   <p class="lead">침착맨 챗GPT 편과 임현서 변호사 강의를 보고, 저도 AI를 검색창이 아니라 대화 상대로 대했어요. 책꼬지를 만들며 실제로 나눈 대화를 줄여 옮겼어요.</p>
   <p class="lead">돌아보면 저는 AI 앞에서 <b>진상 고객</b>이었다가, <b>초등학생</b>이었다가, <b>친구</b>였다가, <b>자기 할 말만 하고 전화 끊는 아부지</b>였어요. 탭마다 그때의 제 모드를 붙여 뒀어요.</p>
-  <div class="seg chatseg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="ask"><small class="who">초등학생</small>모르면 다시 묻기</button><button aria-pressed="false" data-chat="analogy"><small class="who">초등학생</small>그래도 모르겠으면 비유로</button><button aria-pressed="false" data-chat="loose"><small class="who">할 말만 하는 아부지</small>생각나는 대로</button><button aria-pressed="false" data-chat="sum"><small class="who">할 말만 하는 아부지</small>놓친 것 정리받기</button><button aria-pressed="false" data-chat="lazy"><small class="who">진상 고객</small>번거롭다고 말하기 ①</button><button aria-pressed="false" data-chat="lazy2"><small class="who">진상 고객</small>번거롭다고 말하기 ②</button><button aria-pressed="false" data-chat="stack"><small class="who">진상 고객</small>쌓아 두기</button><button aria-pressed="false" data-chat="catch"><small class="who">진상 고객</small>AI 실수 찾기</button><button aria-pressed="false" data-chat="wow"><small class="who">친구</small>같이 신나기</button><button aria-pressed="false" data-chat="mem"><small class="who">친구</small>까먹지 않아요</button></div>
+  <div class="seg chatseg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="ask"><small class="who">초등학생</small>모르면 다시 묻기</button><button aria-pressed="false" data-chat="analogy"><small class="who">초등학생</small>그래도 모르겠으면 비유로</button><button aria-pressed="false" data-chat="loose"><small class="who">할 말만 하는 아부지</small>생각나는 대로</button><button aria-pressed="false" data-chat="sum"><small class="who">할 말만 하는 아부지</small>놓친 것 정리받기</button><button aria-pressed="false" data-chat="lazy"><small class="who">진상 고객</small>번거롭다고 말하기 ①</button><button aria-pressed="false" data-chat="lazy2"><small class="who">진상 고객</small>번거롭다고 말하기 ②</button><button aria-pressed="false" data-chat="stack"><small class="who">진상 고객</small>쌓아 두기</button><button aria-pressed="false" data-chat="catch"><small class="who">진상 고객</small>AI 실수 찾기</button><button aria-pressed="false" data-chat="pen"><small class="who">빨간 펜 편집장</small>한 글자까지 잡기</button><button aria-pressed="false" data-chat="wow"><small class="who">친구</small>같이 신나기</button><button aria-pressed="false" data-chat="mem"><small class="who">친구</small>까먹지 않아요</button></div>
   <div class="grid g2">
     <div class="chat" id="chatBox" aria-live="polite"></div>
     <div><div class="say" style="margin-top:0" id="chatNote"></div></div>
+  </div>
+  <div class="card persona" style="margin-top:22px">
+    <h3 style="margin:0 0 6px">AI에게 물어보니, 저에게 이렇게나 많은 페르소나가 있었더라고요</h3>
+    <div class="pgrid">
+      <div><b>🔍 현장 QA 요원</b><span>"아이폰에서 느려요" 직접 써 보고 캡처해서 버그를 들고 왔어요.</span></div>
+      <div><b>🙌 리액션 장인 관객</b><span>"대~박", "유레카", "혁명이다". 신기하면 숨김없이 반응했어요.</span></div>
+      <div><b>🌙 새벽 4시 철학자</b><span>일하다 말고 "AI는 발명이 아니라 발견 아닐까?"로 우주까지 갔어요.</span></div>
+      <div><b>🛡️ 아이 정보 지킴이</b><span>이름 가리기, 사진은 AI에 안 보내기. 신나게 달리다가도 여기선 꼭 브레이크를 밟았어요.</span></div>
+    </div>
   </div>
 </div></section>
 
@@ -530,6 +540,8 @@ $$('#lego .brick').forEach(b=>b.onclick=()=>{b.setAttribute('aria-expanded',b.ge
 
 /* 5. 대화 비교 */
 const CH={
+pen:{msgs:[['me','(말풍선) "예요" 빼자'],['me','(말풍선) 변호사님 → 변호사, 님은 빼자'],['me','"코딩의 코 자도 모르는"은 너무 식상하지 않아?'],['me','말투가 좀 에겐스러운데…'],['ai','다 반영했어요. 식상한 표현은 다른 후보 세 개를 드릴게요.']],
+ note:'<p><b>제가 한 것:</b> 한 글자, 말투 하나까지 그냥 넘기지 않았어요.</p><p>고칠 게 보이면 그 자리에 바로 말풍선을 달았어요. 검토 한 번에 댓글이 30개씩 나왔는데, AI는 한 번도 귀찮아하지 않았어요.</p>'},
 sum:{msgs:[['me','막 진도 나가다 보니 정신이 없네요. 지금까지 하다가 놓친 부분 정리해 줘. 내가 결정해야 할 것도 알려 줘.'],['ai','정리해 드릴게요.\n\n✅ 끝난 것: 카메라 인식, 대여 기록, 초대 코드\n⏳ 하다 만 것: 반납 화면, 관리자 페이지 점검\n🙋 결정이 필요한 것: ① 아이 이름은 어디까지 가릴까요? ② 서버 새 버전은 언제 올릴까요?'],['me','① 가운데 글자만 가리자. ② 아침에 바로 올릴게.']],
  note:'<p><b>제가 한 것:</b> 정신없이 달리다가 중간중간 "놓친 거 정리해 줘, 내가 결정할 것만 알려 줘"라고 했어요.</p><p>AI가 끝난 일, 하다 만 일, 제가 정해야 할 일을 나눠 줘요. 저는 결정만 하면 돼요. 일 잘하는 비서에게 브리핑받는 느낌이에요.</p>'},
 ask:{msgs:[['me','서버는 저장하는 곳인 줄 알았어요.'],['ai','그것도 맞아요! 책꼬지에는 서버가 세 개 있어요. 화면을 보여 주는 곳(GitHub), 기록하는 곳(구글 시트), 일하는 곳(Apps Script)이요.'],['me','아하, 그럼 일하는 곳은 정확히 뭘 하는 거예요?']],
