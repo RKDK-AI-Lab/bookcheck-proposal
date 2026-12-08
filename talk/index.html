@@ -117,6 +117,8 @@ nav.toc .logo{margin-right:8px;flex:none}
 .rv-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rv-row .rv-cm{margin-left:auto;padding:5px 10px;font-size:12.5px}
 .news{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid #222;border-radius:10px;padding:12px 14px;margin:6px 0 14px;color:inherit;text-decoration:none;font-family:"Noto Serif KR",serif}.news small{display:block;color:var(--mute);font-size:12px}.news b{display:block;font-size:18px;line-height:1.4;margin:4px 0}.news span{font-size:13px;color:var(--blue);font-family:"Noto Sans KR"}
 .cmd{display:inline-block;background:#152238;color:#fff;border-radius:8px;padding:2px 10px;margin:2px 0;font-weight:700}
+.feel .tag{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-bottom:6px}
+.cyber{width:100%;height:auto;border-radius:18px;display:block}
 .rv-done{color:var(--green);font-weight:700}
 .rvd{display:flex;gap:6px}.rvd i{width:7px;height:7px;border-radius:50%;background:#c9d6e8}.rvd i.on{background:var(--blue);width:18px;border-radius:4px}
 /* 레고 매칭 */
@@ -362,7 +364,42 @@ footer a{color:var(--blue)}
 
 <section class="band" id="s9"><div class="wrap">
   <span class="kicker">9 · 제 소감</span>
-  <h2>앞으로의 교육 방향은, 아이들 각자가 Creator가 될 수 있도록 하는 게 아닐까?</h2>
+  <div class="feel">
+    <span class="tag">개인적으로는</span>
+    <h2>AI의 일부가 된 줄 알았는데, AI가 제 의수였어요</h2>
+    <div class="grid g2" style="align-items:center">
+      <div>
+        <p class="lead" style="margin-top:0">요즘 기분은 이래요. 제가 AI의 일부가 된 것 같아요. 사이버펑크 애니에서 팔에 무기를 장착하는 것처럼요. 일주일 전까지만 해도 서버가 뭔지 몰랐는데, 지금은 앱을 만들고, 고치고, 다른 분들께 보여 드리고 있으니까요.</p>
+        <p class="lead">그런데 해 볼수록 알게 됐어요. 제가 AI의 일부가 된 게 아니라, AI가 제 팔에 붙은 의수라는 걸요. 무엇을 만들지, 어디가 불편한지, 말투가 어색한지는 여전히 제가 정하고 있었어요.</p>
+      </div>
+      <svg viewBox="0 0 360 240" role="img" aria-label="AI 의수를 단 팔이 휴대폰을 들고 있는 사이버펑크풍 그림" class="cyber">
+      <defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1530"/><stop offset="1" stop-color="#231040"/></linearGradient>
+      <filter id="glow"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      <rect width="360" height="240" rx="18" fill="url(#cbg)"/>
+      <g stroke="#2a3a6a" stroke-width="1"><line x1="30" y1="0" x2="30" y2="240"/><line x1="60" y1="0" x2="60" y2="240"/><line x1="90" y1="0" x2="90" y2="240"/><line x1="120" y1="0" x2="120" y2="240"/><line x1="150" y1="0" x2="150" y2="240"/><line x1="180" y1="0" x2="180" y2="240"/><line x1="210" y1="0" x2="210" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="270" y1="0" x2="270" y2="240"/><line x1="300" y1="0" x2="300" y2="240"/><line x1="330" y1="0" x2="330" y2="240"/><line x1="0" y1="30" x2="360" y2="30"/><line x1="0" y1="60" x2="360" y2="60"/><line x1="0" y1="90" x2="360" y2="90"/><line x1="0" y1="120" x2="360" y2="120"/><line x1="0" y1="150" x2="360" y2="150"/><line x1="0" y1="180" x2="360" y2="180"/><line x1="0" y1="210" x2="360" y2="210"/></g>
+      <g filter="url(#glow)">
+        <path d="M-10 210 L70 170 L120 150" stroke="#c7d2e8" stroke-width="34" stroke-linecap="round" fill="none"/>
+        <path d="M-10 210 L70 170 L120 150" stroke="#22e3ff" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+        <circle cx="70" cy="170" r="16" fill="#8fa3c8" stroke="#ff3ea5" stroke-width="3"/>
+        <path d="M120 150 L190 128" stroke="#aebbd6" stroke-width="26" stroke-linecap="round"/>
+        <path d="M128 146 L186 128" stroke="#ff3ea5" stroke-width="2"/>
+        <circle cx="120" cy="150" r="11" fill="#8fa3c8" stroke="#22e3ff" stroke-width="3"/>
+        <rect x="186" y="100" width="40" height="50" rx="10" fill="#9fb0d0" stroke="#22e3ff" stroke-width="2"/>
+        <path d="M226 106 h18 M226 118 h22 M226 130 h20 M226 142 h14" stroke="#9fb0d0" stroke-width="9" stroke-linecap="round"/>
+        <rect x="232" y="56" width="70" height="128" rx="12" fill="#0a0f22" stroke="#22e3ff" stroke-width="3"/>
+        <rect x="242" y="72" width="44" height="16" rx="8" fill="#22e3ff" opacity=".85"/>
+        <rect x="250" y="96" width="42" height="16" rx="8" fill="#ff3ea5" opacity=".85"/>
+        <rect x="242" y="120" width="38" height="16" rx="8" fill="#22e3ff" opacity=".85"/>
+        <rect x="246" y="150" width="42" height="12" rx="6" fill="#ffd84a"/>
+      </g>
+      <text x="20" y="36" fill="#22e3ff" font-size="15" font-weight="700" font-family="Noto Sans KR">AI = 내 의수</text>
+      <text x="20" y="56" fill="#ff8fca" font-size="12" font-family="Noto Sans KR">방향은 여전히 내가 정한다</text>
+    </svg>
+    </div>
+  </div>
+  <div class="feel" style="margin-top:36px">
+    <span class="tag">아이 교육 관점으로는</span>
+    <h2>앞으로의 교육 방향은, 아이들 각자가 Creator가 될 수 있도록 하는 게 아닐까?</h2>
   <div class="grid g3" style="margin:18px 0;align-items:start">
     <details class="card fold"><summary><h3>'세무냥이' 사건</h3></summary><p>세무사 시험 수석 합격자가 초소형 카메라와 AI로 부정행위를 했다고 자수했어요. 정답 맞히기만으로는 안 되는 시대예요.</p></details>
     <details class="card fold"><summary><h3>AI 안경이 한국에도</h3></summary><p>삼성과 구글이 만든 AI 안경이 12월 10일 국내에 나와요. 대화하는 AI가 들어 있고, 실시간 통역도 된대요.</p></details>
@@ -374,6 +411,7 @@ footer a{color:var(--blue)}
   </div>
   <div class="say" style="border-color:var(--blue);background:var(--blue2)">
     <p>그리고 솔직히 말씀드리면, 상상한 걸 현실로 만드는 일은 저보다 선생님들이 훨씬 잘하시는 일이에요. 상자 하나로 초가집을 만들고, 나뭇잎 하나로 한 계절을 교실에 들여놓으시잖아요.</p>
+  </div>
   </div>
   <div class="say" style="max-width:none;border-color:var(--red);background:#fff5f3;margin-top:28px">
     <p><b>마지막으로, 이 기회를 빌려 선생님들께 꼭 드리고 싶은 말씀</b></p>
