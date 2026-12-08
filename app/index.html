@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.20';
+const VER='v0.21';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -422,8 +422,10 @@ async function run(){
   try{
     showLoad(full);
     const ext={};const SKIP={};
-    const skipP=new Promise(res=>armSkip(8,()=>{ext.abort&&ext.abort();res(SKIP)}));
-    let r=await Promise.race([api('recognize',{code,image:img.split(',')[1],noSearch:true},45000,ext),skipP]);
+    const skipP=new Promise(res=>armSkip(10,()=>{ext.abort&&ext.abort();res(SKIP)}));
+    /* 읽기와 찾기를 서버 한 번 방문으로 끝내요(왕복을 한 번 줄여서 빨라요). 안내 문구만 4초 뒤 2단계로 넘겨요. */
+    const ph2=setTimeout(()=>phase(2),4000);
+    let r=await Promise.race([api('recognize',{code,image:img.split(',')[1]},45000,ext),skipP]).finally(()=>clearTimeout(ph2));
     if(r===SKIP){hideLoad();busy=false;$('#manual').hidden=false;$('#mt').focus();say('책 제목을 적고 [찾기]를 눌러 주세요.');return}
     disarmSkip();
     await findAll(r.books);
@@ -431,8 +433,8 @@ async function run(){
     const good=x=>x.filter(b=>b.candidates&&b.candidates.length).length;
     if(!r.books.length||good(r.books)<r.books.length){
       $('#ltext').textContent='AI가 더 꼼꼼하게 다시 읽고 있어요';clearTimeout(slowT);
-      const ext3={},SK3={};const sk3=new Promise(res=>armSkip(6,()=>{ext3.abort&&ext3.abort();res(SK3)}));
-      const r2=await Promise.race([api('recognize',{code,image:img.split(',')[1],noSearch:true,strong:true},45000,ext3).catch(()=>null),sk3]);
+      const ext3={},SK3={};const sk3=new Promise(res=>armSkip(8,()=>{ext3.abort&&ext3.abort();res(SK3)}));
+      const r2=await Promise.race([api('recognize',{code,image:img.split(',')[1],strong:true},45000,ext3).catch(()=>null),sk3]);
       disarmSkip();
       if(r2&&r2!==SK3&&r2.books&&r2.books.length){await findAll(r2.books);if(good(r2.books)>good(r.books)||(!r.books.length))r=r2}
     }
