@@ -95,7 +95,7 @@ video{width:100%;display:block}
 .picked button{position:relative;padding:0;border:0;background:none;cursor:pointer}
 .picked img{width:48px;height:66px;object-fit:cover;border-radius:6px;background:var(--line);display:block}
 .picked button::after{content:"×";position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;line-height:20px;text-align:center}
-.picked .noimg{width:48px;height:66px;border-radius:6px;background:var(--blue2);color:var(--blue);font-size:11px;display:flex;align-items:center;justify-content:center;padding:3px;text-align:center;overflow:hidden;line-height:1.2}
+.picked .noimg{width:48px;height:66px;border-radius:6px;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:700;word-break:break-all;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;padding:3px;text-align:center;overflow:hidden;line-height:1.2}
 .tools{display:flex;justify-content:center;margin-top:10px}.tools .btn{width:auto;min-height:44px;font-size:15px}
 .mrow{display:flex;gap:8px;margin-top:10px}.mrow .fld{flex:1;min-height:48px;font-size:16px}
 .cartbar{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700}
@@ -240,7 +240,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.17';
+const VER='v0.18';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -366,11 +366,17 @@ const sameBook=(a,b)=>(a.isbn&&b.isbn&&a.isbn===b.isbn)||String(a.title).replace
 function addToCart(b,shot){
   if(cart.some(x=>sameBook(x,b))){say(`'${b.title}'은(는) 이미 담았어요.`);return}
   cart.push({...b,shot});refreshCart();if(navigator.vibrate)navigator.vibrate(60)}
+/* 표지가 없는 책: 첫 단어만 적은 색깔 카드. 색은 AI가 알려 준 표지 바탕색, 없으면 제목으로 정해요 */
+const TILE=['#e5484d','#f28a2e','#e3b505','#4cbf5a','#2fa4a8','#2f7fd8','#7a5ad8','#d6559a'];
+function tile(b){const w=String(b.title||'').trim().split(/\s+/);const t=w[0]+(w.length>1?'…':'');
+  let bg=b.color;if(!bg){let h=0;for(const ch of String(b.title))h=(h*31+ch.charCodeAt(0))>>>0;bg=TILE[h%TILE.length]}
+  const n=parseInt(bg.slice(1),16),lum=(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))/255;
+  const e=document.createElement('span');e.className='noimg';e.textContent=t;e.style.background=bg;e.style.color=lum>.62?'#152238':'#fff';return e}
 function refreshCart(){$('#camDone').disabled=!cart.length;$('#camDone').textContent=`대여하기 (${cart.length}권)`;
   $('#cartbar').hidden=!cart.length;$('#cnt').textContent=`${cart.length}권 담았어요`;
   $('#picked').replaceChildren(...cart.map((b,i)=>{const bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label',`${b.title} 빼기`);
-    const src=b.img||b.shot;if(src){const im=new Image();im.alt='';im.src=src;im.onerror=()=>{if(b.shot&&im.src!==b.shot)im.src=b.shot;else im.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:b.title}))};bt.append(im)}
-    else bt.append(Object.assign(document.createElement('span'),{className:'noimg',textContent:b.title}));
+    if(b.img){const im=new Image();im.alt='';im.src=b.img;im.onerror=()=>im.replaceWith(tile(b));bt.append(im)}
+    else bt.append(tile(b));
     bt.onclick=()=>{if(confirm(`'${b.title}'을(를) 뺄까요?`)){cart.splice(i,1);refreshCart()}};return bt}))}
 $('#reset').onclick=()=>{if(cart.length&&confirm('담은 책을 모두 비울까요?')){cart=[];refreshCart();say('비웠어요. 다시 찍어 주세요.')}};
 
@@ -378,7 +384,7 @@ async function openCam(){
   cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');$('#manual').hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('이 브라우저는 카메라를 쓸 수 없어요. [제목으로 찾기]를 써 주세요.');return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
-    v.srcObject=stream;await v.play();setupTorch();say('책이 겹치지 않게 놓고 찍어 주세요. 여러 권, 뒤집힌 책, 책등만 보여도 괜찮아요.')}
+    v.srcObject=stream;await v.play();setupTorch();say('책 제목이 바로 보이게, 겹치지 않게 놓고 찍어 주세요. 여러 권을 한 번에 찍어도 돼요.')}
   catch(e){say(({NotAllowedError:'카메라 권한을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.',NotFoundError:'카메라를 찾지 못했어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요.'}[e.name]||'카메라를 열지 못했어요.')+' [제목으로 찾기]로도 빌릴 수 있어요.')}
 }
 function closeCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;hideLoad();$('#torch').hidden=true;$('#torch').setAttribute('aria-pressed','false')}
@@ -393,6 +399,17 @@ $('#mt').onkeydown=e=>{if(e.key==='Enter')$('#madd').click()};
 $('#madd').onclick=async()=>{const t=$('#mt').value.trim();if(!t||busy)return;busy=true;$('#mt').value='';$('#manual').hidden=true;say('책 정보를 찾는 중…');
   $('#frozen').removeAttribute('src');$('#load').hidden=false;phase(2);
   await confirmBook({title:t,author:null},1,1,'');busy=false;say(cart.length?`${cart.length}권을 담았어요. 더 찍거나 [대여하기]를 눌러 주세요.`:'')};
+/* 2단계: 읽은 책들을 책 정보 서버에서 한꺼번에 찾기 */
+async function findAll(books){
+  if(!books.length||books.every(b=>Array.isArray(b.candidates)))return;
+  phase(2,` (${books.length}권)`);
+  const ext2={},SK=[];
+  const sk2=new Promise(res=>armSkip(5,()=>{ext2.abort&&ext2.abort();res(SK)}));
+  const m=await Promise.race([api('searchMany',{code,books:books.map(b=>({title:b.title,author:b.author}))},15000,ext2).catch(e=>e),sk2]);
+  if(m===SK)books.forEach(b=>b.candidates=[]);
+  else if(m&&m.candidates)books.forEach((b,i)=>b.candidates=m.candidates[i]||[]);
+  disarmSkip();
+}
 async function run(){
   busy=true;const fl=$('#flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');if(navigator.vibrate)navigator.vibrate(30);
   const img=crop(1024),full=still(),shot=crop(160);
@@ -400,26 +417,27 @@ async function run(){
     showLoad(full);
     const ext={};const SKIP={};
     const skipP=new Promise(res=>armSkip(8,()=>{ext.abort&&ext.abort();res(SKIP)}));
-    const r=await Promise.race([api('recognize',{code,image:img.split(',')[1],noSearch:true},45000,ext),skipP]);
+    let r=await Promise.race([api('recognize',{code,image:img.split(',')[1],noSearch:true},45000,ext),skipP]);
     if(r===SKIP){hideLoad();busy=false;$('#manual').hidden=false;$('#mt').focus();say('책 제목을 적고 [찾기]를 눌러 주세요.');return}
     disarmSkip();
-    if(!r.books.length){hideLoad();say('사진에서 책을 찾지 못했어요. 더 가까이, 밝은 곳에서 다시 찍거나 [제목으로 찾기]를 써 주세요.')}
-    if(r.books.length&&!r.books.every(b=>Array.isArray(b.candidates))){
-      phase(2,` (${r.books.length}권)`);
-      const ext2={},SK=[];
-      const sk2=new Promise(res=>armSkip(5,()=>{ext2.abort&&ext2.abort();res(SK)}));
-      const m=await Promise.race([api('searchMany',{code,books:r.books.map(b=>({title:b.title,author:b.author}))},15000,ext2).catch(e=>e),sk2]);
-      if(m===SK)r.books.forEach(b=>b.candidates=[]);
-      else if(m&&m.candidates)r.books.forEach((b,i)=>b.candidates=m.candidates[i]||[]);
+    await findAll(r.books);
+    /* 못 읽었거나 맞는 책이 없는 권이 있으면, 한 단계 위 AI로 한 번만 더 꼼꼼히 읽어요 */
+    const good=x=>x.filter(b=>b.candidates&&b.candidates.length).length;
+    if(!r.books.length||good(r.books)<r.books.length){
+      $('#ltext').textContent='AI가 더 꼼꼼하게 다시 읽고 있어요';clearTimeout(slowT);
+      const ext3={},SK3={};const sk3=new Promise(res=>armSkip(6,()=>{ext3.abort&&ext3.abort();res(SK3)}));
+      const r2=await Promise.race([api('recognize',{code,image:img.split(',')[1],noSearch:true,strong:true},45000,ext3).catch(()=>null),sk3]);
       disarmSkip();
+      if(r2&&r2!==SK3&&r2.books&&r2.books.length){await findAll(r2.books);if(good(r2.books)>good(r.books)||(!r.books.length))r=r2}
     }
+    if(!r.books.length){hideLoad();say('사진에서 책 제목을 읽지 못했어요. 제목이 바로 보이게 놓고 밝은 곳에서 다시 찍거나 [제목으로 찾기]를 써 주세요.')}
     for(let k=0;k<r.books.length;k++){await confirmBook(r.books[k],k+1,r.books.length,shot)}
     if(r.books.length)say(cart.length?`${cart.length}권을 담았어요. 더 찍거나 [대여하기]를 눌러 주세요.`:'담은 책이 없어요. 다시 찍어 주세요.');
   }catch(e){say('⚠ '+e.message)}
   hideLoad();busy=false;
 }
 function titleOnly(b,pos,shot){return new Promise(res=>{$('#tq').textContent='책 제목만 확인해 주세요. 맞습니까?'+pos;$('#ti').value=b.title||'';
-  $('#tyes').onclick=()=>{const t=$('#ti').value.trim();dlg2.close();if(t)addToCart({title:t,author:b.author||'',pub:'',year:'',isbn:'',img:'',unverified:true},shot);res()};
+  $('#tyes').onclick=()=>{const t=$('#ti').value.trim();dlg2.close();if(t)addToCart({title:t,author:b.author||'',pub:'',year:'',isbn:'',img:'',color:b.color||null,unverified:true},shot);res()};
   $('#tskip').onclick=()=>{dlg2.close();res()};dlg2.showModal()})}
 async function confirmBook(b,k,tot,shot){
   const pos=tot>1?` (${tot}권 중 ${k}번째)`:'';
@@ -447,7 +465,7 @@ dlg.oncancel=dlg2.oncancel=e=>e.preventDefault();
 /* ----- 대여 저장 ----- */
 $('#camDone').onclick=async()=>{
   if(!cart.length)return;$('#camDone').disabled=true;say('기록하는 중…');
-  try{const r=await api('lend',{code,books:cart.map(({shot,...b})=>b)});closeCam();show('done');
+  try{const r=await api('lend',{code,books:cart.map(({shot,color,...b})=>b)});closeCam();show('done');
     $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
     if(navigator.vibrate)navigator.vibrate(80)}
   catch(e){say('⚠ 저장하지 못했어요: '+e.message);$('#camDone').disabled=false}
