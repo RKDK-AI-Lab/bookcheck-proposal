@@ -167,7 +167,7 @@ function draw(){
   $('#sLoan').textContent=data.stats.onLoan||0;$('#sFeed').textContent=data.stats.newFeedback||0;
   $('#tWait').replaceChildren(...(w.length?w.map(k=>el('div',{className:'item'},
       el('div',{className:'who'},el('b',{textContent:`${k.cls} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`+(data.kids.some(o=>o!==k&&o.state==='승인'&&o.cls===k.cls&&o.name===k.name)?' · 같은 이름 가족이 이미 있어요(코드를 잃어버린 재신청일 수 있어요)':'')})),
-      el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절'))))):
+      el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절')),btn('링크 보내기','ghost',()=>shareLink('책꼬지 초대',inviteText(k),link(k.code)))))):
     [el('div',{className:'empty',textContent:'기다리는 신청이 없어요.'})]));
   drawAll();drawCls();
 }
@@ -181,7 +181,7 @@ function drawAll(){const q=$('#q').value.trim();const ks=data.kids.filter(k=>!q|
 function drawCls(){const cl=data.classes||[];
   $('#clsList').replaceChildren(...(cl.length?cl.map(c=>el('div',{className:'item'},el('div',{className:'who'},el('b',{textContent:c})))):[el('div',{className:'empty',textContent:'아직 반이 없어요. 아래에서 추가해 주세요.'})]));
   const sel=$('#nCls'),cur=sel.value;sel.replaceChildren(el('option',{value:'',textContent:'반을 골라 주세요'}),...cl.map(c=>el('option',{value:c,textContent:c})));sel.value=cl.includes(cur)?cur:''}
-async function setState(k,state){try{await api('adminSetState',{code:k.code,state});k.state=state;draw();toast(state==='승인'?`${k.cls} ${k.name} 가족을 승인했어요.`:state==='거절'?'신청을 거절했어요.':'초대코드를 껐어요.')}catch(e){toast(e.message)}}
+async function setState(k,state){try{await api('adminSetState',{code:k.code,state});k.state=state;draw();toast(state==='승인'?`${k.cls} ${k.name} 가족을 승인했어요. 가족 목록에서 링크를 보낼 수 있어요.`:state==='거절'?'신청을 거절했어요.':'초대코드를 껐어요.')}catch(e){toast(e.message)}}
 $('#q').oninput=drawAll;
 
 /* 탭 */
