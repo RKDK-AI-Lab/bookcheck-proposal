@@ -252,13 +252,7 @@ footer a{color:var(--blue)}
   <p class="lead">캔바로 그림책까지 만들어 내시는 선생님들께 가정통신문 쓰는 법을 알려 드릴 필요는 없을 것 같아요. 그래서 "이렇게 쓰세요" 대신 이 말씀을 드리고 싶어요.</p>
   <div class="say" style="max-width:none;font-size:19px">
     <p>교실 밖 업무 하나하나까지 공들이시는 선생님들의 <b>소중한 체력과 시간</b>을 위해, 비전문가지만 같이 고민해 볼게요.</p>
-    <p style="margin:0"><b>AI로 바꿔 보고 싶은 업무가 있으면 언제든지 알려 주세요.</b></p>
-  </div>
-  <div class="card" style="margin-top:18px">
-    <label for="askIn" style="font-weight:700">AI로 바꿔 보고 싶은 업무</label>
-    <p style="color:var(--mute);font-size:15px;margin:4px 0 10px">적고 [복사하기]를 눌러 카톡으로 보내 주세요. 같이 방법을 찾아볼게요.</p>
-    <textarea id="askIn" placeholder="예: 매달 반 활동 사진 골라서 정리하는 일이 오래 걸려요" style="width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical"></textarea>
-    <button class="btn" id="askCopy" style="margin-top:10px">복사하기</button>
+    <p style="margin:0"><b>AI로 바꿔 보고 싶은 업무가 생기면, 원장님과 함께 이야기 나누며 같이 방법을 찾아볼게요.</b></p>
   </div>
   <h3 style="margin-top:32px">써 보실 때 꼭 지킬 두 가지</h3>
   <div class="grid g2" style="margin-top:10px">
@@ -362,9 +356,6 @@ app:[['Plan','구상하기','손글씨 대여장이 귀찮다 → 찰칵 한 번
 loose:[['Plan','구상하기','무엇을 만들지 머릿속에 그려 봐요.'],['Go','만들어 보기','나뭇가지, 돌, 솔방울 같은 자연물로 직접 만들어요.'],['Play','다시 쌓기','안 되면 허물고 다시 쌓아요. 실패도 놀이가 돼요.']]};
 function showPgp(k){$('#pgp').replaceChildren(...PG[k].map(([e,ko,t])=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<h3>${e}<small>${ko}</small></h3><p style="margin:0"></p>`;d.querySelector('p').textContent=t;return d}))}
 seg('pgp',showPgp);showPgp('trip');
-
-/* 8. 같이 고민 */
-$('#askCopy').onclick=()=>{const t=$('#askIn').value.trim();if(!t){$('#askIn').focus();toast('바꿔 보고 싶은 업무를 적어 주세요');return}copy('[AI로 바꿔 보고 싶은 업무]\n'+t)};
 
 /* 10. 숙제 */
 $('#hwGo').onclick=()=>{const t=$('#hwIn').value.trim();if(!t){$('#hwIn').focus();toast('귀찮은 일을 하나 적어 주세요');return}
