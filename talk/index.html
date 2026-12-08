@@ -87,6 +87,16 @@ nav.toc .logo{margin-right:8px;flex:none}
 .flip .k b{font-family:Jua;font-weight:400;font-size:30px}
 .tbadge{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:18px}
 .tbadge b{font-family:Jua;font-weight:400;font-size:36px;color:var(--blue);line-height:1}
+.hexwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hex{width:100%;max-width:460px;display:block;margin:0 auto}
+.hx-g{fill:none;stroke:#c9d6e8;stroke-width:1.2}
+.hx-f{fill:rgba(31,95,176,.22);stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;transition:all .5s cubic-bezier(.3,1.4,.5,1)}
+.hx-v{cursor:pointer;outline:none}.hx-v text{font:400 19px Jua,"Noto Sans KR";fill:var(--mute)}
+.hx-dot{fill:#fff;stroke:#b9c7da;stroke-width:2;transition:.2s}
+.hx-v.on .hx-dot{fill:var(--yel);stroke:var(--blue)}.hx-v.on text{fill:var(--blue)}
+.hx-v:focus-visible .hx-dot{stroke:var(--red);stroke-width:3}
+#hxCard h3{color:var(--blue);font-size:30px}
+@media(max-width:720px){.hexwrap{grid-template-columns:1fr}}
 /* PGP */
 .pgp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:s}
 .pgp .st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
@@ -218,16 +228,12 @@ footer a{color:var(--blue)}
   <span class="kicker">6 · 그래도 사람이 해야 하는 일</span>
   <h2>AI는 '대문자 T'예요</h2>
   <div class="tbadge"><b>T</b><span>과하지도 덜하지도 않은 사려 깊은 말은<br>결국 마음에서 나와요.</span></div>
-  <p class="lead">어린이집은 사람을 위한 곳이라, 사람이 해야 하는 일이 분명히 남아요. 카드를 눌러 보세요. AI가 못 하는 것 뒤에 사람의 힘이 있어요.</p>
-  <div class="grid g3" id="flips">
-    <button class="flip" aria-pressed="false"><span class="in"><span class="f"><b>무엇이 불편한지 알아차리기</b><span>눌러 보기 ↻</span></span><span class="k"><b>관찰력</b></span></span></button>
-    <button class="flip" aria-pressed="false"><span class="in"><span class="f"><b>무엇을 만들지 그리기</b><span>눌러 보기 ↻</span></span><span class="k"><b>기획력</b></span></span></button>
-    <button class="flip" aria-pressed="false"><span class="in"><span class="f"><b>끝까지 밀고 나가기</b><span>눌러 보기 ↻</span></span><span class="k"><b>추진력</b></span></span></button>
-    <button class="flip" aria-pressed="false"><span class="in"><span class="f"><b>마음을 헤아리는 말투</b><span>눌러 보기 ↻</span></span><span class="k"><b>감수성</b></span></span></button>
-    <button class="flip" aria-pressed="false"><span class="in"><span class="f"><b>함께하자고 설득하기</b><span>눌러 보기 ↻</span></span><span class="k"><b>설득력</b></span></span></button>
-    <button class="flip" aria-pressed="false"><span class="in"><span class="f"><b>마무리를 챙기기</b><span>눌러 보기 ↻</span></span><span class="k"><b>완결성</b></span></span></button>
+  <p class="lead">이번 작업을 해 보며, 앞으로 나와 우리 아이들이 살아갈 세상에는 어떤 능력이 필요할까 상상해 봤어요. 게임 캐릭터 능력치처럼 육각형으로 그려 봤어요. 꼭짓점을 하나씩 눌러 보세요.</p>
+  <div class="hexwrap">
+    <svg viewBox="0 0 400 380" class="hex" role="img" aria-label="사람의 힘 여섯 가지 육각형"><polygon points="200.0,146.7 237.5,168.3 237.5,211.7 200.0,233.3 162.5,211.7 162.5,168.3" class="hx-g"/><polygon points="200.0,103.3 275.1,146.7 275.1,233.3 200.0,276.7 124.9,233.3 124.9,146.7" class="hx-g"/><polygon points="200.0,60.0 312.6,125.0 312.6,255.0 200.0,320.0 87.4,255.0 87.4,125.0" class="hx-g"/><line x1="200" y1="190" x2="200.0" y2="60.0" class="hx-g"/><line x1="200" y1="190" x2="312.6" y2="125.0" class="hx-g"/><line x1="200" y1="190" x2="312.6" y2="255.0" class="hx-g"/><line x1="200" y1="190" x2="200.0" y2="320.0" class="hx-g"/><line x1="200" y1="190" x2="87.4" y2="255.0" class="hx-g"/><line x1="200" y1="190" x2="87.4" y2="125.0" class="hx-g"/><polygon id="hxFill" class="hx-f" points="200.0,190.0 200.0,190.0 200.0,190.0 200.0,190.0 200.0,190.0 200.0,190.0"/><g class="hx-v" data-k="0" tabindex="0" role="button" aria-label="관찰력"><rect x="162.0" y="12.0" width="76" height="36" rx="10" fill="transparent"/><circle cx="200.0" cy="60.0" r="9" class="hx-dot"/><text x="200.0" y="30.0" text-anchor="middle" dominant-baseline="middle">관찰력</text></g><g class="hx-v" data-k="1" tabindex="0" role="button" aria-label="기획력"><rect x="324.6" y="92.0" width="76" height="36" rx="10" fill="transparent"/><circle cx="312.6" cy="125.0" r="9" class="hx-dot"/><text x="362.6" y="110.0" text-anchor="middle" dominant-baseline="middle">기획력</text></g><g class="hx-v" data-k="2" tabindex="0" role="button" aria-label="추진력"><rect x="324.6" y="252.0" width="76" height="36" rx="10" fill="transparent"/><circle cx="312.6" cy="255.0" r="9" class="hx-dot"/><text x="362.6" y="270.0" text-anchor="middle" dominant-baseline="middle">추진력</text></g><g class="hx-v" data-k="3" tabindex="0" role="button" aria-label="감수성"><rect x="162.0" y="332.0" width="76" height="36" rx="10" fill="transparent"/><circle cx="200.0" cy="320.0" r="9" class="hx-dot"/><text x="200.0" y="350.0" text-anchor="middle" dominant-baseline="middle">감수성</text></g><g class="hx-v" data-k="4" tabindex="0" role="button" aria-label="설득력"><rect x="-0.6" y="252.0" width="76" height="36" rx="10" fill="transparent"/><circle cx="87.4" cy="255.0" r="9" class="hx-dot"/><text x="37.4" y="270.0" text-anchor="middle" dominant-baseline="middle">설득력</text></g><g class="hx-v" data-k="5" tabindex="0" role="button" aria-label="완결력"><rect x="-0.6" y="92.0" width="76" height="36" rx="10" fill="transparent"/><circle cx="87.4" cy="125.0" r="9" class="hx-dot"/><text x="37.4" y="110.0" text-anchor="middle" dominant-baseline="middle">완결력</text></g></svg>
+    <div class="hxside"><div class="card" id="hxCard" aria-live="polite"><b style="color:var(--mute);font-weight:500">꼭짓점을 눌러 보세요</b></div><button class="btn ghost" id="hxAll" style="margin-top:12px">육각형 한 번에 채우기</button></div>
   </div>
-  <div class="say"><p>그리고 무엇보다, 어디로 갈지 <b>방향을 잡는 것</b>도 사람이 하는 일이에요. AI는 길을 빨리 가 주지만, 어느 길로 갈지는 우리가 정해요. 그래서 우리는 <b>PD</b>가 되면 돼요. 누구를 섭외할지, 무엇을 만들지, 어떻게 연출하고 편집할지 정하는 사람이요.</p></div>
+  <div class="say"><p>그리고 무엇보다, 어디로 갈지 <b>방향을 잡는 것</b>도 사람이 하는 일이에요. AI는 길을 빨리 가 주지만, 어느 길로 갈지는 우리가 정해요. 그래서 우리는 <b>크리에이터</b>가 되면 돼요. 손주은 회장 말처럼, 노는 것도 생산이 되고 부가가치가 되는 시대예요. 무엇을 만들지 상상하고, AI와 함께 직접 만들어 내는 사람이요.</p></div>
 </div></section>
 
 <section class="band" id="s7"><div class="wrap">
@@ -330,7 +336,14 @@ function showChat(k){const box=$('#chatBox');box.replaceChildren();CH[k].msgs.fo
 seg('chat',showChat);showChat('analogy');
 
 /* 6. 카드 뒤집기 */
-$$('#flips .flip').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+const HX=[["관찰력", "무엇이 불편한지 알아차리기"], ["기획력", "무엇을 만들지 그리기"], ["추진력", "끝까지 밀고 나가기"], ["감수성", "마음을 헤아리는 말투"], ["설득력", "함께하자고 설득하기"], ["완결력", "마무리를 챙기기"]];const HC=[200,190],HR=130;const hxOn=new Set();
+const hpt=(k,r)=>{const a=(-90+60*k)*Math.PI/180;return (HC[0]+r*Math.cos(a)).toFixed(1)+','+(HC[1]+r*Math.sin(a)).toFixed(1)};
+function hxDraw(){$('#hxFill').setAttribute('points',HX.map((_,k)=>hpt(k,hxOn.has(k)?HR:HR*.12)).join(' '))}
+function hxPick(k){hxOn.add(k);$$('.hx-v').forEach(g=>g.classList.toggle('on',hxOn.has(+g.dataset.k)));hxDraw();
+  const [n,d]=HX[k];$('#hxCard').innerHTML='<p style="margin:0 0 4px;color:var(--mute)"></p><h3></h3><p style="margin:8px 0 0"></p>';
+  $('#hxCard p').textContent='AI가 못 하는 것: '+d;$('#hxCard h3').textContent=n;$('#hxCard p:last-child').textContent=hxOn.size===6?'육각형 완성! AI는 길을 빨리 가 주지만, 이 여섯 가지는 사람이 채워요.':`${hxOn.size}/6 채웠어요`}
+$$('.hx-v').forEach(g=>{g.onclick=()=>hxPick(+g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hxPick(+g.dataset.k)}}});
+$('#hxAll').onclick=()=>{HX.forEach((_,k)=>setTimeout(()=>hxPick(k),k*180))};hxDraw();
 
 /* 7. PGP */
 const PG={trip:[['Plan','사전활동','우리가 사는 제주의 동네 이름과 위치, 감귤에 대해 알아봤어요.'],['Go','본 활동','감귤을 직접 따서 맛보고, 정원을 거닐며 풍경을 그렸어요.'],['Play','사후활동','딴 감귤을 소중한 사람과 나누고, 나만의 정원을 꾸몄어요.']],
