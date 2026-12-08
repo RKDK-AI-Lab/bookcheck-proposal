@@ -138,7 +138,7 @@ footer a{color:var(--blue)}
   <span class="kicker">선생님들과 나누는 20분 이야기</span>
   <h1>어린이집 도서 대여 서비스<br>웹페이지 제작기 <em>(ing)</em></h1>
   <p class="sub">문돌이 of 문돌이이자, 두 아들의 아빠의 눕코딩</p>
-  <p class="lead">코딩을 한 줄도 모르는 학부모가 AI와 대화하며 책 대여 앱 '책꼬지'를 만들어 본 이야기예요. 이렇게 해 봤고, 해 보니 이랬다는 것을 담백하게 적었어요. 아직 만드는 중이에요.</p>
+  <p class="lead">코딩을 한 줄도 모르는 학부모가 AI와 대화하며 책 대여 웹페이지 '책꼬지'를 만들어 본 이야기예요. 아직 만드는 중이에요.</p>
   <div class="meta"><span>2026년 12월 11일(금) 오후 6시</span><span>파랑새반 학부모</span><span>노트북으로 천천히 다시 보셔도 돼요</span></div>
 </div></header>
 
@@ -352,7 +352,7 @@ $('#hxAll').onclick=()=>{HX.forEach((_,k)=>setTimeout(()=>hxPick(k),k*180))};hxD
 
 /* 7. PGP */
 const PG={trip:[['Plan','사전활동','우리가 사는 제주의 동네 이름과 위치, 감귤에 대해 알아봤어요.'],['Go','본 활동','감귤을 직접 따서 맛보고, 정원을 거닐며 풍경을 그렸어요.'],['Play','사후활동','딴 감귤을 소중한 사람과 나누고, 나만의 정원을 꾸몄어요.']],
-app:[['Plan','구상하기','손글씨 대여장이 귀찮다 → 찰칵 한 번으로 끝낼 수 없을까?'],['Go','만들어 보기','AI에게 묻고 또 물으며 앱을 만들고, 원장님과 직접 써 봤어요.'],['Play','고치며 놀기','"느려요" "글자를 잘못 읽어요" → 고치고 다시 써 보는 중이에요.']],
+app:[['Plan','구상하기','손글씨 대여장이 불편하다 → 찰칵 한 번으로 끝낼 수 없을까?'],['Go','만들어 보기','AI에게 묻고 또 물으며 웹페이지를 만들고, 원장님과 직접 써 봤어요.'],['Play','고치며 놀기','"느려요" "글자를 잘못 읽어요" → 고치고 다시 써 보는 중이에요.']],
 loose:[['Plan','구상하기','무엇을 만들지 머릿속에 그려 봐요.'],['Go','만들어 보기','나뭇가지, 돌, 솔방울 같은 자연물로 직접 만들어요.'],['Play','다시 쌓기','안 되면 허물고 다시 쌓아요. 실패도 놀이가 돼요.']]};
 function showPgp(k){$('#pgp').replaceChildren(...PG[k].map(([e,ko,t])=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<h3>${e}<small>${ko}</small></h3><p style="margin:0"></p>`;d.querySelector('p').textContent=t;return d}))}
 seg('pgp',showPgp);showPgp('trip');
