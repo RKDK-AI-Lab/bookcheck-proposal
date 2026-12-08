@@ -122,6 +122,7 @@ nav.toc .logo{margin-right:8px;flex:none}
 .bq-q{font-family:Jua;font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:0 0 14px}
 #bqBody{margin-top:16px}#bqBody .pts{margin:8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips span{background:var(--blue2);color:var(--ink,#152238);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.chatseg button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}.chatseg .who{font-size:11px;font-weight:700;opacity:.75}
 .rv-done{color:var(--green);font-weight:700}
 .rvd{display:flex;gap:6px}.rvd i{width:7px;height:7px;border-radius:50%;background:#c9d6e8}.rvd i.on{background:var(--blue);width:18px;border-radius:4px}
 /* 레고 매칭 */
@@ -317,7 +318,8 @@ footer a{color:var(--blue)}
   <span class="kicker">5 · 포털사이트 검색창 대용으로 쓰기엔 아까워요</span>
   <h2>저는 이렇게 대화했어요</h2>
   <p class="lead">침착맨 챗GPT 편과 임현서 변호사 강의를 보고, 저도 AI를 검색창이 아니라 대화 상대로 대했어요. 책꼬지를 만들며 실제로 나눈 대화를 줄여 옮겼어요.</p>
-  <div class="seg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="ask">모르면 다시 묻기</button><button aria-pressed="false" data-chat="loose">생각나는 대로</button><button aria-pressed="false" data-chat="analogy">그래도 모르겠으면 비유로</button><button aria-pressed="false" data-chat="lazy">번거롭다고 말하기 ①</button><button aria-pressed="false" data-chat="lazy2">번거롭다고 말하기 ②</button><button aria-pressed="false" data-chat="stack">쌓아 두기</button><button aria-pressed="false" data-chat="sum">놓친 것 정리받기</button><button aria-pressed="false" data-chat="catch">AI 실수 찾기</button><button aria-pressed="false" data-chat="wow">같이 신나기</button><button aria-pressed="false" data-chat="mem">까먹지 않아요</button></div>
+  <p class="lead">돌아보면 저는 AI 앞에서 <b>진상 고객</b>이었다가, <b>초등학생</b>이었다가, <b>친구</b>였다가, <b>자기 할 말만 하고 전화 끊는 아부지</b>였어요. 탭마다 그때의 제 모드를 붙여 뒀어요.</p>
+  <div class="seg chatseg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="ask"><small class="who">초등학생</small>모르면 다시 묻기</button><button aria-pressed="false" data-chat="analogy"><small class="who">초등학생</small>그래도 모르겠으면 비유로</button><button aria-pressed="false" data-chat="loose"><small class="who">할 말만 하는 아부지</small>생각나는 대로</button><button aria-pressed="false" data-chat="sum"><small class="who">할 말만 하는 아부지</small>놓친 것 정리받기</button><button aria-pressed="false" data-chat="lazy"><small class="who">진상 고객</small>번거롭다고 말하기 ①</button><button aria-pressed="false" data-chat="lazy2"><small class="who">진상 고객</small>번거롭다고 말하기 ②</button><button aria-pressed="false" data-chat="stack"><small class="who">진상 고객</small>쌓아 두기</button><button aria-pressed="false" data-chat="catch"><small class="who">진상 고객</small>AI 실수 찾기</button><button aria-pressed="false" data-chat="wow"><small class="who">친구</small>같이 신나기</button><button aria-pressed="false" data-chat="mem"><small class="who">친구</small>까먹지 않아요</button></div>
   <div class="grid g2">
     <div class="chat" id="chatBox" aria-live="polite"></div>
     <div><div class="say" style="margin-top:0" id="chatNote"></div></div>
