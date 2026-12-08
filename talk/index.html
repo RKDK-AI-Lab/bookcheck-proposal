@@ -130,7 +130,7 @@ footer a{color:var(--blue)}
 
 <nav class="toc" aria-label="목차"><div class="wrap">
   <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
-  <a href="#s1">예언</a><a href="#s2">문돌이</a><a href="#s3">불편함</a><a href="#s4">레고</a><a href="#s5">대화</a><a href="#s6">사람의 힘</a><a href="#s7">PGP</a><a href="#s8">써 보세요</a><a href="#s9">소감</a><a href="#s10">숙제</a>
+  <a href="#s1">예언</a><a href="#s2">문돌이</a><a href="#s3">불편함</a><a href="#s4">레고</a><a href="#s5">대화</a><a href="#s6">사람의 힘</a><a href="#s7">PGP</a><a href="#s8">같이 고민</a><a href="#s9">소감</a><a href="#s10">숙제</a>
 </div></nav>
 
 <header class="band hero"><div class="wrap">
@@ -245,14 +245,23 @@ footer a{color:var(--blue)}
 </div></section>
 
 <section class="band alt" id="s8"><div class="wrap">
-  <span class="kicker">8 · 선생님들도 써 보세요</span>
-  <h2>집에 일찍 가기 위해서</h2>
-  <p class="lead">앱을 만들자는 게 아니에요. 매일 하는 글쓰기·정리 일을 AI에게 먼저 맡겨 보자는 거예요. 아래 문장을 복사해서 ChatGPT, Gemini, Claude 같은 AI에 그대로 붙여 보세요.</p>
-  <div class="grid g3" id="prompts"></div>
-  <h3 style="margin-top:32px">꼭 지킬 두 가지</h3>
+  <span class="kicker">8 · 같이 고민할게요</span>
+  <h2>선생님들은 이미 크리에이터세요</h2>
+  <p class="lead">캔바로 그림책까지 만들어 내시는 선생님들께 가정통신문 쓰는 법을 알려 드릴 필요는 없을 것 같아요. 그래서 "이렇게 쓰세요" 대신 이 말씀을 드리고 싶어요.</p>
+  <div class="say" style="max-width:none;font-size:19px">
+    <p>교실 밖 업무 하나하나까지 공들이시는 선생님들의 <b>소중한 체력과 시간</b>을 위해, 비전문가지만 같이 고민해 볼게요.</p>
+    <p style="margin:0"><b>AI로 바꿔 보고 싶은 업무가 있으면 언제든지 알려 주세요.</b></p>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <label for="askIn" style="font-weight:700">AI로 바꿔 보고 싶은 업무</label>
+    <p style="color:var(--mute);font-size:15px;margin:4px 0 10px">적고 [복사하기]를 눌러 카톡으로 보내 주세요. 같이 방법을 찾아볼게요.</p>
+    <textarea id="askIn" placeholder="예: 매달 반 활동 사진 골라서 정리하는 일이 오래 걸려요" style="width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical"></textarea>
+    <button class="btn" id="askCopy" style="margin-top:10px">복사하기</button>
+  </div>
+  <h3 style="margin-top:32px">써 보실 때 꼭 지킬 두 가지</h3>
   <div class="grid g2" style="margin-top:10px">
     <div class="card rule"><b>1</b><div><b>아이 이름, 사진, 건강 정보는 넣지 않기</b><br><span style="color:var(--mute)">"OO이"를 "한 아이"로 바꿔서 물어도 충분해요.</span></div></div>
-    <div class="card rule"><b>2</b><div><b>AI가 쓴 글은 꼭 한 번 읽고 고치기</b><br><span style="color:var(--mute)">AI도 틀려요. 최종 편집은 선생님이 하는 거예요.</span></div></div>
+    <div class="card rule"><b>2</b><div><b>AI가 쓴 글은 꼭 한 번 읽고 고치기</b><br><span style="color:var(--mute)">AI도 틀려요. 마지막 손질은 선생님이 하는 거예요.</span></div></div>
   </div>
 </div></section>
 
@@ -352,14 +361,8 @@ loose:[['Plan','구상하기','무엇을 만들지 머릿속에 그려 봐요.']
 function showPgp(k){$('#pgp').replaceChildren(...PG[k].map(([e,ko,t])=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<h3>${e}<small>${ko}</small></h3><p style="margin:0"></p>`;d.querySelector('p').textContent=t;return d}))}
 seg('pgp',showPgp);showPgp('trip');
 
-/* 8. 프롬프트 카드 */
-const PR=[['가정통신문','다음 주 감자 캐기 체험 때 챙겨 보낼 것(모자, 장갑, 여벌 옷)을 안내하는 가정통신문을 학부모님께 따뜻한 말투로, 다섯 문장 안으로 써 줘.'],
-['알림장 문구','오늘 한 아이가 친구와 장난감 때문에 다퉜다가 스스로 사과했어. 이 일을 부모님께 부드럽고 칭찬하는 말투로 세 문장 정도로 전해 줘.'],
-['활동 아이디어','만 5세 겨울 주제 실내 놀이 5가지를 알려 줘. 준비물이 적고 20분 안에 할 수 있는 것으로.'],
-['행사 준비','크리스마스 행사 준비할 일을 2주 전부터 날짜별 할 일 목록으로 만들어 줘. 담임 선생님 한 명 기준이야.'],
-['어려운 말 풀기','이 공문에 나온 말을 쉽게 설명해 줘: (여기에 문장 붙여 넣기)'],
-['다시 다듬기','방금 써 준 글, 조금 더 짧고 따뜻하게 바꿔 줘. 어려운 단어는 빼고.']];
-$('#prompts').replaceChildren(...PR.map(([h,t])=>{const d=document.createElement('div');d.className='card pc';d.innerHTML='<h3></h3><div class="p"></div><button class="btn ghost">복사하기</button>';d.querySelector('h3').textContent=h;d.querySelector('.p').textContent=t;d.querySelector('button').onclick=()=>copy(t);return d}));
+/* 8. 같이 고민 */
+$('#askCopy').onclick=()=>{const t=$('#askIn').value.trim();if(!t){$('#askIn').focus();toast('바꿔 보고 싶은 업무를 적어 주세요');return}copy('[AI로 바꿔 보고 싶은 업무]\n'+t)};
 
 /* 10. 숙제 */
 $('#hwGo').onclick=()=>{const t=$('#hwIn').value.trim();if(!t){$('#hwIn').focus();toast('귀찮은 일을 하나 적어 주세요');return}
