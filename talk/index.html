@@ -316,7 +316,7 @@ footer a{color:var(--blue)}
   <span class="kicker">5 · 포털사이트 검색창 대용으로 쓰기엔 아까워요</span>
   <h2>저는 이렇게 대화했어요</h2>
   <p class="lead">침착맨 챗GPT 편과 임현서 변호사 강의를 보고, 저도 AI를 검색창이 아니라 대화 상대로 대했어요. 책꼬지를 만들며 실제로 나눈 대화를 줄여 옮겼어요.</p>
-  <div class="seg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="ask">모르면 다시 묻기</button><button aria-pressed="false" data-chat="loose">생각나는 대로</button><button aria-pressed="false" data-chat="analogy">그래도 모르겠으면 비유로</button><button aria-pressed="false" data-chat="lazy">번거롭다고 말하기 ①</button><button aria-pressed="false" data-chat="lazy2">번거롭다고 말하기 ②</button><button aria-pressed="false" data-chat="stack">쌓아 두기</button><button aria-pressed="false" data-chat="catch">AI 실수 찾기</button><button aria-pressed="false" data-chat="wow">같이 신나기</button><button aria-pressed="false" data-chat="mem">까먹지 않아요</button></div>
+  <div class="seg" role="group" aria-label="대화 장면"><button aria-pressed="true" data-chat="ask">모르면 다시 묻기</button><button aria-pressed="false" data-chat="loose">생각나는 대로</button><button aria-pressed="false" data-chat="analogy">그래도 모르겠으면 비유로</button><button aria-pressed="false" data-chat="lazy">번거롭다고 말하기 ①</button><button aria-pressed="false" data-chat="lazy2">번거롭다고 말하기 ②</button><button aria-pressed="false" data-chat="stack">쌓아 두기</button><button aria-pressed="false" data-chat="sum">놓친 것 정리받기</button><button aria-pressed="false" data-chat="catch">AI 실수 찾기</button><button aria-pressed="false" data-chat="wow">같이 신나기</button><button aria-pressed="false" data-chat="mem">까먹지 않아요</button></div>
   <div class="grid g2">
     <div class="chat" id="chatBox" aria-live="polite"></div>
     <div><div class="say" style="margin-top:0" id="chatNote"></div></div>
@@ -521,6 +521,8 @@ $$('#lego .brick').forEach(b=>b.onclick=()=>{b.setAttribute('aria-expanded',b.ge
 
 /* 5. 대화 비교 */
 const CH={
+sum:{msgs:[['me','막 진도 나가다 보니 정신이 없네요. 지금까지 하다가 놓친 부분 정리해 줘. 내가 결정해야 할 것도 알려 줘.'],['ai','정리해 드릴게요.\n\n✅ 끝난 것: 카메라 인식, 대여 기록, 초대 코드\n⏳ 하다 만 것: 반납 화면, 관리자 페이지 점검\n🙋 결정이 필요한 것: ① 아이 이름은 어디까지 가릴까요? ② 서버 새 버전은 언제 올릴까요?'],['me','① 가운데 글자만 가리자. ② 아침에 바로 올릴게.']],
+ note:'<p><b>제가 한 것:</b> 정신없이 달리다가 중간중간 "놓친 거 정리해 줘, 내가 결정할 것만 알려 줘"라고 했어요.</p><p>AI가 끝난 일, 하다 만 일, 제가 정해야 할 일을 나눠 줘요. 저는 결정만 하면 돼요. 일 잘하는 비서에게 브리핑받는 느낌이에요.</p>'},
 ask:{msgs:[['me','서버는 저장하는 곳인 줄 알았어요.'],['ai','그것도 맞아요! 책꼬지에는 서버가 세 개 있어요. 화면을 보여 주는 곳(GitHub), 기록하는 곳(구글 시트), 일하는 곳(Apps Script)이요.'],['me','아하, 그럼 일하는 곳은 정확히 뭘 하는 거예요?']],
  note:'<p><b>제가 한 것:</b> 모르는 말은 부끄러워하지 않고 계속 물었어요.</p><p>AI는 "그것도 맞아요" 하고 맞장구부터 쳐 주니까, 엉뚱한 질문도 편하게 던질 수 있었어요.</p>'},
 loose:{msgs:[['me','그 뭐냐 게임 캐릭터 능력치 육각형 같은 거, 감수성 또 뭐였지? 끝까지 해내는 거, 완결력? 그런 말 있나'],['ai','육각형 능력치로 그려 볼게요. 감수성, 관찰력, 기획력, 추진력, 설득력, 그리고 말씀하신 끝까지 해내는 힘은 "완결력"으로 넣을게요. 이렇게 정리하면 맞을까요?'],['me','오 그거예요!']],
