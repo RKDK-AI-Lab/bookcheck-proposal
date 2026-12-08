@@ -49,7 +49,7 @@ nav.toc .logo{margin-right:8px;flex:none}
 .stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 16px}
 .stats b{display:block;font-family:Jua;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1;color:var(--yel)}
 .stats span{font-size:14px;color:#dce8f7;line-height:1.5}
-.stats.lt{margin:22px 0 0}.stats.lt div{background:#fff;border-color:var(--line)}.stats.lt b{color:var(--blue)}.stats.lt span{color:var(--mute)}
+.stats.lt{margin:22px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}.stats.lt div{background:#fff;border-color:var(--line)}.stats.lt b{color:var(--blue)}.stats.lt span{color:var(--mute)}
 /* 영상 */
 .video{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -391,14 +391,14 @@ footer a{color:var(--blue)}
   </div>
   <div class="feel" style="margin-top:36px">
     <span class="tag">아이 교육 관점으로는</span>
-    <h2>앞으로 아이들 교육은 어떻게 해야 할까?</h2>
+    <h2>앞으로 자식 교육은 어떻게 해야 할까?</h2>
   <div class="grid g3" style="margin:18px 0;align-items:start">
     <details class="card fold"><summary><h3>'세무냥이' 사건</h3></summary><p>세무사 시험 수석 합격자가 초소형 카메라와 AI로 부정행위를 했다고 자수했어요. 정답 맞히기만으로는 안 되는 시대예요.</p></details>
     <details class="card fold"><summary><h3>AI 안경이 한국에도</h3></summary><p>삼성과 구글이 만든 AI 안경이 12월 10일 국내에 나와요. 대화하는 AI가 들어 있고, 실시간 통역도 된대요.</p></details>
     <details class="card fold"><summary><h3>AI 노래가 멜론 1위</h3></summary><p>11월, AI로 작곡하고 노래한 곡이 처음으로 멜론 톱100 1위에 올랐어요.</p></details>
   </div>
   <div class="say">
-    <p>이번에 직접 만들어 보면서 확신이 들었어요. 제 스스로 일주일 전의 저와 지금의 저만 비교해도 그래요. 몇 개월치는 발전한 것 같거든요. 앞으로 교육의 본질은 정답을 외우는 사람이 아니라, <b>만드는 사람</b>을 키우는 거라고요. 또 하나 확실한 건, AI로 프로젝트 하나를 끝까지 완성해 본 사람과 아닌 사람의 차이는 계속 벌어질 거라는 거예요.</p>
+    <p>교육 전문가가 아닌, 두 아이를 키우는 아빠로서의 생각이에요. 직접 만들어 보니, 제 아이들이 살아갈 세상에서는 정답을 잘 외우는 것보다 <b>뭔가를 직접 만들어 보는 경험</b>이 더 중요해지지 않을까 싶었어요. 일주일 전의 저와 지금의 저만 비교해도, 프로젝트 하나를 끝까지 해 본 경험이 몇 개월치 공부만큼 컸거든요.</p>
   </div>
   </div>
   <div class="feel" style="margin-top:36px">
@@ -431,6 +431,34 @@ footer a{color:var(--blue)}
   </div>
 </div></section>
 
+
+
+<section class="band" id="made"><div class="wrap">
+  <span class="kicker">덤 · 강추! 이 페이지는 이렇게 만들었어요</span>
+  <h2>지금 보고 계신 이 페이지도</h2>
+  <p class="lead">이 발표 자료도, 제안서도 전부 Claude가 만들었어요. 저는 어떤 메시지를 전달하고 싶은지만 브레인스토밍하듯 쭉쭉 던졌고, Claude가 앱을 만들며 나눴던 대화 내용들과 버무려서 인터랙티브 웹페이지로 만들어 줬어요.</p>
+  <p class="lead">고칠 때도 "몇 번째 섹션 몇 번째 문단 몇 번째 줄"을 말로 설명하지 않았어요. 검토용 페이지를 만들어 달라고 해서, 고칠 자리를 손가락으로 짚고 말풍선 댓글을 달았어요. 위치는 알아서 전달되고, 저는 무엇을 고칠지만 말하면 돼요. 회의실에서 인쇄물에 빨간 펜으로 표시하던 감각 그대로라, 처음 써 보는 사람도 바로 알아들어요. 효율성이 극강이에요.</p>
+  <div class="stats lt">
+    <div><b>40개</b><span>1차 검토 댓글</span></div>
+    <div><b>33개</b><span>2차 검토 댓글</span></div>
+    <div><b>31개</b><span>3차 검토 댓글</span></div>
+    <div><b>39개</b><span>4차 검토 댓글</span></div>
+  </div>
+  <p class="lead" style="margin-top:16px">캡처해서 하나씩 설명하던 때는 몇 군데 고치기도 버거웠는데, 짚고 적기만 하면 되니 검토할 때마다 30개가 넘게 나왔어요.</p>
+  <div class="say" style="max-width:none;margin-top:14px"><p><b>직접 해 보시려면 (Claude 기본 기능이라 따로 설치할 건 없어요)</b></p>
+    <p>① 만든 페이지나 문서를 두고 이렇게 말해요. <span class="cmd">이 페이지를 검토용으로 올려 줘</span></p>
+    <p>② 올라온 페이지에서 고칠 곳을 길게 눌러 말풍선 댓글을 달아요.</p>
+    <p style="margin:0">③ 다 달았으면 채팅에 한 마디. <span class="cmd">댓글 반영해 줘</span></p></div>
+  <div class="demo">
+    <div class="ph"><div class="phs">
+      <div class="pht"><span class="phl"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span></span><small>검토용</small></div>
+      <div class="phb" id="rvBody"></div>
+      <div class="phc"><button id="rvPrev" aria-label="이전">이전</button><span id="rvDots" class="rvd"></span><button id="rvNext" aria-label="다음">다음</button></div>
+    </div></div>
+    <div><ol class="dsteps" id="rvSteps"></ol></div>
+  </div>
+</div></section>
+
 <section class="band" id="survey"><div class="wrap">
   <span class="kicker">설명회 어떠셨나요?</span>
   <h2>짧은 의견 부탁드려요</h2>
@@ -446,31 +474,6 @@ footer a{color:var(--blue)}
     <button class="btn" id="svGo" type="submit" style="margin-top:14px">보내기</button>
     <p id="svMsg" aria-live="polite" style="margin:10px 0 0;font-weight:700"></p>
   </form>
-</div></section>
-
-<section class="band" id="made"><div class="wrap">
-  <span class="kicker">덤 · 강추! 이 페이지는 이렇게 만들었어요</span>
-  <h2>지금 보고 계신 이 페이지도</h2>
-  <p class="lead">이 발표 자료도, 제안서도 전부 Claude가 만들었어요. 저는 어떤 메시지를 전달하고 싶은지만 브레인스토밍하듯 쭉쭉 던졌고, Claude가 앱을 만들며 나눴던 대화 내용들과 버무려서 인터랙티브 웹페이지로 만들어 줬어요.</p>
-  <p class="lead">고칠 때도 "몇 번째 섹션 몇 번째 문단 몇 번째 줄"을 말로 설명하지 않았어요. 검토용 페이지를 만들어 달라고 해서, 고칠 자리를 손가락으로 짚고 말풍선 댓글을 달았어요. 위치는 알아서 전달되고, 저는 무엇을 고칠지만 말하면 돼요. 회의실에서 인쇄물에 빨간 펜으로 표시하던 감각 그대로라, 처음 써 보는 사람도 바로 알아들어요. 효율성이 극강이에요.</p>
-  <div class="stats lt">
-    <div><b>40개</b><span>1차 검토 댓글</span></div>
-    <div><b>33개</b><span>2차 검토 댓글</span></div>
-    <div><b>31개</b><span>3차 검토 댓글</span></div>
-  </div>
-  <p class="lead" style="margin-top:16px">캡처해서 하나씩 설명하던 때는 몇 군데 고치기도 버거웠는데, 짚고 적기만 하면 되니 검토할 때마다 30개가 넘게 나왔어요.</p>
-  <div class="say" style="max-width:none;margin-top:14px"><p><b>직접 해 보시려면 (Claude 기본 기능이라 따로 설치할 건 없어요)</b></p>
-    <p>① 만든 페이지나 문서를 두고 이렇게 말해요. <span class="cmd">이 페이지를 검토용으로 올려 줘</span></p>
-    <p>② 올라온 페이지에서 고칠 곳을 길게 눌러 말풍선 댓글을 달아요.</p>
-    <p style="margin:0">③ 다 달았으면 채팅에 한 마디. <span class="cmd">댓글 반영해 줘</span></p></div>
-  <div class="demo">
-    <div class="ph"><div class="phs">
-      <div class="pht"><span class="phl"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span></span><small>검토용</small></div>
-      <div class="phb" id="rvBody"></div>
-      <div class="phc"><button id="rvPrev" aria-label="이전">이전</button><span id="rvDots" class="rvd"></span><button id="rvNext" aria-label="다음">다음</button></div>
-    </div></div>
-    <div><ol class="dsteps" id="rvSteps"></ol></div>
-  </div>
 </div></section>
 
 <footer class="band" style="padding-top:28px;padding-bottom:40px"><div class="wrap">
