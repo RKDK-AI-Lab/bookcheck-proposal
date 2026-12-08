@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>두 아들 아빠의 눕코딩 일기 — 어린이집 도서 대여 서비스 웹페이지 제작기(ing)</title>
+<title>두 아들 아빠의 눕코딩 일기 — 어린이집 도서 대여 서비스 웹 앱 제작기(ing)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
@@ -70,6 +70,44 @@ nav.toc .logo{margin-right:8px;flex:none}
 .flow{display:flex;flex-direction:column;gap:10px}
 .flow div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center}
 .flow b{font-family:Jua;font-weight:400;font-size:20px;color:var(--blue);width:28px;flex:none}
+.demo{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.ph{background:#152238;border-radius:38px;padding:10px;box-shadow:0 18px 40px rgba(21,34,56,.25);max-width:340px;margin:0 auto;width:100%}
+.phs{background:#f5f7fb;border-radius:30px;overflow:hidden;display:flex;flex-direction:column;height:560px}
+.pht{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;background:#fff}
+.pht small{font-size:12px;font-weight:700;color:#fff;background:var(--blue);border-radius:99px;padding:3px 10px}
+.phl .logo{font-size:18px}.phl .logo svg{width:22px;height:22px}
+.phb{flex:1;padding:12px 14px;overflow:auto;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.phc{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-top:1px solid var(--line)}
+.phc button{border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:var(--blue2);color:var(--blue)}
+.phc button:disabled{opacity:.35}
+#phDots{display:flex;gap:6px}#phDots i{width:7px;height:7px;border-radius:50%;background:#c9d6e8}#phDots i.on{background:var(--blue);width:18px;border-radius:4px}
+.m-hero{background:var(--blue);color:#fff;border-radius:16px;padding:14px}.m-hero b{font-family:Jua;font-weight:400;font-size:20px;display:block}
+.m-big{background:var(--blue);color:#fff;border-radius:18px;text-align:center;padding:26px 0;font-family:Jua;font-size:30px}
+.m-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.m-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #eef2f7}.m-row:last-child{border:0}
+.m-row small{color:var(--mute)}
+.m-cam{position:relative;flex:1;min-height:300px;background:#3b3329;border-radius:16px;overflow:hidden}
+.m-cam .fr{position:absolute;inset:4% 4% 18% 4%;border:2px solid rgba(255,255,255,.85);border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.m-cam .bk{width:34px;height:150px;border-radius:4px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;color:#fff;font-size:12px;font-weight:700}
+.m-cam .sh{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:54px;height:54px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.5);box-shadow:0 0 0 3px #fff inset}
+.m-load{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(21,34,56,.85);color:#fff;border-radius:16px;text-align:center;padding:20px}
+.m-spin{width:40px;height:40px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:var(--yel);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.m-dlg{background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.m-dlg .cv{display:grid;grid-template-columns:90px 1fr;gap:10px;margin:8px 0}
+.m-tile{height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Jua;font-size:17px;text-align:center;padding:6px}
+.m-btns{display:flex;gap:8px}.m-btns span{flex:1;text-align:center;padding:9px 0;border-radius:10px;font-weight:700;background:var(--blue);color:#fff}.m-btns span.g{background:#eef2f7;color:var(--ink)}
+.m-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.m-stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}.m-stats b{display:block;font-family:Jua;font-weight:400;font-size:22px;color:var(--blue)}.m-stats small{font-size:11px;color:var(--mute)}
+.m-tabs{display:flex;gap:4px;overflow:hidden}.m-tabs span{font-size:12px;padding:5px 9px;border-radius:99px;background:#eef2f7;white-space:nowrap}.m-tabs span.on{background:var(--blue);color:#fff}
+.m-pin{display:flex;justify-content:center;gap:10px;margin:14px 0}.m-pin i{width:14px;height:14px;border-radius:50%;background:var(--blue)}
+.m-tap{outline:3px solid var(--yel);outline-offset:3px;animation:tp 1.2s ease-in-out infinite}
+@keyframes tp{50%{outline-color:transparent}}
+.dsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dsteps li{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:.15s}
+.dsteps li b{flex:none;width:28px;height:28px;border-radius:50%;background:#eef2f7;color:var(--mute);display:grid;place-items:center;font-size:14px}
+.dsteps li h3{font-size:18px;margin:0}.dsteps li p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.dsteps li.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue) inset}.dsteps li.on b{background:var(--blue);color:#fff}
+@media(max-width:760px){.demo{grid-template-columns:1fr}.phs{height:520px}}
 /* 레고 매칭 */
 .lego{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .brick{position:relative;border:0;border-radius:14px;padding:22px 16px 16px;text-align:left;color:#fff;min-height:132px;transition:transform .15s}
@@ -142,13 +180,13 @@ footer a{color:var(--blue)}
 
 <nav class="toc" aria-label="목차"><div class="wrap">
   <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
-  <a href="#s1">예언</a><a href="#s2">문돌이</a><a href="#s3">불편함</a><a href="#s4">레고</a><a href="#s5">대화</a><a href="#s6">사람의 힘</a><a href="#s7">PGP</a><a href="#s8">같이 고민</a><a href="#s9">소감</a><a href="#s10">숙제</a>
+  <a href="#s1">예언</a><a href="#s2">문돌이</a><a href="#s3">불편함</a><a href="#demo">둘러보기</a><a href="#s4">레고</a><a href="#s5">대화</a><a href="#s6">사람의 힘</a><a href="#s7">PGP</a><a href="#s8">같이 고민</a><a href="#s9">소감</a><a href="#s10">숙제</a>
 </div></nav>
 
 <header class="band hero"><div class="wrap">
-  <span class="kicker">어린이집 도서 대여 서비스 웹페이지 제작기 (ing)</span>
+  <span class="kicker">어린이집 도서 대여 서비스 웹 앱 제작기 (ing)</span>
   <h1>문돌이 of 문돌이이자,<br>두 아들 아빠의 <em>눕코딩 일기</em></h1>
-  <p class="lead">코딩을 한 줄도 모르는 학부모가 AI와 대화하며 책 대여 웹페이지 '책꼬지'를 만들어 본 이야기예요. 아직 만드는 중이에요.</p>
+  <p class="lead">코딩을 한 줄도 모르는 학부모가 AI와 대화하며 책 대여 웹 앱 '책꼬지'를 만들어 본 이야기예요. 아직 만드는 중이에요.</p>
   <div class="stats">
     <div><b id="stDays">6일</b><span>12/3 아이디어부터 오늘까지</span></div>
     <div><b>0원</b><span>지금까지 든 비용</span></div>
@@ -219,6 +257,21 @@ footer a{color:var(--blue)}
       <p><b>한 줄 메시지</b></p>
       <p>저에게는 <b>불편하다는 마음</b>이 제일 큰 출발점이었어요.</p><p>주름빨대도 그렇게 태어났대요. 1930년대 미국에서 한 아빠가, 어린 딸이 곧은 빨대로 밀크셰이크를 마시느라 애쓰는 걸 봤어요. 그래서 주름을 만들었고, 빨대가 구부러지게 됐죠.</p><p>선생님들도 "AI 시대에 이거 너무 노가다인데?" 싶은 일이 분명히 있을 거예요. 그게 AI한테 처음 맡겨 볼 일이에요.</p>
     </div>
+  </div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+  <span class="kicker">책꼬지 둘러보기</span>
+  <h2>부모님 화면과 관리자 화면</h2>
+  <p class="lead">실제 화면을 그대로 옮긴 연습용 화면이에요. 위에서 화면을 고르고, 폰 아래 [다음]을 눌러 넘겨 보세요.</p>
+  <div class="seg" role="group" aria-label="화면 고르기"><button aria-pressed="true" data-mode="parent">부모님 화면</button><button aria-pressed="false" data-mode="admin">관리자 화면</button></div>
+  <div class="demo">
+    <div class="ph"><div class="phs">
+      <div class="pht"><span class="phl"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span></span><small id="phTag">부모님</small></div>
+      <div class="phb" id="phBody"></div>
+      <div class="phc"><button id="phPrev" aria-label="이전">이전</button><span id="phDots"></span><button id="phNext" aria-label="다음">다음</button></div>
+    </div></div>
+    <div><ol class="dsteps" id="dSteps"></ol></div>
   </div>
 </div></section>
 
@@ -316,7 +369,7 @@ footer a{color:var(--blue)}
     <a href="https://www.youtube.com/results?search_query=%EC%9D%B4%EB%A9%B4%EC%84%9C%EB%8B%A4" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>임현서 변호사 유튜브 '이면서다'</b><br><small>AI를 검색창으로만 쓰면 아깝다는 걸 알게 해 준 무료 강의가 있어요.</small></div></div></a>
     <a href="https://www.metroseoul.co.kr/article/20261101500103" target="_blank" rel="noopener"><div class="card"><span class="ic">✎</span><div><b>임현서 변호사의 '30일 꽁짜 AI챌린지'</b><br><small>사진을 수채화로 바꾸기, 메뉴판 만들기 같은 쉬운 과제로 하루 하나씩. 소개 기사로 연결돼요.</small></div></div></a>
     <a href="https://youtu.be/2QRlYi48IxU" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>침착맨 채널 — GPT 개발자들 출연 영상</b><br><small>재밌게 보다 보면 AI가 어디까지 왔는지 감이 와요.</small></div></div></a>
-    <a href="../app/" target="_blank" rel="noopener"><div class="card"><span class="ic">📚</span><div><b>책꼬지 앱</b><br><small>시범 운영 중이에요. 불편한 점은 앱의 [의견 보내기]로 알려 주세요.</small></div></div></a>
+    <a href="../app/" target="_blank" rel="noopener"><div class="card"><span class="ic">📚</span><div><b>책꼬지 웹 앱</b><br><small>시범 운영 중이에요. 불편한 점은 앱의 [의견 보내기]로 알려 주세요.</small></div></div></a>
     <a href="../" target="_blank" rel="noopener"><div class="card"><span class="ic">✉</span><div><b>책꼬지 도입 제안서</b><br><small>어떻게 만들었는지, 왜 필요한지 더 자세히 보실 수 있어요.</small></div></div></a>
   </div>
 </div></section>
@@ -344,6 +397,27 @@ $$('#wish .chip').forEach(c=>c.onclick=()=>{const on=c.getAttribute('aria-presse
 
 /* 3. 전후 */
 seg('ba',v=>{$('#baBefore').hidden=v!=='before';$('#baAfter').hidden=v!=='after'});
+
+/* 둘러보기: 부모님 / 관리자 연습 화면 */
+const tileC=(t,c)=>`<div class="m-tile" style="background:${c}">${t}</div>`;
+const DM={parent:[
+ ['초대 링크로 들어가요','앱 설치도, 아이디·비밀번호도 없어요. 링크 하나면 우리 아이 화면이 열려요.',`<div class="m-hero"><b>파랑새반 홍O동 가족</b>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</div><div class="m-big m-tap">대여</div><div class="m-card"><b>지금 빌린 책</b><div class="m-row"><span>구름빵</span><small>12-05</small></div></div>`],
+ ['책을 찰칵 찍어요','제목이 보이게 놓으면 여러 권도 한 번에 찍혀요. 책등만 보여도 읽어요.',`<div class="m-cam"><div class="fr"><div class="bk" style="background:#e5484d">겨울이 좋아</div><div class="bk" style="background:#2f8f5b">팥죽 할멈</div><div class="bk" style="background:#d99a00">눈사람</div></div><div class="sh m-tap"></div></div><small style="color:var(--mute);text-align:center">책 제목이 바로 보이게, 겹치지 않게 놓고 찍어 주세요.</small>`],
+ ['AI가 제목을 읽어요','사진 속 글자를 읽고, 책 정보를 찾아와요. 보통 몇 초면 끝나요.',`<div class="m-load"><div class="m-spin"></div><b>1/2 · AI가 사진 속 책 제목을 읽고 있어요</b><small>2/2 · 책 정보 서버에서 찾고 있어요 (3권)</small></div>`],
+ ['"이 책이 맞나요?"','찾은 표지와 정보를 보고 맞으면 [맞아요]. 아니면 다음 후보를 보거나 제목만 확인해요.',`<div class="m-dlg"><b>이 책이 맞나요?</b> <small style="color:var(--mute)">(3권 중 1번째)</small><div class="cv">${tileC('겨울이<br>좋아','#e5484d')}<div><div class="m-row"><small>제목</small><span>겨울이 좋아</span></div><div class="m-row"><small>저자</small><span>○○○</span></div><div class="m-row"><small>출판사</small><span>○○출판</span></div></div></div><div class="m-btns"><span class="m-tap">맞아요</span><span class="g">아니에요</span></div></div>`],
+ ['대여 끝!','[대여하기]를 누르면 구글 시트 장부에 자동으로 적혀요. 손으로 쓸 일이 없어요.',`<div class="m-card" style="text-align:center;padding:22px"><div style="font-size:40px">📚</div><b style="font-family:Jua;font-size:22px;font-weight:400">3권 빌렸어요!</b><br><small style="color:var(--mute)">반납은 현관 반납 책꽂이에서 해요.</small></div><div class="m-card"><b>지금 빌린 책</b><div class="m-row"><span>겨울이 좋아</span><small>12-11</small></div><div class="m-row"><span>팥죽 할멈</span><small>12-11</small></div><div class="m-row"><span>눈사람</span><small>12-11</small></div></div>`]],
+admin:[
+ ['비밀번호로 들어가요','관리자 화면은 따로 있는 주소로, 정해 둔 비밀번호를 넣어야 열려요.',`<div class="m-card" style="text-align:center;padding:24px 12px"><b style="font-family:Jua;font-size:22px;font-weight:400">관리자</b><div class="m-pin"><i></i><i></i><i></i><i></i><i></i><i></i></div><small style="color:var(--mute)">☑ 이 폰에서 기억하기</small><div class="m-btns" style="margin-top:12px"><span class="m-tap">들어가기</span></div></div>`],
+ ['한눈에 보기','승인을 기다리는 가족, 지금 빌려 간 책, 새로 온 의견 수가 바로 보여요.',`<div class="m-stats"><div><b>1</b><small>승인 대기</small></div><div><b>12</b><small>대여 중</small></div><div><b>2</b><small>안 읽은 의견</small></div></div><div class="m-tabs"><span class="on">승인 대기</span><span>가족 목록</span><span>직접 만들기</span><span>반 관리</span></div><div class="m-card"><small style="color:var(--mute)">새 신청이 오면 메일로도 알려 줘요.</small></div>`],
+ ['가족 신청 승인','새 가족이 신청하면 [승인]만 누르면 돼요. 바로 그 가족 폰에서 화면이 열려요.',`<div class="m-tabs"><span class="on">승인 대기</span><span>가족 목록</span></div><div class="m-card"><b>파랑새반 홍O동 가족</b><br><small style="color:var(--mute)">12-11 신청</small><div class="m-btns" style="margin-top:8px"><span class="m-tap">승인</span><span class="g">거절</span><span class="g">링크 보내기</span></div></div>`],
+ ['가족 목록','가족을 찾고, 초대 링크를 다시 보내거나, 졸업한 가족은 꺼 둘 수 있어요.',`<div class="m-tabs"><span>승인 대기</span><span class="on">가족 목록</span></div><div class="m-card" style="color:var(--mute)">🔍 이름으로 찾기</div><div class="m-card"><div class="m-row"><span>파랑새반 홍O동</span><small class="m-tap">링크 보내기</small></div><div class="m-row"><span>파랑새반 김O솔</span><small>링크 보내기</small></div><div class="m-row"><span>노랑새반 이O준</span><small>끄기</small></div></div>`],
+ ['기록은 구글 시트에','누가 언제 무슨 책을 빌렸는지, 부모님 의견까지 장부처럼 쌓여요. 따로 입력할 일이 없어요.',`<div class="m-card" style="padding:0;overflow:hidden"><div style="background:#e8f0e8;padding:6px 10px;font-weight:700;font-size:12px">구글 시트 · 대여</div><div class="m-row" style="padding:6px 10px"><small>12-11</small><span>홍O동</span><span>겨울이 좋아</span></div><div class="m-row" style="padding:6px 10px"><small>12-11</small><span>홍O동</span><span>팥죽 할멈</span></div><div class="m-row" style="padding:6px 10px"><small>12-10</small><span>김O솔</span><span>구름빵</span></div></div><div class="m-card"><b>의견</b><div class="m-row"><span>반납은 어떻게 하나요?</span></div></div>`]]};
+let dMode='parent',dStep=0;
+function dShow(){const L=DM[dMode];const [h,t,html]=L[dStep];$('#phBody').innerHTML=html;$('#phTag').textContent=dMode==='parent'?'부모님':'관리자';
+  $('#phDots').innerHTML=L.map((_,k)=>`<i class="${k===dStep?'on':''}"></i>`).join('');$('#phPrev').disabled=dStep===0;$('#phNext').disabled=dStep===L.length-1;
+  $('#dSteps').innerHTML='';L.forEach(([a,b],k)=>{const li=document.createElement('li');li.className=k===dStep?'on':'';li.innerHTML=`<b>${k+1}</b><div><h3></h3><p></p></div>`;li.querySelector('h3').textContent=a;li.querySelector('p').textContent=b;li.onclick=()=>{dStep=k;dShow()};$('#dSteps').append(li)})}
+$('#phPrev').onclick=()=>{if(dStep>0){dStep--;dShow()}};$('#phNext').onclick=()=>{if(dStep<DM[dMode].length-1){dStep++;dShow()}};
+seg('mode',m=>{dMode=m;dStep=0;dShow()});dShow();
 
 /* 4. 레고 */
 $$('#lego .brick').forEach(b=>b.onclick=()=>{b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');const n=$$('#lego .brick[aria-expanded=true]').length;$('#legoEcho').textContent=n===5?'다섯 개 모두 이미 써 본 기능이죠? 저는 이걸 이어 붙였을 뿐이에요.':n?`${n}/5 맞혀 봤어요`:''});
@@ -377,7 +451,7 @@ $('#hxAll').onclick=()=>{HX.forEach((_,k)=>setTimeout(()=>hxPick(k),k*180))};hxD
 
 /* 7. PGP */
 const PG={trip:[['Plan','사전활동','우리가 사는 제주의 동네 이름과 위치, 감귤에 대해 알아봤어요.'],['Go','본 활동','감귤을 직접 따서 맛보고, 정원을 거닐며 풍경을 그렸어요.'],['Play','사후활동','딴 감귤을 소중한 사람과 나누고, 나만의 정원을 꾸몄어요.']],
-app:[['Plan','구상하기','손글씨 대여장이 불편하다 → 찰칵 한 번으로 끝낼 수 없을까?'],['Go','만들어 보기','AI에게 묻고 또 물으며 웹페이지를 만들고, 원장님과 직접 써 봤어요.'],['Play','고치며 놀기','"느려요" "글자를 잘못 읽어요" → 고치고 다시 써 보는 중이에요.']],
+app:[['Plan','구상하기','손글씨 대여장이 불편하다 → 찰칵 한 번으로 끝낼 수 없을까?'],['Go','만들어 보기','AI에게 묻고 또 물으며 웹 앱을 만들고, 원장님과 직접 써 봤어요.'],['Play','고치며 놀기','"느려요" "글자를 잘못 읽어요" → 고치고 다시 써 보는 중이에요.']],
 loose:[['Plan','구상하기','무엇을 만들지 머릿속에 그려 봐요.'],['Go','만들어 보기','나뭇가지, 돌, 솔방울 같은 자연물로 직접 만들어요.'],['Play','다시 쌓기','안 되면 허물고 다시 쌓아요. 실패도 놀이가 돼요.']]};
 function showPgp(k){$('#pgp').replaceChildren(...PG[k].map(([e,ko,t])=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<h3>${e}<small>${ko}</small></h3><p style="margin:0"></p>`;d.querySelector('p').textContent=t;return d}))}
 seg('pgp',showPgp);showPgp('trip');
