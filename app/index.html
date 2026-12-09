@@ -58,6 +58,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 #splash .dots{display:flex;gap:8px}#splash .dots i{width:9px;height:9px;border-radius:50%;background:#ffd34d;animation:dt 1s infinite ease-in-out}
 #splash .dots i:nth-child(2){animation-delay:.15s}#splash .dots i:nth-child(3){animation-delay:.3s}
 @keyframes dt{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}}
+.inapp{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;background:#fff4d6;border-bottom:1px solid #f0d78c;padding:10px 14px;font-size:14px}.inapp b{width:100%}.inapp span{flex:1;min-width:180px;color:#6b5200}.inapp button{font:inherit;font-weight:700;border:0;border-radius:10px;background:#1f5fbf;color:#fff;padding:8px 12px}
+.famcode{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:14px;margin:12px 0;text-align:center}.famcode small{color:var(--mute)}.famcode b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:34px;letter-spacing:6px;margin:2px 0}.famcode p{margin:0 0 8px;font-size:13px;color:var(--mute)}
 .a2hs{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px 12px 14px;margin-bottom:12px}
 .a2hs .a2i{font-size:26px}.a2hs div{flex:1}.a2hs b{display:block}.a2hs small{color:var(--mute);font-size:13px}
 .a2hs .btn.sm{width:auto;min-height:40px;padding:0 14px;font-size:15px}.a2hs .x{border:0;background:none;font-size:22px;color:var(--mute);width:36px;height:40px;cursor:pointer}
@@ -172,6 +174,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <button class="btn ghost" id="waitOther" style="max-width:320px">초대코드를 받았어요</button>
 </section>
 
+<div class="inapp" id="inapp" hidden><b>카카오톡 안에서 열렸어요</b><span>여기선 로그인이 자주 풀려요. 사파리·크롬으로 열어 주세요.</span><button id="inappGo">다른 브라우저로 열기</button></div>
 <section id="home" hidden>
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><small id="ver">v0.1</small></div>
   <div class="hello"><h1 id="hi">환영합니다</h1><p>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</p></div>
@@ -179,6 +182,12 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <button class="btn big" id="goLend">대여</button>
   <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
   <p class="note">반납은 현관 반납 책꽂이에서 해요.</p>
+  <div class="famcode" id="famBox" hidden>
+    <small>우리 가족 코드</small>
+    <b id="famCode"></b>
+    <p>캡처해 두세요. 다른 폰이나 브라우저에서는 이 코드로 들어와요.</p>
+    <button class="btn ghost" id="famShare">가족에게 코드 보내기</button>
+  </div>
   <button class="btn ghost" id="fbBtn">의견 보내기</button>
   <button class="linkbtn" id="a2how" style="display:block;margin:6px auto 0" hidden>홈 화면에 추가하는 방법</button>
   <footer>책꼬지</footer>
@@ -246,7 +255,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.23';
+const VER='v0.24';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -302,7 +311,7 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;showA2()});
 addEventListener('appinstalled',()=>{$('#a2hs').hidden=true});
-function showA2(){$('#a2how').hidden=standalone;if(standalone||store.get('bc-a2hs'))return;$('#a2hs').hidden=false}
+function showA2(){$('#a2how').hidden=standalone||/KAKAOTALK/i.test(navigator.userAgent);if(standalone||/KAKAOTALK/i.test(navigator.userAgent)||store.get('bc-a2hs'))return;$('#a2hs').hidden=false}
 $('#a2X').onclick=()=>{$('#a2hs').hidden=true;store.set('bc-a2hs','x')};
 $('#a2Close').onclick=()=>$('#dlgA2').close();
 $('#a2how').onclick=()=>{installEvt=null;$('#a2Go').click()};
@@ -336,9 +345,18 @@ $('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').val
 $('#codeGo').onclick=()=>{const c=$('#codeIn').value.trim().toUpperCase();if(c.length!==6){$('#joinErr').textContent='초대코드 6자리를 넣어 주세요.';return}enter(c)};
 $('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('#joinErr').textContent=''};
 
+/* ----- 카톡 안 브라우저 / 가족 코드 ----- */
+const inKakao=/KAKAOTALK/i.test(navigator.userAgent);
+function shareUrl(){const u=new URL(location.href);u.search='';if(code)u.searchParams.set('c',code);return u.toString()}
+if(inKakao){$('#inapp').hidden=false;$('#inappGo').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(shareUrl())}}
+function showFam(){if(!code)return;$('#famCode').textContent=code;$('#famBox').hidden=false}
+$('#famShare').onclick=async()=>{const t=`책꼬지 우리 가족 코드: ${code}\n아래 링크를 열면 바로 들어가요.`;const url=shareUrl();
+  try{if(navigator.share){await navigator.share({title:'책꼬지',text:t,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t+'\n'+url);$('#famShare').textContent='복사했어요! 카톡에 붙여 넣으세요'}catch(e){$('#famShare').textContent='코드: '+code}};
+
 /* ----- 홈 ----- */
 async function goHome(){
-  show('home');showA2();$('#hi').textContent=kid.name?`${kid.cls} ${kid.name} 가족`:'어서 오세요!';
+  show('home');showA2();showFam();$('#hi').textContent=kid.name?`${kid.cls} ${kid.name} 가족`:'어서 오세요!';
   loadLoans();
 }
 async function loadLoans(){
