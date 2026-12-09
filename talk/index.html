@@ -578,7 +578,7 @@ $('#hxAll').onclick=()=>{HX.forEach((_,k)=>setTimeout(()=>hxPick(k),k*180))};hxD
 
 
 /* 설명회 만족도: 강의마다 LECTURE만 바꾸면 같은 시트에 쌓여요 */
-const LECTURE={lecture:'책꼬지·눕코딩 일기 설명회',date:'2026-12-11',audience:'어린이집 선생님'};
+const LECTURE={lecture:'책꼬지·눕코딩 일기 설명회',date:'2026-12-09',audience:'어린이집 선생님'};
 const SV_API='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
 let svRate=0;const SV_KEY='bc-survey:'+LECTURE.lecture+':'+LECTURE.date;
 const svStars=r=>{svRate=r;$$('.stars button').forEach(x=>x.classList.toggle('on',+x.dataset.r<=r))};
