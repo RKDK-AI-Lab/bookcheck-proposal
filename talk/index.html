@@ -127,6 +127,9 @@ nav.toc .logo{margin-right:8px;flex:none}
 .folds{display:flex;flex-direction:column;gap:8px;margin:12px 0}.frow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.55}details.frow summary{font-weight:400}details.frow summary h3{display:none}details.frow p{margin:8px 0 0;font-size:15px;color:var(--mute)}
 .tl{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--mute);line-height:1.6}.tl b{color:var(--ink);font-weight:700;margin-right:4px}
 #chatWrap.in-grp{grid-column:1/-1;margin:4px 0 8px}
+.links details.lk{display:block;padding:14px 16px}.links details.lk summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.links details.lk summary::-webkit-details-marker{display:none}
+.links details.lk summary b{flex:1}.links details.lk summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-weight:700}.links details.lk[open] summary::after{content:"×"}
+.links .ic svg{width:30px;height:30px}.lkb{margin:10px 0 0 56px;color:var(--mute);font-size:15px}.lkb p{margin:0 0 6px}.lkb>a{display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);text-decoration:none}
 .rv-done{color:var(--green);font-weight:700}
 .rvd{display:flex;gap:6px}.rvd i{width:7px;height:7px;border-radius:50%;background:#c9d6e8}.rvd i.on{background:var(--blue);width:18px;border-radius:4px}
 /* 레고 매칭 */
@@ -217,11 +220,11 @@ footer a{color:var(--blue)}
 </div></nav>
 
 <header class="band hero"><div class="wrap">
-  <span class="kicker">어린이집 도서 대여 서비스 웹 앱 제작기 (ing)</span>
+  <span class="kicker">어린이집 도서 대여 서비스 웹 앱 제작기 (ing) · 관리자 대상 데모 버전 설명회</span>
   <h1>문돌이 of 문돌이,<br>두 아들 아빠의 <em>눕코딩 일지</em></h1>
-  <p class="lead">원래는 첫째 재우다 먼저 잠들어 아침까지 쭉 자던, 잠 욕심 많은 천하태평 아빠.<br>코딩이라면 뽀로로 코딩 컴퓨터부터 떠오르던 사람.<br>그런 사람이 유튜브를 해지하고 Claude를 결제해서, 새벽에 신생아 돌보는 김에 AI랑 채팅하며 앱을 만들어 본 얘기.</p>
+  <p class="lead">원래는 첫째 재우다 먼저 잠들어 아침까지 쭉 자던, 잠 욕심 많은 천하태평 현실 아빠.<br>코딩이라면 뽀로로 코딩 컴퓨터부터 떠오르던 인간.<br>그런 사람이 유튜브를 해지하고 Claude를 결제해서, 새벽에 신생아 돌보는 김에 AI에게 속삭이며 앱을 만들어 본 얘기.</p>
   <div class="stats">
-    <div><b id="stDays">6일</b><span>12/3 아이디어부터 오늘까지</span></div>
+    <div><b id="stDays">7일</b><span>12/3 아이디어부터 12/9 설명회까지</span></div>
     <div><b>22달러</b><span>제작 비용 (AI 구독료 한 달). 앱을 쓰는 데는 0원</span></div>
     <div><b id="stCommits">78번</b><span>고치고 다시 올린 횟수</span></div>
   </div>
@@ -437,12 +440,13 @@ footer a{color:var(--blue)}
 <section class="band alt" id="s10"><div class="wrap">
 <h2>더 보고 싶으시면</h2>
   <div class="grid g2 links" style="margin-top:14px">
-    <a href="https://truelearning.co.kr/" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>임현서 변호사 AI 강의 (트루러닝)</b><br><small>AI를 검색창으로만 쓰면 아깝다는 걸 알게 해 준 무료 강의가 있어요.</small></div></div></a>
-    <a href="https://www.metroseoul.co.kr/article/20261101500103" target="_blank" rel="noopener"><div class="card"><span class="ic">✎</span><div><b>임현서 변호사의 '30일 꽁짜 AI챌린지'</b><br><small>사진을 수채화로 바꾸기, 메뉴판 만들기 같은 쉬운 과제로 하루 하나씩. 소개 기사로 연결돼요.</small></div></div></a>
-    <a href="https://youtu.be/2QRlYi48IxU" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>침착맨 채널 — Chat GPT 개발자들 출연 영상</b><br><small>재밌게 보다 보면 AI가 어디까지 왔는지 감이 와요.</small><ul class="tl"><li><b>07:05~10:33</b> AI와 에이전트 개념</li><li><b>15:23~18:00</b> 실무 활용 사례 (3D 모델링 등 복잡한 작업)</li><li><b>21:30~30:15</b> 한국인의 챗GPT 사용 패턴</li><li><b>32:00~45:15</b> 개인비서 등 개인화된 활용</li><li><b>50:40~54:00</b> 앞으로의 방향</li></ul></div></div></a>
-    <a href="https://www.ebssw.kr" target="_blank" rel="noopener"><div class="card"><span class="ic">📺</span><div><b>EBS 'AI이솦' (무료)</b><br><small>유아·학부모·교육자 등 대상별 AI 강좌가 있어요. ChatGPT·Gemini·Claude도 무료로 실습해 볼 수 있어요. 저도 아직 못 들어 봤는데, 아이에게 어떻게 알려 줄지도 함께 천천히 들어 보려고요.</small></div></div></a>
-    <a href="../app/" target="_blank" rel="noopener"><div class="card"><span class="ic">📚</span><div><b>책꼬지 웹 앱</b><br><small>시범 운영 중이에요. 불편한 점은 앱의 [의견 보내기]로 알려 주세요.</small></div></div></a>
-    <a href="../" target="_blank" rel="noopener"><div class="card"><span class="ic">✉</span><div><b>책꼬지 도입 제안서</b><br><small>어떻게 만들었는지, 왜 필요한지 더 자세히 보실 수 있어요.</small></div></div></a>
+    <details class="card lk"><summary><span class="ic">▶</span><b>임현서 변호사 AI 강의 (트루러닝)</b></summary><div class="lkb"><p>AI를 검색창으로만 쓰면 아깝다는 걸 알게 해 준 무료 강의가 있어요.</p><a href="https://truelearning.co.kr/" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
+    <details class="card lk"><summary><span class="ic">📰</span><b>임현서 변호사의 '30일 꽁짜 AI챌린지'</b></summary><div class="lkb"><p>사진을 수채화로 바꾸기, 메뉴판 만들기 같은 쉬운 과제로 하루 하나씩. 소개 기사로 연결돼요.</p><a href="https://www.metroseoul.co.kr/article/20261101500103" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
+    <details class="card lk"><summary><span class="ic">▶</span><b>침착맨 채널 — Chat GPT 개발자들 출연 영상</b></summary><div class="lkb"><p>재밌게 보다 보면 AI가 어디까지 왔는지 감이 와요.</p><ul class="tl"><li><b>07:05~10:33</b> AI와 에이전트 개념</li><li><b>15:23~18:00</b> 실무 활용 사례 (3D 모델링 등 복잡한 작업)</li><li><b>21:30~30:15</b> 한국인의 챗GPT 사용 패턴</li><li><b>32:00~45:15</b> 개인비서 등 개인화된 활용</li><li><b>50:40~54:00</b> 앞으로의 방향</li></ul><a href="https://youtu.be/2QRlYi48IxU" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
+    <details class="card lk"><summary><span class="ic">📺</span><b>MBC 뉴스투데이 — '개발자' 된 사장님들, 골목 식당 파고든 AI</b></summary><div class="lkb"><p>[비즈&amp;트렌드] 2026년 12월 7일 방송. 코딩을 모르는 동네 사장님들이 AI로 직접 가게에 필요한 걸 만드는 이야기예요.</p><a href="https://youtu.be/LL5fUknT7aw" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
+    <details class="card lk"><summary><span class="ic">📺</span><b>EBS 'AI이솦' (무료)</b></summary><div class="lkb"><p>유아·학부모·교육자 등 대상별 AI 강좌가 있어요. ChatGPT·Gemini·Claude도 무료로 실습해 볼 수 있어요. 저도 아직 못 들어 봤는데, 아이에게 어떻게 알려 줄지도 함께 천천히 들어 보려고요.</p><a href="https://www.ebssw.kr" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
+    <details class="card lk"><summary><span class="ic"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg></span><b>책꼬지 웹 앱</b></summary><div class="lkb"><p>시범 운영 중이에요. 불편한 점은 앱의 [의견 보내기]로 알려 주세요.</p><a href="../app/" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
+    <details class="card lk"><summary><span class="ic">🤝</span><b>책꼬지 도입 제안서</b></summary><div class="lkb"><p>어떻게 만들었는지, 왜 필요한지 더 자세히 보실 수 있어요.</p><a href="../" target="_blank" rel="noopener">바로 가기 ›</a></div></details>
   </div>
 </div></section>
 
@@ -508,7 +512,6 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사�
 
 /* 표지 숫자: 오늘까지 며칠째, 올린 횟수는 GitHub에서 바로 세기 */
 (()=>{const kst=new Date(Date.now()+9*3600e3);const today=Date.UTC(kst.getUTCFullYear(),kst.getUTCMonth(),kst.getUTCDate());
-  const d=Math.round((today-Date.UTC(2026,11,3))/864e5)+1;if(d>0)$('#stDays').textContent=d+'일';
   fetch('https://api.github.com/repos/RKDK-AI-Lab/bookcheck-proposal/commits?per_page=1').then(r=>{const m=(r.headers.get('link')||'').match(/page=(\d+)>; rel="last"/);if(m)$('#stCommits').textContent=m[1]+'번'}).catch(()=>{})})();
 /* 3. 전후 */
 seg('ba',v=>{$('#baBefore').hidden=v!=='before';$('#baAfter').hidden=v!=='after'});
