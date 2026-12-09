@@ -125,6 +125,8 @@ nav.toc .logo{margin-right:8px;flex:none}
 .chatseg button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}.chatseg .who{font-size:11px;font-weight:700;opacity:.75}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}.pgrid div{background:var(--blue2);border-radius:12px;padding:12px 14px}.pgrid b{display:block;margin-bottom:4px}.pgrid span{font-size:14px;color:var(--mute);line-height:1.5}
 .folds{display:flex;flex-direction:column;gap:8px;margin:12px 0}.frow{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.55}details.frow summary{font-weight:400}details.frow summary h3{display:none}details.frow p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.tl{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--mute);line-height:1.6}.tl b{color:var(--ink);font-weight:700;margin-right:4px}
+#chatWrap.in-grp{grid-column:1/-1;margin:4px 0 8px}
 .rv-done{color:var(--green);font-weight:700}
 .rvd{display:flex;gap:6px}.rvd i{width:7px;height:7px;border-radius:50%;background:#c9d6e8}.rvd i.on{background:var(--blue);width:18px;border-radius:4px}
 /* 레고 매칭 */
@@ -172,7 +174,7 @@ nav.toc .logo{margin-right:8px;flex:none}
 .hum{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
 .hum li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .hum li>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Jua;font-weight:400;font-size:18px}
-.hum details{flex:1;min-width:0}.hum details p{margin-top:8px!important}.hum li{align-items:center}.hum h3{font-size:20px;margin:2px 0 4px}.hum p{margin:0;color:var(--mute)}
+.hum details{flex:1;min-width:0}.hum details p{margin-top:8px!important}.hum h3{font-size:20px;margin:2px 0 4px}.hum p{margin:0;color:var(--mute)}
 .sv textarea,.sv input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin-top:6px}
 .sv textarea{min-height:110px;resize:vertical}
 .stars{display:flex;gap:6px}.stars button{border:0;background:none;font-size:40px;line-height:1;color:#d6dde8;padding:2px;cursor:pointer}
@@ -240,16 +242,17 @@ footer a{color:var(--blue)}
         <details class="fold frow"><summary><span>앞으로는 <b>잘 노는 것</b>마저 <b>생산</b>이 된다.</span></summary><p>강연에서 '생산'은 <b>부가가치를 만드는 모든 일</b>이에요. 건물을 짓고, 유통으로 마진을 남기고, 강의로 수업료를 받는 것도 생산이죠. 그런데 기존 방식이 기계로 대체되면, 앞으로는 잘 노는 것 자체가 부가가치가 된다고 해요(풀영상 29분쯤).</p></details>
       </div>
       <p><a href="https://youtu.be/ePCcwO4J_9U" target="_blank" rel="noopener">강연 풀영상 보기 ›</a></p>
-      <p style="margin:12px 0 0">7년 전에 이미 이렇게 내다봤고 지금은 온 뉴스가 AI 이야기인데, 저는 7년 전은커녕 1년 전의 나와 견줘 봐도 달라진 게 없었어요. 아이 재우고 남는 자투리 시간엔 유튜브랑 쇼츠만 봤고요. 그사이 세상은 AI 때문에 급격하게 바뀌고 있는데, 앞으로 제가 살아갈 세상, 우리 아이들이 살아갈 세상에 어떻게 대응해야 할지… <b>솔직히 이 대목에서 가슴이 철렁했어요.</b></p>
+      <p style="margin:12px 0 0">7년 전에 이미 이렇게 내다봤고, 지금은 온 뉴스가 AI 이야기예요. 그런데 저는 7년 전은커녕 1년 전의 나와 견줘 봐도 달라진 게 없었어요. 아이 재우고 남는 자투리 시간엔 유튜브랑 쇼츠만 봤고요. 그사이 세상은 눈 깜짝할 사이에 이미 변해 버렸는데, 앞으로 저와 아이들이 이 세상을 어떻게 살아남아야 할지… <b>솔직히 이 대목에서 가슴이 철렁했어요.</b></p>
     </div>
   </div>
-  <div class="say" style="margin-top:28px;border-color:var(--blue);background:var(--blue2);max-width:none">
-    <p><b>그리고 최근 일주일 새 제게 큰 영향을 준 또 한 사람</b></p>
+  <div class="say feel" style="margin-top:28px;border-color:var(--blue);background:var(--blue2);max-width:none">
+    <span class="tag">그리고 최근 일주일 새 제게 큰 영향을 준 또 한 사람</span>
+    <h3 style="font-size:22px;margin:6px 0 10px">임현서 변호사</h3>
     <a class="news" href="https://www.womansense.co.kr/news/curationView.html?idxno=63291" target="_blank" rel="noopener"><small>우먼센스 · 2026년 9월 25일</small><b>임현서 변호사, 1년 만에 직원 30명·매출 20억… "채용 대신 AI를 택했다"</b><span>기사 보러 가기 ›</span></a>
     <details class="fold" style="margin-bottom:12px"><summary><h3 style="font-size:18px">어떻게 이분을 알게 됐냐면</h3></summary>
-    <p>손주은 회장의 "전문직이 예전만큼 희망적이지 않을 것"이라는 이야기와 맞물려, 알고리즘이 저를 임현서 변호사 채널로 이끌었고, 이분도 세무냥이 사건을 보고 'AI 커닝 논란이 보여준 전문직의 미래'라는 영상을 올렸더라고요. 사태의 심각성을 실감하며 위기감이 들었어요. 홀린 듯 무료 강의까지 찾아보게 됐는데, 법률 이야기도, 공부법 이야기도 아닌 AI 이야기를 하더라고요. 초초초엘리트 사기캐에, 변호사이자 회사 대표인 양반이 AI까지 다루는 걸 보고 "나 까짓 게 뭐라고 지금 놀고 있나" 싶었어요.</p>
+    <p>손주은 회장의 "전문직이 예전만큼 희망적이지 않을 것"이라는 이야기와 맞물려, 알고리즘이 저를 임현서 변호사 채널로 이끌었고, 이분도 세무냥이 사건을 보고 'AI 커닝 논란이 보여준 전문직의 미래'라는 영상을 올렸더라고요. 사태의 심각성을 실감하며 위기감이 들었어요. 초초초엘리트 사기캐에, 변호사이자 회사 대표인 양반이 AI까지 다루고 AI 강의까지 하는 걸 보고 "나 까짓 게 뭐라고 지금 놀고 있나" 싶었어요. 홀린 듯 무료 강의까지 찾아보게 됐는데, 법률 이야기도, 공부법 이야기도 아닌 AI 이야기를 하더라고요.</p>
     <p>로펌에서 퇴사하고 직접 세운 법률사무소를 1년 만에 직원 30명 규모로 키워 냈는데, 사내 인트라넷처럼 회사 운영에 필요한 시스템들을 전부 AI로 생산해서 운영한다는 게 포인트였어요.</p></details>
-    <p style="margin:0">무료 강의 두 편에서 "AI를 부모님 세대처럼 검색하는 데만 쓰지 말라"는 말을 듣고, <b>생각만 하던 걸 그날 바로 시작했어요. 그게 12월 3일, 책꼬지의 첫날이에요.</b> 강의 링크는 맨 아래에 있어요. 어떤 분인지 궁금하시면 <a href="https://namu.wiki/w/%EC%9E%84%ED%98%84%EC%84%9C" target="_blank" rel="noopener">나무위키 ›</a></p>
+    <p style="margin:0">무료 강의 두 편에서 "AI를 부모님 세대처럼 검색하는 데만, 챗봇으로만 쓰지 말라"는 말을 듣고, <b>생각만 하던 걸 그날 바로 시작했어요. 그게 12월 3일, 책꼬지의 첫날이에요.</b> 강의 링크는 맨 아래에 있어요. 어떤 분인지 궁금하시면 <a href="https://namu.wiki/w/%EC%9E%84%ED%98%84%EC%84%9C" target="_blank" rel="noopener">나무위키 ›</a></p>
   </div>
 </div></section>
 
@@ -321,9 +324,9 @@ footer a{color:var(--blue)}
 
 <section class="band" id="s5"><div class="wrap">
   <span class="kicker">5 · 포털사이트 검색창 대용으로 쓰기엔 아까워요</span>
-  <h2>저는 이렇게 대화했어요</h2>
-  <p class="lead">침착맨 챗GPT 편과 임현서 변호사 강의를 보고, 저도 AI를 검색창이 아니라 대화 상대이자 과외 선생님으로 대했어요. 책꼬지를 만들며 실제로 나눈 대화를 줄여 옮겼어요.</p>
-  <p class="lead">돌아보면 저는 AI 앞에서 <b>진상 고객</b>이었다가, <b>파랑새반 어린이</b>였다가, <b>친구</b>였다가, <b>자기 할 말만 하고 전화 끊는 아부지</b>였어요. 아래 탭을 그때그때의 제 부캐별로 묶어 뒀어요.</p>
+  <h2>저는 이렇게 사용했어요</h2>
+  <p class="lead">침착맨 챗GPT 편과 임현서 변호사 강의를 보고, 저도 AI를 검색창이 아니라 개인비서이자 대화 상대이자 과외 선생님으로 대했어요. 책꼬지를 만들며 실제로 나눈 대화를 줄여 옮겼어요.</p>
+  <p class="lead">클로드 입장에서 보면 저는 <b>진상 고객</b>이었다가, <b>파랑새반 어린이</b>였다가, <b>친구</b>였다가, <b>자기 할 말만 하고 전화 끊는 아부지</b>였어요.</p>
   <div class="chatgrp" role="group" aria-label="대화 장면">
     <div class="cg"><b>🐥 파랑새반 어린이</b><div class="seg"><button aria-pressed="true" data-chat="ask">모르면 다시 묻기</button><button aria-pressed="false" data-chat="analogy">그래도 모르겠으면 비유로</button></div></div>
     <div class="cg"><b>📞 할 말만 하는 아부지</b><div class="seg"><button aria-pressed="false" data-chat="loose">생각나는 대로</button><button aria-pressed="false" data-chat="sum">놓친 것 정리받기</button></div></div>
@@ -331,7 +334,7 @@ footer a{color:var(--blue)}
     <div class="cg"><b>🖍️ 빨간 펜 선생님</b><div class="seg"><button aria-pressed="false" data-chat="pen">한 글자까지 잡기</button><button aria-pressed="false" data-chat="catch">AI 실수 찾기</button></div></div>
     <div class="cg"><b>🤝 친구</b><div class="seg"><button aria-pressed="false" data-chat="wow">같이 신나기</button><button aria-pressed="false" data-chat="mem">까먹지 않아요</button></div></div>
   </div>
-  <div class="grid g2">
+  <div class="grid g2" id="chatWrap">
     <div class="chat" id="chatBox" aria-live="polite"></div>
     <div><div class="say" style="margin-top:0" id="chatNote"></div></div>
   </div>
@@ -351,7 +354,7 @@ footer a{color:var(--blue)}
   <h2>인간이 해야 하는 일, 다섯 가지</h2>
   <p class="lead">이번 작업을 해 보며, 그럼에도 불구하고 인간이 해야 하는 일이 있더라고요.</p>
   <ol class="hum">
-    <li><b>1</b><details class="fold"><summary><h3>마음을 담는 일</h3></summary><p>제 생각엔 AI는 '대문자 T'인 것 같아요. 과하지도 덜하지도 않은 사려 깊은 말은 결국 인간의 마음에서 나오는 것 같아요. 최종적으로는 인간(만드는 사람)이 인간(쓰는 사람)에게 서비스를 하는 거라, 미묘함은 때로 부족한 것 같았어요.</p></details></li>
+    <li><b>1</b><details class="fold"><summary><h3>마음을 담는 일</h3></summary><p>제 생각엔 AI는 '대문자 T'인 것 같아요. 과하지도 덜하지도 않은 적당한 표현들은 결국 인간의 입에서, 마음에서 나오는 것 같아요. 최종적으로는 인간(만드는 사람)이 인간(쓰는 사람)에게 서비스를 하는 거라, 그 미묘함이 때로는 부족한 것 같았어요.</p></details></li>
     <li><b>2</b><details class="fold"><summary><h3>방향을 잡는 일</h3></summary><p>어디에 주안점을 둘지 정하는 방향성이요. AI는 길을 빨리 알려 주지만, 어느 길로 갈지는 인간이 정하는 거더라고요.</p></details></li>
     <li><b>3</b><details class="fold"><summary><h3>직접 써 보며 오류를 찾는 일</h3></summary><p>인간이 쓸 거라, 인간이 직접 써 보고 불편한 점을 알려 줘야 해요. 고치는 건 AI가 뚝딱 하지만, "여기가 불편해요"를 찾아내는 건 써 보는 인간이에요. 책꼬지를 수기 관리 대장의 불편함에서 시작한 것과 같은 이야기예요.</p></details></li>
     <li><b>4</b><details class="fold"><summary><h3>사람을 설득하는 일</h3></summary><p>좋은 아이디어가 있더라도, 함께 하자고 마음을 움직이는 건 인간의 일이에요. 오늘 이 자리처럼요.</p></details></li>
@@ -394,9 +397,9 @@ footer a{color:var(--blue)}
     <h2>AI를 장착한 줄 알았는데, 어느새 제가 AI의 일부 같았어요</h2>
     <div>
       <div>
-        <p class="lead" style="margin-top:0">솔직히 지금 기분은 양가적이에요. 초반엔 제 아이디어가 구현되는 모습을 보며, 사이버펑크 애니에서 팔에 무기를 장착하듯 제 머릿속에 AI를 장착한 것 같았어요. 그런데 중반부를 넘어서니 이게 무서울 지경으로 대단해서, 오히려 제가 AI의 일부가 된 건 아닌가 하는 생각까지 들었어요. AI가 머리를 굴리면, 저는 그걸 현실에 옮기는 손발 같았거든요(그만큼 놀랍고 신기하다는 뜻이에요).</p>
+        <p class="lead" style="margin-top:0">솔직히 지금 기분은 양가적이에요. 초반엔 제 아이디어가 구현되는 모습을 보며, 넷플릭스 애니메이션 〈사이버펑크〉처럼 팔에 무기를 장착하듯 제 머릿속에 AI를 장착한 것 같았어요. 그런데 중반부를 넘어서니 이게 무서울 지경으로 대단해서, 오히려 제가 AI의 일부가 된 건 아닌가 하는 생각까지 들었어요. AI가 머리를 굴리면, 저는 그걸 현실에 옮기는 손발 같았거든요(그만큼 놀랍고 신기하다는 뜻이에요).</p>
         <p class="lead">그럼에도 하나는 분명해요. 무엇을 만들지 처음 정한 건 저였고, 어디가 불편한지 찾아낸 것도 저였어요.</p>
-        <p class="lead">그리고 처음의 철렁함은 어느새 <b>안도감과 자신감</b>으로 바뀌었어요. 직접 만들어 보니 '나도 마음만 먹으면 할 수 있겠구나' 싶더라고요.</p>
+        <p class="lead">그래도 한번 해 보니까, 처음의 철렁함은 어느새 <b>안도감과 자신감</b>으로 바뀌었어요. 직접 만들어 보니 '누구나 마음만 먹으면 할 수 있겠구나' 싶더라고요.</p>
       </div>
       
     </div>
@@ -410,7 +413,7 @@ footer a{color:var(--blue)}
     <details class="card fold"><summary><h3>AI 노래가 멜론 1위</h3></summary><p>11월, AI로 작곡하고 노래한 곡이 처음으로 멜론 톱100 1위에 올랐어요.</p></details>
   </div>
   <div class="say">
-    <p>교육자분들 앞이라 조심스럽지만, AI로 뭔가를 만들어 보니 제 아이들이 살아갈 세상에서는 정답을 잘 외우는 것보다 <b>뭔가를 직접 만들어 보는 과정과 경험</b>이 더 중요해지지 않을까 싶었어요. 일주일 전의 저와 지금의 저만 비교해도, 프로젝트 완성 전이지만 만들어 보는 과정만으로 몇 개월치 공부만큼 컸거든요.</p>
+    <p>교육자분들 앞이라 조심스럽지만, AI로 뭔가를 만들어 보니 제 아이들이 살아갈 세상에서는 객관식 문제를 잘 푸는 것보다 <b>뭔가를 직접 만들어 보는 과정과 경험</b>이 더 중요해지지 않을까 싶었어요. 일주일 전의 저와 지금의 저만 비교해도, 프로젝트 완성 전이지만 만들어 보는 과정만으로 몇 개월치 공부만큼 컸거든요.</p>
   </div>
   </div>
   <div class="feel" style="margin-top:36px">
@@ -434,9 +437,9 @@ footer a{color:var(--blue)}
 <section class="band alt" id="s10"><div class="wrap">
 <h2>더 보고 싶으시면</h2>
   <div class="grid g2 links" style="margin-top:14px">
-    <a href="https://www.youtube.com/results?search_query=%EC%9D%B4%EB%A9%B4%EC%84%9C%EB%8B%A4" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>임현서 변호사 유튜브 '이면서다'</b><br><small>AI를 검색창으로만 쓰면 아깝다는 걸 알게 해 준 무료 강의가 있어요.</small></div></div></a>
+    <a href="https://truelearning.co.kr/" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>임현서 변호사 AI 강의 (트루러닝)</b><br><small>AI를 검색창으로만 쓰면 아깝다는 걸 알게 해 준 무료 강의가 있어요.</small></div></div></a>
     <a href="https://www.metroseoul.co.kr/article/20261101500103" target="_blank" rel="noopener"><div class="card"><span class="ic">✎</span><div><b>임현서 변호사의 '30일 꽁짜 AI챌린지'</b><br><small>사진을 수채화로 바꾸기, 메뉴판 만들기 같은 쉬운 과제로 하루 하나씩. 소개 기사로 연결돼요.</small></div></div></a>
-    <a href="https://youtu.be/2QRlYi48IxU" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>침착맨 채널 — GPT 개발자들 출연 영상</b><br><small>재밌게 보다 보면 AI가 어디까지 왔는지 감이 와요.</small></div></div></a>
+    <a href="https://youtu.be/2QRlYi48IxU" target="_blank" rel="noopener"><div class="card"><span class="ic">▶</span><div><b>침착맨 채널 — Chat GPT 개발자들 출연 영상</b><br><small>재밌게 보다 보면 AI가 어디까지 왔는지 감이 와요.</small><ul class="tl"><li><b>07:05~10:33</b> AI와 에이전트 개념</li><li><b>15:23~18:00</b> 실무 활용 사례 (3D 모델링 등 복잡한 작업)</li><li><b>21:30~30:15</b> 한국인의 챗GPT 사용 패턴</li><li><b>32:00~45:15</b> 개인비서 등 개인화된 활용</li><li><b>50:40~54:00</b> 앞으로의 방향</li></ul></div></div></a>
     <a href="https://www.ebssw.kr" target="_blank" rel="noopener"><div class="card"><span class="ic">📺</span><div><b>EBS 'AI이솦' (무료)</b><br><small>유아·학부모·교육자 등 대상별 AI 강좌가 있어요. ChatGPT·Gemini·Claude도 무료로 실습해 볼 수 있어요. 저도 아직 못 들어 봤는데, 아이에게 어떻게 알려 줄지도 함께 천천히 들어 보려고요.</small></div></div></a>
     <a href="../app/" target="_blank" rel="noopener"><div class="card"><span class="ic">📚</span><div><b>책꼬지 웹 앱</b><br><small>시범 운영 중이에요. 불편한 점은 앱의 [의견 보내기]로 알려 주세요.</small></div></div></a>
     <a href="../" target="_blank" rel="noopener"><div class="card"><span class="ic">✉</span><div><b>책꼬지 도입 제안서</b><br><small>어떻게 만들었는지, 왜 필요한지 더 자세히 보실 수 있어요.</small></div></div></a>
@@ -454,7 +457,9 @@ footer a{color:var(--blue)}
     <div><b>40개</b><span>1차 검토 댓글</span></div>
     <div><b>33개</b><span>2차 검토 댓글</span></div>
     <div><b>31개</b><span>3차 검토 댓글</span></div>
-    <div><b>87개</b><span>4차 검토 댓글</span></div>
+    <div><b>50개</b><span>4차 검토 댓글</span></div>
+    <div><b>26개</b><span>5차 검토 댓글</span></div>
+    <div><b>38개</b><span>6차 검토 댓글</span></div>
   </div>
   <p class="lead" style="margin-top:16px">캡처해서 하나씩 설명하던 때는 몇 군데 고치기도 버거웠는데, 짚고 적기만 하면 되니 검토할 때마다 30개가 넘게 나왔어요.</p>
   <div class="say" style="max-width:none;margin-top:14px"><p><b>직접 해 보시려면 (Claude 기본 기능이라 따로 설치할 건 없어요)</b></p>
@@ -542,7 +547,7 @@ ask:{msgs:[['me','서버는 저장하는 곳인 줄 알았어요.'],['ai','그�
  note:'<p><b>제가 한 것:</b> 모르는 말은 부끄러워하지 않고 계속 물었어요.</p><p>AI는 "그것도 맞아요" 하고 맞장구부터 쳐 주니까, 엉뚱한 질문도 편하게 던질 수 있었어요.</p>'},
 loose:{msgs:[['me','그 뭐냐 게임 캐릭터 능력치 육각형 같은 거, 감수성 또 뭐였지? 끝까지 해내는 거, 완결력? 그런 말 있나'],['ai','육각형 능력치로 그려 볼게요. 감수성, 관찰력, 기획력, 추진력, 설득력, 그리고 말씀하신 끝까지 해내는 힘은 "완결력"으로 넣을게요. 이렇게 정리하면 맞을까요?'],['me','오 그거예요!']],
  note:'<p><b>제가 한 것:</b> 생각나는 대로 그냥 꺼냈어요. 문장이 완벽하지 않아도, 전문용어를 쓰지 않아도, 엉뚱한 말을 써도 알잘딱깔센으로 알아들었어요.</p><p>제가 무슨 말을 하는지 저도 모를 때가 많았는데, AI가 말뜻을 정리하고, 더 키우고, 맞는지까지 확인해 줬어요. 6장의 육각형도 이렇게 나왔어요.</p>'},
-analogy:{msgs:[['me','Apps Script가 뭐예요? 지금 하는 게 무슨 작업이에요?'],['ai','가게로 치면 알바생을 들이는 거예요. 구글이 무료로 빌려주는 알바생이요. 부모님 폰에서 책 사진이 오면, 알바생이 돋보기(AI)로 제목을 읽고, 책 목록집(카카오)에서 책을 찾고, 장부(구글 시트)에 적어요.'],['me','화면에 "스크립트 실행 중"이라고 뜨는데, 이건 무슨 말이에요?'],['me','혹시… 일꾼이 시킨 일을 하는 중?'],['ai','맞아요! 우리 가게로 치면 알바생이 시킨 일을 열심히 하는 중이에요.']],
+analogy:{msgs:[['me','Apps Script가 뭐예요? 지금 하는 게 무슨 작업이에요? 쉽게 비유해서 설명해 주세요.'],['ai','가게로 치면 알바생을 들이는 거예요. 구글이 무료로 빌려주는 알바생이요. 부모님 폰에서 책 사진이 오면, 알바생이 돋보기(AI)로 제목을 읽고, 책 목록집(카카오)에서 책을 찾고, 장부(구글 시트)에 적어요.'],['me','화면에 "스크립트 실행 중"이라고 뜨는데, 이건 무슨 말이에요?'],['me','혹시… 일꾼이 시킨 일을 하는 중?'],['ai','맞아요! 우리 가게로 치면 알바생이 시킨 일을 열심히 하는 중이에요.']],
  note:'<p><b>제가 한 것:</b> 어려운 말이 나오면 모르는 척하지 않고 "제가 아는 걸로 빗대서 말해 줘"라고 했어요.</p><p>그 뒤로는 서버도, API도, 배포도 다 가게 이야기로 이해했어요. 이 강의 자료의 "가게 비유"도 그렇게 생겼어요.</p>'},
 lazy:{msgs:[['me','고친 파일을 매번 제가 GitHub에 직접 올리는 게 너무 번잡해요.'],['ai','그럼 앞으로는 제가 바로 올릴게요. 올린 뒤에는 확인할 주소만 알려 드릴게요.'],['me','좋아요! 저는 폰으로 확인만 할게요.']],
  note:'<p><b>제가 한 것:</b> 불편한 걸 참지 않고 그냥 "번거로워요"라고 말했어요.</p><p>그 뒤로는 제가 파일을 만질 일이 없어졌어요. 저는 폰으로 써 보고 "여기 이상해요"만 말하면 됐어요. 일하는 방식도 대화로 바꿀 수 있더라고요.</p>'},
@@ -557,10 +562,11 @@ CH.wow={msgs:[['me','가족 신청하기 했더니 즉시 구글 시트에 기�
 CH.mem={msgs:[['me','(며칠 전, 제안서 만들 때) 아이 이름은 홍O동처럼 가운데 글자를 가려 주세요.'],['ai','알겠어요. 이름은 늘 그렇게 쓸게요.'],['me','(며칠 뒤, 앱 만들 때) 이제 가족 신청 화면 만들어 줘요.'],['ai','처음 정한 대로 이름은 홍O동처럼 가운데를 가려서 받게 했어요. 그리고 어제 하던 관리자 화면도 이어서 고쳐 둘게요.']],
  note:'<p><b>제가 한 것:</b> 한 번 정한 건 다시 설명하지 않았어요.</p><p>AI는 저와 나눈 이야기와 하던 일을 까먹지 않았어요. 며칠 전 약속도, 어제 하다 만 일도 이어서 했어요. 매번 처음부터 설명할 필요가 없으니, 정말 같이 일하는 동료 같았어요.</p>'};
 function showChat(k){const box=$('#chatBox');box.replaceChildren();CH[k].msgs.forEach(([w,t],i)=>{const d=document.createElement('div');d.className='msg '+w;const s=document.createElement('small');s.textContent=w==='me'?'저':'AI';d.append(s,document.createTextNode(t));d.style.whiteSpace='pre-line';d.style.opacity=0;box.append(d);setTimeout(()=>{d.style.transition='opacity .3s';d.style.opacity=1},150*i)});$('#chatNote').innerHTML=CH[k].note}
-seg('chat',showChat);showChat('ask');
+function placeChat(k){const cg=document.querySelector(`[data-chat="${k}"]`).closest('.cg'),w=$('#chatWrap');if(cg){cg.after(w);w.classList.add('in-grp')}}
+seg('chat',k=>{showChat(k);placeChat(k)});showChat('ask');placeChat('ask');
 
 /* 6. 카드 뒤집기 */
-const HX=[["감수성", "마음을 헤아리는 말투"], ["관찰력", "무엇이 불편한지 알아차리기"], ["기획력", "무엇을 만들지 그리기"], ["추진력", "끝까지 밀고 나가기"], ["설득력", "함께하자고 설득하기"], ["완결력", "마무리를 챙기기"]];const HC=[200,190],HR=130;const hxOn=new Set();
+const HX=[["감수성", "마음을 헤아리는 말투"], ["관찰력", "무엇이 불편한지 알아차리기"], ["기획력", "무엇을 만들지 그리기"], ["추진력", "시작과 중간 과정을 거침없이 해 나가기"], ["설득력", "함께하자고 설득하기"], ["완결력", "끝까지 밀고 나가기"]];const HC=[200,190],HR=130;const hxOn=new Set();
 const hpt=(k,r)=>{const a=(-90+60*k)*Math.PI/180;return (HC[0]+r*Math.cos(a)).toFixed(1)+','+(HC[1]+r*Math.sin(a)).toFixed(1)};
 function hxDraw(){$('#hxFill').setAttribute('points',HX.map((_,k)=>hpt(k,hxOn.has(k)?HR:HR*.12)).join(' '))}
 function hxPick(k){hxOn.add(k);$$('.hx-v').forEach(g=>g.classList.toggle('on',hxOn.has(+g.dataset.k)));hxDraw();
@@ -589,7 +595,7 @@ $('#sv').onsubmit=async e=>{e.preventDefault();const m=$('#svMsg');if(!svRate){m
 
 /* 바코드 질문 */
 const BQ={
-why:'<p>저도 처음엔 그렇게 생각했어요. 그런데 우리 어린이집은 특수한 상황이 있었어요.</p><ul class="pts"><li>책마다 새 바코드를 붙이기엔 너무 큰 작업이에요.</li><li>책에 원래 있는 바코드(ISBN)를 찍으려 해도, 그 자리에 재물관리카드가 붙어 있어요.</li></ul><p style="margin:0;color:var(--mute)">아이들 그림책 표지를 관리카드로 가리고 싶지 않은 선생님들의 마음이었을 거예요.</p>',
+why:'<p>저도 처음엔 그렇게 생각했어요. 그런데 우리 어린이집은 특수한 상황이 있었어요.</p><ul class="pts"><li>책마다 새 바코드를 붙이기엔 너무 대작업이에요.</li><li>책에 원래 있는 바코드(ISBN)를 찍으려 해도, 그 자리에 재물관리카드가 붙어 있어요.</li></ul><p style="margin:0;color:var(--mute)">아이들 그림책 표지를 관리카드로 가리고 싶지 않은 선생님들의 마음이었을 거예요.</p>',
 how:'<p>그래서 거꾸로 생각했어요. 바코드 대신 <b>표지</b>를 찍기로요.</p><div class="flow"><div><b>1</b>표지를 찰칵</div><div><b>2</b>AI가 책 제목을 읽어요</div><div><b>3</b>도서 검색(카카오 책 검색)에서 책 정보를 가져와요</div></div>',
 good:'<p>그랬더니 오히려 좋았어요.</p><ul class="pts"><li>바코드를 찾아 책을 뒤집을 필요 없이 <b>여러 권을 한 장에</b> 찍어요.</li><li>새로 들어온 책도 <b>따로 등록할 필요가 없어요.</b></li><li>기록에 <b>표지 그림</b>이 같이 남아서 아이도 "이 책!" 하고 알아봐요.</li></ul>',
 more:'<p>무엇보다 바코드 스캐너 대신 앱을 만들 수밖에 없는 상황이 되면서, 한번 만들어 두니 <b>기능을 계속 붙일 수 있게</b> 됐어요.</p><div class="chips"><span>📚 나의 라이브러리</span><span>⭐ 책마다 별점</span><span>🏆 인기 순위</span><span>👨‍👩‍👦 이달의 다독 가족</span><span>👑 독서왕</span><span>🙋 "이 책 사 주세요" 제안</span></div>'};
