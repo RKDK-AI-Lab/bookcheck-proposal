@@ -152,8 +152,8 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <h1 class="ttl">가족 신청하기</h1>
   <p class="sub">반과 아이 이름을 적어 주세요. 운영자가 확인하면 바로 시작돼요.</p>
   <label class="lab" for="reqCls">반</label>
-  <select class="fld" id="reqCls"></select>
-  <input class="fld" id="reqClsTxt" placeholder="예: 파랑새반" hidden>
+  <select class="fld" id="reqCls" hidden></select>
+  <input class="fld" id="reqClsTxt" maxlength="20" placeholder="예: 파랑새반" autocomplete="off">
   <label class="lab" for="reqName">아이 이름 (가운데 글자는 O로)</label>
   <input class="fld" id="reqName" maxlength="12" placeholder="예: 홍O동" autocomplete="off">
   <p class="hintp">아이 이름은 가운데 글자를 가려서만 저장해요. 다른 가족에게는 보이지 않아요.</p>
@@ -246,7 +246,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.22';
+const VER='v0.23';
 
 const $=s=>document.querySelector(s);
 const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
@@ -323,11 +323,7 @@ function showWait(k){show('wait');$('#waitWho').textContent=k?`${k.cls} ${k.name
     catch(e){if(e.data&&e.data.state!=='대기'){store.del('bc-code');store.del('bc-kid');show('join');$('#joinErr').textContent=e.message;return}}
     pollT=setTimeout(tick,6000)};
   pollT=setTimeout(tick,6000)}
-$('#goReq').onclick=async()=>{show('req');$('#reqErr').textContent='';const sel=$('#reqCls');sel.innerHTML='<option>반 목록을 불러오는 중…</option>';sel.disabled=true;
-  try{const r=await api('classes',{});const cl=r.classes||[];
-    if(cl.length){sel.replaceChildren(Object.assign(document.createElement('option'),{value:'',textContent:'반을 골라 주세요'}),...cl.map(c=>Object.assign(document.createElement('option'),{value:c,textContent:c})));sel.disabled=false;sel.hidden=false;$('#reqClsTxt').hidden=true}
-    else{sel.hidden=true;$('#reqClsTxt').hidden=false}}
-  catch(e){sel.hidden=true;$('#reqClsTxt').hidden=false}};
+$('#goReq').onclick=()=>{show('req');$('#reqErr').textContent='';$('#reqCls').hidden=true;$('#reqClsTxt').hidden=false;$('#reqClsTxt').focus()};
 $('#reqBack').onclick=()=>show('join');
 $('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');store.del('bc-kid');code='';show('join')};
 /* 아이 이름은 가운데 글자를 O로 가려서 보내요 (안이현 → 안O현) */
