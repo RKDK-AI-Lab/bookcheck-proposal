@@ -469,9 +469,7 @@ footer a{color:var(--blue)}
   <div class="say" style="max-width:none;margin-top:14px"><p><b>직접 해 보시려면 (Claude 기본 기능이라 따로 설치할 건 없어요)</b></p>
     <p>① 만든 페이지나 문서를 두고 이렇게 말해요. <span class="cmd">이 페이지를 검토용으로 올려 줘</span></p>
     <p>② 올라온 페이지에서 고칠 곳을 길게 눌러 말풍선 댓글을 달아요.</p>
-    <p>③ 다 달았으면 채팅에 한 마디. <span class="cmd">댓글 반영해 줘</span></p>
-    <p style="margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line)"><b>💡 한 가지 더: 나만의 방식은 '스킬'로 저장해요</b><br>위 방법은 한 대화 안에서는 바로 돼요. 그런데 새 대화를 열면 Claude는 직전 대화에서 같이 맞춘 순서(예: 반영한 뒤 어디에 올리는지)를 몰라요. 그럴 땐 대화 끝에 <span class="cmd">지금 우리 방식을 스킬로 저장해 줘</span>라고 해 보세요. 원래 있는 기능이지만, 나에게 맞춘 업무 매뉴얼처럼 저장돼서 다음 대화에서도 한마디로 똑같이 일해 줘요.</p>
-    <p style="margin:12px 0 0"><b>💡 하나 더: 번거로운 반복 작업은 먼저 알려 달라고 하세요</b><br>같은 일을 손으로 여러 번 하고 있으면서도, AI가 대신할 수 있는 일인지 모를 때가 많아요. 그럴 땐 한 번만 이렇게 말해 두세요. <span class="cmd">내가 번거롭게 반복하는 일이 보이면 '이렇게 말하면 제가 대신할 수 있어요'라고 먼저 알려 줘. 이걸 스킬로 저장해 줘</span> 그러면 다른 대화에서도 Claude가 먼저 더 쉬운 방법과 따라 할 한마디를 제안해 줘요. 다만 처음 해 보는 일은 한 번쯤 직접 해 보세요. 원리를 알아야 나중에 문제가 생겨도 어디부터 볼지 알 수 있어요.</p></div>
+    <p>③ 다 달았으면 채팅에 한 마디. <span class="cmd">댓글 반영해 줘</span></p></div>
   <div class="demo">
     <div class="ph"><div class="phs">
       <div class="pht"><span class="phl"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span></span><small>검토용</small></div>
@@ -479,6 +477,12 @@ footer a{color:var(--blue)}
       <div class="phc"><button id="rvPrev" aria-label="이전">이전</button><span id="rvDots" class="rvd"></span><button id="rvNext" aria-label="다음">다음</button></div>
     </div></div>
     <div><ol class="dsteps" id="rvSteps"></ol></div>
+  </div>
+  <div class="say" style="max-width:none;margin-top:14px">
+    <details class="fold" style="margin-bottom:10px"><summary><h3 style="font-size:17px">💡 한 가지 더: 내가 덧붙인 방식은 '스킬'로 저장해요</h3></summary>
+    <p>위 ①②③은 Claude 기본 기능이라 따로 저장할 필요가 없어요. 그런데 쓰다 보면 나만의 방식을 덧붙이게 돼요. 저는 검토할 때마다 댓글 개수를 세어 두고, 반영한 뒤엔 실제 사이트에도 올리게 했어요. 이렇게 덧붙인 방식은 새 대화를 열면 Claude가 몰라요. 그럴 땐 대화 끝에 <span class="cmd">지금 우리 방식을 스킬로 저장해 줘</span>라고 해 보세요. 나에게 맞춘 업무 매뉴얼처럼 저장돼서, 다음 대화에서도 한마디로 똑같이 일해 줘요.</p></details>
+    <details class="fold"><summary><h3 style="font-size:17px">💡 하나 더: 번거로운 반복 작업은 먼저 알려 달라고 하세요</h3></summary>
+    <p>같은 일을 손으로 여러 번 하면서도, AI가 대신할 수 있는 일인지 모를 때가 많아요. 그럴 땐 한 번만 이렇게 말해 두세요. <span class="cmd">내가 번거롭게 반복하는 일이 보이면 '이렇게 말하면 제가 대신할 수 있어요'라고 먼저 알려 줘. 이걸 스킬로 저장해 줘</span> 그러면 다른 대화에서도 Claude가 먼저 더 쉬운 방법과 따라 할 한마디를 알려 줘요. 다만 처음 해 보는 일은 한 번쯤 직접 해 보세요. 원리를 알아야 나중에 문제가 생겨도 어디부터 볼지 알 수 있어요.</p></details>
   </div>
 </div></section>
 
