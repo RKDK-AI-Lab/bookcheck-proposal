@@ -160,6 +160,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 .mem li span{flex:1}.mem li em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--pine);border-radius:6px;padding:1px 6px}
 .mem button{border:1px solid #f0c9c9;background:#fff;color:var(--xred);border-radius:8px;min-height:36px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer}
 .who{margin:4px 0 0!important;font-size:13px!important;color:#ffd9d4!important}
+.cpy{-webkit-user-select:all!important;user-select:all!important;-webkit-touch-callout:default!important;cursor:pointer}
 .donenote{margin:0;color:var(--mute);font-size:14px;max-width:320px}
 .hello{position:relative;overflow:hidden;background:linear-gradient(135deg,#d43c34,#a8221f);padding-right:50%;min-height:160px}
 .hello p{color:#ffe3df}
@@ -200,7 +201,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <input class="fld" id="sCode" maxlength="6" autocomplete="off" autocapitalize="characters" style="letter-spacing:.3em;text-transform:uppercase">
   <label class="lab" for="sId">아이디</label>
   <input class="fld" id="sId" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: ihyun_papa">
-  <p class="hintp">영어 소문자, 숫자, _ 로 4~16자</p>
+  <p class="hintp">영어 소문자·숫자로 4글자 이상 (예: ays5673)</p>
   <label class="lab" for="sPin">비밀번호 (숫자 6자리)</label>
   <input class="fld pinf" id="sPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
   <label class="lab" for="sPin2">비밀번호 한 번 더</label>
@@ -230,9 +231,9 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <label class="lab" for="reqCls">반</label>
   <select class="fld" id="reqCls" hidden></select>
   <input class="fld" id="reqClsTxt" maxlength="20" placeholder="예: 파랑새반" autocomplete="off">
-  <label class="lab" for="reqName">아이 이름 (가운데 글자는 O로)</label>
-  <input class="fld" id="reqName" maxlength="12" placeholder="예: 홍O동" autocomplete="off">
-  <p class="hintp">아이 이름은 가운데 글자를 가려서만 저장해요. 다른 가족에게는 보이지 않아요.</p>
+  <label class="lab" for="reqName">아이 이름</label>
+  <input class="fld" id="reqName" maxlength="12" placeholder="예: 홍길동" autocomplete="off">
+  <p class="hintp">아이 이름은 운영자(선생님)만 봐요. 다른 가족에게는 보이지 않아요.</p>
   <button class="btn" id="reqGo">신청하기</button>
   <p class="err" id="reqErr" role="alert"></p>
 </section>
@@ -242,7 +243,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="hourglass" aria-hidden="true">⏳</div>
   <h1>신청했어요!</h1>
   <p id="waitWho"></p>
-  <p class="mycode">내 초대코드 <b id="waitCode"></b></p>
+  <p class="mycode">내 초대코드 <b id="waitCode" class="cpy" role="button" tabindex="0" title="눌러서 복사"></b><button class="linkbtn" id="waitCopy" type="button">코드 복사하기</button></p>
   <p class="hintp">승인되면 이 코드로 가족 모두 각자 아이디를 만들어요. 캡처해 두세요.</p>
   <p class="sub">운영자가 확인하면 이 화면이 저절로 아이디 만들기로 바뀌어요. 창을 닫았다가 나중에 다시 열어도 돼요.</p>
   <button class="btn ghost" id="waitOther" style="max-width:320px">처음 화면으로</button>
@@ -260,7 +261,8 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <p class="note">한 번에 3권까지, 1주일 동안 빌릴 수 있어요. 반납은 어린이집 반납 책꽂이에 꽂고 [반납]을 눌러 주세요.</p>
   <div class="famcode" id="famBox" hidden>
     <small>우리 가족 초대코드</small>
-    <b id="famCode"></b>
+    <b id="famCode" class="cpy" role="button" tabindex="0" title="눌러서 복사"></b>
+    <button class="linkbtn" id="famCopy" type="button">코드 복사하기</button>
     <p>엄마·아빠·조부모님도 이 코드로 각자 아이디를 만들면 같은 가족으로 묶여요.</p>
     <button class="btn ghost" id="famShare">가족에게 초대코드 보내기</button>
     <ul class="mem" id="memList"></ul>
@@ -360,7 +362,7 @@ async function api(action,data,ms=60000,ext){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);if(ext)ext.abort=()=>ctl.abort();
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal:ctl.signal});
-    const j=await r.json();if(!j.ok){const er=new Error(j.error||'서버 오류');er.data=j;if(j.relogin)setTimeout(()=>dropLogin(j.error),0);throw er}return j;
+    const j=await r.json();if(!j.ok&&j.error==='알 수 없는 요청이에요.')j.error='서버가 아직 예전 버전이에요. 운영자에게 알려 주세요.';if(!j.ok){const er=new Error(j.error||'서버 오류');er.data=j;if(j.relogin)setTimeout(()=>dropLogin(j.error),0);throw er}return j;
   }catch(e){if(e.data)throw e;throw new Error(e.name==='AbortError'?'서버 응답이 너무 늦어요. 잠시 뒤 다시 해 주세요.':e.message)}
   finally{clearTimeout(t)}
 }
@@ -403,7 +405,7 @@ function openSign(c){show('sign');$('#signErr').textContent='';if(c)$('#sCode').
 $('#goSign').onclick=()=>openSign(store.get('bc-code')||'');
 $('#signBack').onclick=()=>show('join');
 $('#signGo').onclick=()=>busyBtn($('#signGo'),async()=>{const c=$('#sCode').value.trim().toUpperCase(),id=$('#sId').value.trim().toLowerCase(),p1=$('#sPin').value.trim(),p2=$('#sPin2').value.trim();const E=t=>{$('#signErr').textContent=t};E('');
-  if(c.length!==6)return E('초대코드 6자리를 넣어 주세요.');if(!idOk(id))return E('아이디는 영어 소문자, 숫자, _ 로 4~16자예요.');
+  if(c.length!==6)return E('초대코드 6자리를 넣어 주세요.');if(!idOk(id))return E(id.length<4?'아이디를 4글자 이상으로 해 주세요.':'아이디는 영어 소문자, 숫자, _ 만 쓸 수 있어요.');
   if(!pinOk(p1))return E('비밀번호는 숫자 6자리예요.');if(p1!==p2)return E('비밀번호 두 번이 서로 달라요.');
   try{saveLogin(await api('signup',{code:c,id,pin:p1}));$('#sPin').value=$('#sPin2').value='';goHome()}
   catch(e){if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);showWait(null);return}E(e.message)}});
@@ -450,11 +452,16 @@ $('#reqBack').onclick=()=>show('join');
 $('#waitOther').onclick=()=>{stopPoll();show('join')};
 /* 아이 이름은 가운데 글자를 O로 가려서 보내요 (안이현 → 안O현) */
 const maskName=n=>{n=n.replace(/\s/g,'');if(/O/.test(n)||n.length<2)return n;return n.length===2?n[0]+'O':n[0]+'O'.repeat(n.length-2)+n[n.length-1]};
-$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=maskName($('#reqName').value.trim());
+$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim().replace(/\s/g,'');
   if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
   $('#reqGo').disabled=true;$('#reqErr').textContent='';
   try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);showWait({cls,name})}
   catch(e){$('#reqErr').textContent=e.message}finally{$('#reqGo').disabled=false}};
+
+/* ----- 초대코드 복사 (코드를 누르거나 [코드 복사하기]) ----- */
+async function copyCode(c,btn){if(!c)return;try{await navigator.clipboard.writeText(c);btn.textContent='복사했어요!'}catch(e){btn.textContent='코드: '+c}setTimeout(()=>{btn.textContent='코드 복사하기'},2500)}
+$('#waitCopy').onclick=()=>copyCode($('#waitCode').textContent,$('#waitCopy'));$('#waitCode').onclick=()=>copyCode($('#waitCode').textContent,$('#waitCopy'));
+$('#famCopy').onclick=()=>copyCode($('#famCode').textContent,$('#famCopy'));$('#famCode').onclick=()=>copyCode($('#famCode').textContent,$('#famCopy'));
 
 /* ----- 카톡 안 브라우저 / 우리 가족 ----- */
 const inKakao=/KAKAOTALK/i.test(navigator.userAgent);
