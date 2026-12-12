@@ -145,6 +145,22 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 #splash{overflow:hidden}#splash .tree{width:110px}
 #join{position:relative}
 #join .xmas{font-family:Jua,sans-serif;color:var(--xred);font-size:20px;margin:-6px 0 0}
+#join{gap:12px}#join .tree{width:110px}
+.lform{display:grid;gap:10px;text-align:left}.lform .fld{font-size:17px}
+.pinf{letter-spacing:.35em;font-weight:700}.pinf:placeholder-shown{letter-spacing:normal;font-weight:400}
+#sign,#reset,#ret{flex:1;display:flex;flex-direction:column;gap:8px}
+.left{margin:-6px 0 12px;text-align:center;color:var(--mute);font-size:14px}.left b{color:var(--pine)}.left.zero b{color:var(--xred)}
+.big.ret{min-height:64px;font-size:24px;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.loans li .due{white-space:nowrap;font-size:13px;color:var(--mute)}.loans li.over{border-color:#f0b4b4;background:#fff5f5}.loans li.over .due{color:var(--xred);font-weight:700}
+.rlist{list-style:none;margin:6px 0;padding:0;display:grid;gap:8px}
+.rlist label{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;cursor:pointer}
+.rlist input{width:22px;height:22px;flex:none}.rlist small{color:var(--mute);margin-left:auto;white-space:nowrap}
+.mem{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px;text-align:left}
+.mem li{display:flex;align-items:center;gap:8px;background:var(--blue2);border-radius:10px;padding:8px 12px;font-size:15px}
+.mem li span{flex:1}.mem li em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--pine);border-radius:6px;padding:1px 6px}
+.mem button{border:1px solid #f0c9c9;background:#fff;color:var(--xred);border-radius:8px;min-height:36px;padding:0 10px;font:inherit;font-size:13px;cursor:pointer}
+.who{margin:4px 0 0!important;font-size:13px!important;color:#ffd9d4!important}
+.donenote{margin:0;color:var(--mute);font-size:14px;max-width:320px}
 .hello{position:relative;overflow:hidden;background:linear-gradient(135deg,#d43c34,#a8221f);padding-right:50%;min-height:160px}
 .hello p{color:#ffe3df}
 .hello .jd{position:absolute;right:-16px;bottom:-8px;width:40%;max-width:190px;height:auto;filter:drop-shadow(0 6px 10px #0003)}
@@ -163,11 +179,48 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
   <p class="xmas">메리 크리스마스!</p>
   <h1>환영합니다</h1>
-  <p>받으신 초대 링크로 들어오면 바로 시작돼요.<br>초대코드 6자리를 직접 넣어도 돼요.</p>
-  <input class="code" id="codeIn" maxlength="6" autocomplete="off" autocapitalize="characters" aria-label="초대코드 6자리" placeholder="······">
-  <button class="btn" id="codeGo">시작하기</button>
-  <p class="err" id="joinErr" role="alert"></p>
-  <div class="newfam"><p>처음 오셨거나, 초대코드를 잃어버리셨나요?</p><button class="btn ghost" id="goReq">가족 신청하기</button></div>
+  <div class="lform">
+    <input class="fld" id="lId" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="아이디" aria-label="아이디">
+    <input class="fld pinf" id="lPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="비밀번호 6자리" aria-label="비밀번호 6자리">
+    <button class="btn" id="loginGo">로그인</button>
+    <p class="err" id="joinErr" role="alert"></p>
+  </div>
+  <button class="linkbtn" id="goReset">비밀번호를 잊었어요</button>
+  <div class="newfam"><p>처음이세요?</p>
+    <button class="btn ghost" id="goSign">초대코드로 아이디 만들기</button>
+    <button class="btn ghost" id="goReq">가족 신청하기 (초대코드가 없어요)</button>
+  </div>
+</section>
+
+<section id="sign" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="signBack" style="width:auto;min-height:40px">뒤로</button></div>
+  <h1 class="ttl">아이디 만들기</h1>
+  <p class="sub">엄마, 아빠, 할머니도 각자 아이디를 만들어요. 같은 초대코드로 만들면 한 가족으로 묶여요.</p>
+  <label class="lab" for="sCode">초대코드 6자리</label>
+  <input class="fld" id="sCode" maxlength="6" autocomplete="off" autocapitalize="characters" style="letter-spacing:.3em;text-transform:uppercase">
+  <label class="lab" for="sId">아이디</label>
+  <input class="fld" id="sId" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: ihyun_papa">
+  <p class="hintp">영어 소문자, 숫자, _ 로 4~16자</p>
+  <label class="lab" for="sPin">비밀번호 (숫자 6자리)</label>
+  <input class="fld pinf" id="sPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+  <label class="lab" for="sPin2">비밀번호 한 번 더</label>
+  <input class="fld pinf" id="sPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+  <button class="btn" id="signGo" style="margin-top:12px">아이디 만들기</button>
+  <p class="err" id="signErr" role="alert"></p>
+</section>
+
+<section id="reset" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="resetBack" style="width:auto;min-height:40px">뒤로</button></div>
+  <h1 class="ttl">비밀번호 다시 정하기</h1>
+  <p class="sub">우리 가족 초대코드와 아이디를 넣고 새 비밀번호를 정해요. 초대코드를 모르면 가족 대표나 선생님께 물어봐 주세요.</p>
+  <label class="lab" for="rCode">초대코드 6자리</label>
+  <input class="fld" id="rCode" maxlength="6" autocomplete="off" autocapitalize="characters" style="letter-spacing:.3em;text-transform:uppercase">
+  <label class="lab" for="rId">아이디</label>
+  <input class="fld" id="rId" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false">
+  <label class="lab" for="rPin">새 비밀번호 (숫자 6자리)</label>
+  <input class="fld pinf" id="rPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+  <button class="btn" id="resetGo" style="margin-top:12px">저장하고 들어가기</button>
+  <p class="err" id="resetErr" role="alert"></p>
 </section>
 
 <section id="req" hidden>
@@ -190,28 +243,42 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <h1>신청했어요!</h1>
   <p id="waitWho"></p>
   <p class="mycode">내 초대코드 <b id="waitCode"></b></p>
-  <p class="hintp">다른 브라우저나 다른 폰에서 열 때는 첫 화면에 이 코드를 넣으면 이어져요. 캡처해 두세요.</p>
-  <p class="sub">운영자가 확인하면 이 화면이 저절로 시작 화면으로 바뀌어요. 창을 닫았다가 나중에 다시 열어도 돼요.</p>
-  <button class="btn ghost" id="waitOther" style="max-width:320px">초대코드를 받았어요</button>
+  <p class="hintp">승인되면 이 코드로 가족 모두 각자 아이디를 만들어요. 캡처해 두세요.</p>
+  <p class="sub">운영자가 확인하면 이 화면이 저절로 아이디 만들기로 바뀌어요. 창을 닫았다가 나중에 다시 열어도 돼요.</p>
+  <button class="btn ghost" id="waitOther" style="max-width:320px">처음 화면으로</button>
 </section>
 
 <div class="inapp" id="inapp" hidden><b>카카오톡 안에서 열렸어요</b><span>여기선 로그인이 자주 풀려요. 사파리·크롬으로 열어 주세요.</span><button id="inappGo">다른 브라우저로 열기</button></div>
 <section id="home" hidden>
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><small id="ver">v0.1</small></div>
-  <div class="hello"><div class="snow"></div><h1 id="hi">환영합니다</h1><p>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</p><svg class="tree ht" viewBox="0 0 160 190" aria-hidden="true"><polygon points="80,22 122,78 38,78" fill="#2f9a5f"/><polygon points="80,52 136,122 24,122" fill="#258a52"/><polygon points="80,88 150,166 10,166" fill="#1d7a4a"/><rect x="70" y="166" width="20" height="18" rx="3" fill="#8a5a33"/><path d="M50 74q30 14 58 -2M36 116q44 20 90 -4M22 160q58 22 116 -6" fill="none" stroke="#ffd34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/><g class="orn"><circle cx="66" cy="66" r="5" fill="#e0453f"/><circle cx="96" cy="72" r="5" fill="#4d9ef0"/><circle cx="56" cy="108" r="5.5" fill="#ffd34d"/><circle cx="104" cy="112" r="5.5" fill="#e0453f"/><circle cx="80" cy="98" r="5" fill="#fff"/><circle cx="40" cy="152" r="6" fill="#4d9ef0"/><circle cx="76" cy="148" r="6" fill="#e0453f"/><circle cx="118" cy="150" r="6" fill="#ffd34d"/></g><rect x="44" y="132" width="13" height="16" rx="2" fill="#4d9ef0" transform="rotate(-10 50 140)"/><rect x="98" y="128" width="12" height="15" rx="2" fill="#fff" transform="rotate(8 104 135)"/><path class="star" d="M80 4l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L80 32.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#ffd34d" stroke="#e6a800" stroke-width="1.5"/></svg><img class="jd" src="img/jedami-ski.webp" alt="산타 옷을 입고 책 선물 가방을 멘 제담이" width="440" height="356"></div>
+  <div class="hello"><div class="snow"></div><h1 id="hi">환영합니다</h1><p>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</p><p class="who" id="whoAmI"></p><svg class="tree ht" viewBox="0 0 160 190" aria-hidden="true"><polygon points="80,22 122,78 38,78" fill="#2f9a5f"/><polygon points="80,52 136,122 24,122" fill="#258a52"/><polygon points="80,88 150,166 10,166" fill="#1d7a4a"/><rect x="70" y="166" width="20" height="18" rx="3" fill="#8a5a33"/><path d="M50 74q30 14 58 -2M36 116q44 20 90 -4M22 160q58 22 116 -6" fill="none" stroke="#ffd34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/><g class="orn"><circle cx="66" cy="66" r="5" fill="#e0453f"/><circle cx="96" cy="72" r="5" fill="#4d9ef0"/><circle cx="56" cy="108" r="5.5" fill="#ffd34d"/><circle cx="104" cy="112" r="5.5" fill="#e0453f"/><circle cx="80" cy="98" r="5" fill="#fff"/><circle cx="40" cy="152" r="6" fill="#4d9ef0"/><circle cx="76" cy="148" r="6" fill="#e0453f"/><circle cx="118" cy="150" r="6" fill="#ffd34d"/></g><rect x="44" y="132" width="13" height="16" rx="2" fill="#4d9ef0" transform="rotate(-10 50 140)"/><rect x="98" y="128" width="12" height="15" rx="2" fill="#fff" transform="rotate(8 104 135)"/><path class="star" d="M80 4l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L80 32.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#ffd34d" stroke="#e6a800" stroke-width="1.5"/></svg><img class="jd" src="img/jedami-ski.webp" alt="산타 옷을 입고 책 선물 가방을 멘 제담이" width="440" height="356"></div>
   <div class="a2hs" id="a2hs" hidden><span class="a2i" aria-hidden="true">📲</span><div><b>홈 화면에 추가하기</b><small>다음부터 앱처럼 한 번에 열려요</small></div><button class="btn sm" id="a2Go">추가</button><button class="x" id="a2X" aria-label="닫기">×</button></div>
   <button class="btn big" id="goLend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#fff"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ffd34d"/><rect x="10.5" y="6" width="3" height="15" fill="#e0453f"/><path d="M12 6c-2-4-6-4-6-1.5S10 6 12 6c2 0 6 .5 6-1.5S14 2 12 6z" fill="none" stroke="#e0453f" stroke-width="1.8"/></svg>대여</button>
+  <p class="left" id="leftMsg"></p>
+  <button class="btn big ret" id="goRet">반납</button>
   <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
-  <p class="note">반납은 현관 반납 책꽂이에서 해요.</p>
+  <p class="note">한 번에 3권까지, 1주일 동안 빌릴 수 있어요. 반납은 어린이집 반납 책꽂이에 꽂고 [반납]을 눌러 주세요.</p>
   <div class="famcode" id="famBox" hidden>
-    <small>우리 가족 코드</small>
+    <small>우리 가족 초대코드</small>
     <b id="famCode"></b>
-    <p>캡처해 두세요. 다른 폰이나 브라우저에서는 이 코드로 들어와요.</p>
-    <button class="btn ghost" id="famShare">가족에게 코드 보내기</button>
+    <p>엄마·아빠·조부모님도 이 코드로 각자 아이디를 만들면 같은 가족으로 묶여요.</p>
+    <button class="btn ghost" id="famShare">가족에게 초대코드 보내기</button>
+    <ul class="mem" id="memList"></ul>
+    <p class="hintp" id="memHint" hidden>모르는 아이디가 있으면 [빼기]를 눌러 주세요. 가족 대표만 뺄 수 있어요.</p>
   </div>
   <button class="btn ghost" id="fbBtn">의견 보내기</button>
   <button class="linkbtn" id="a2how" style="display:block;margin:6px auto 0" hidden>홈 화면에 추가하는 방법</button>
+  <button class="linkbtn" id="logoutBtn" style="display:block;margin:0 auto">이 폰에서 로그아웃</button>
   <footer>책꼬지</footer>
+</section>
+
+<section id="ret" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="retBack" style="width:auto;min-height:40px">닫기</button></div>
+  <h1 class="ttl">반납하기</h1>
+  <p class="sub">반납 책꽂이에 꽂은 책을 골라 주세요. 어린이집에서 반납하는지 위치로 한 번만 확인해요. 위치는 저장하지 않아요.</p>
+  <ul class="rlist" id="retList"></ul>
+  <button class="btn" id="retGo" style="margin-top:8px">반납하기</button>
+  <p class="err" id="retErr" role="alert"></p>
 </section>
 
 <section id="cam" hidden>
@@ -237,6 +304,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="stamp">CHECK!</div>
   <h1 id="doneMsg">대여 완료!</h1>
   <ul id="doneList"></ul>
+  <p class="donenote" id="doneNote" hidden></p>
   <button class="btn" id="doneHome" style="max-width:320px">처음으로</button>
 </section>
 
@@ -277,10 +345,10 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.26';
+const VER='v0.27';
 
 const $=s=>document.querySelector(s);
-const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
+const show=id=>{$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done','sign','reset','ret'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
@@ -292,7 +360,7 @@ async function api(action,data,ms=60000,ext){
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);if(ext)ext.abort=()=>ctl.abort();
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal:ctl.signal});
-    const j=await r.json();if(!j.ok){const er=new Error(j.error||'서버 오류');er.data=j;throw er}return j;
+    const j=await r.json();if(!j.ok){const er=new Error(j.error||'서버 오류');er.data=j;if(j.relogin)setTimeout(()=>dropLogin(j.error),0);throw er}return j;
   }catch(e){if(e.data)throw e;throw new Error(e.name==='AbortError'?'서버 응답이 너무 늦어요. 잠시 뒤 다시 해 주세요.':e.message)}
   finally{clearTimeout(t)}
 }
@@ -302,30 +370,53 @@ async function fake(action,d){
   if(action==='checkCode'){if(d.code==='WAIT01'){if(++demoPoll<3){const er=new Error('운영자가 확인하고 있어요.');er.data={state:'대기',kid:{cls:'파랑새반',name:'체험'}};throw er}}return d.code.length===6?{ok:true,kid:{cls:'파랑새반',name:'체험'}}:Promise.reject(new Error('6자리를 넣어 주세요.'))}
   if(action==='classes')return {ok:true,classes:['파랑새반','햇살반','꿈나무반']};
   if(action==='request')return {ok:true,code:'WAIT01'};
-  if(action==='myLoans')return {ok:true,loans:demoLoans};
+  if(action==='myLoans')return {ok:true,loans:demoLoans,left:3-demoLoans.length,max:3};
   if(action==='recognize')return {ok:true,books:[{title:'숲속 꼬마 음악회',author:'제담이'}]};
   if(action==='search')return {ok:true,candidates:[{title:d.title,author:'제담이',pub:'그림책출판',year:'2021',isbn:'',img:''}]};
   if(action==='feedback')return {ok:true};
-  if(action==='lend'){d.books.forEach(b=>demoLoans.push({title:b.title,since:'방금'}));return {ok:true,saved:d.books.map(b=>b.title)}}
+  if(action==='signup'||action==='login'||action==='resetPin')return {ok:true,token:'demo',me:{id:d.id||'demo',role:'대표',kid:{cls:'파랑새반',name:'체험',code:'DEMO01'},members:[{id:d.id||'demo',role:'대표'}]}};
+  if(action==='me')return {ok:true,me:{id:'demo',role:'대표',kid:{cls:'파랑새반',name:'체험',code:'DEMO01'},members:[{id:'demo',role:'대표'}]}};
+  if(action==='giveBack'){const n=d.loanIds.length;demoLoans=demoLoans.filter(l=>d.loanIds.indexOf(l.loanId)<0);return {ok:true,returned:Array(n).fill('책'),check:'어린이집',dist:30}}
+  if(action==='logout'||action==='removeMember')return {ok:true,me:{id:'demo',role:'대표',kid:{cls:'파랑새반',name:'체험',code:'DEMO01'},members:[{id:'demo',role:'대표'}]}};
+  if(action==='lend'){d.books.forEach(b=>demoLoans.push({loanId:'L'+Math.random(),title:b.title,since:'방금',due:'2026-12-31'}));return {ok:true,saved:d.books.map(b=>b.title)}}
 }
 
-/* ----- 시작: 초대코드 ----- */
-let code=(new URLSearchParams(location.search).get('c')||store.get('bc-code')||'').toUpperCase();
-let kid=null;
-async function enter(c){
-  $('#joinErr').textContent='';$('#codeGo').disabled=true;
-  try{const r=await api('checkCode',{code:c});code=c;kid=r.kid;store.set('bc-code',c);store.set('bc-kid',JSON.stringify({code:c,...r.kid}));
-    keepCodeInUrl();goHome()}
-  catch(e){
-    if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);keepCodeInUrl();showWait(e.data.kid);return}
-    show('join');$('#codeIn').value=c;
-    if(e.data){store.del('bc-code');store.del('bc-kid');$('#joinErr').textContent=e.message}
-    else $('#joinErr').textContent='서버에 연결하지 못했어요. 잠시 뒤 [시작하기]를 다시 눌러 주세요. 초대코드는 그대로 기억하고 있어요.'}
-  finally{$('#codeGo').disabled=false}
-}
+/* ----- 로그인 상태 ----- */
+/* 토큰은 이 폰에만 저장해요. 초대코드는 가족 신청을 기다리는 동안만 기억해요. */
+let token=store.get('bc-tok')||'',me=null,code='';
+try{me=JSON.parse(store.get('bc-me')||'null')}catch(e){}
+const urlCode=(new URLSearchParams(location.search).get('c')||'').toUpperCase();
+function saveLogin(r){token=r.token;me=r.me;store.set('bc-tok',token);store.set('bc-me',JSON.stringify(me));store.del('bc-code');
+  try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function dropLogin(msg){token='';me=null;store.del('bc-tok');store.del('bc-me');show('join');$('#joinErr').textContent=msg||''}
+const idOk=v=>/^[a-z0-9_]{4,16}$/.test(v),pinOk=v=>/^\d{6}$/.test(v);
+const busyBtn=async(b,fn)=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};
 
-/* 주소에 초대코드를 남겨 둬요. 홈 화면 아이콘이나 다른 브라우저로 열어도 바로 이어지게요. */
-function keepCodeInUrl(){try{history.replaceState(null,'',location.pathname+'?c='+code)}catch(e){}}
+/* 로그인 */
+$('#loginGo').onclick=()=>busyBtn($('#loginGo'),async()=>{const id=$('#lId').value.trim().toLowerCase(),pin=$('#lPin').value.trim();$('#joinErr').textContent='';
+  if(!id){$('#joinErr').textContent='아이디를 넣어 주세요.';return}if(!pinOk(pin)){$('#joinErr').textContent='비밀번호는 숫자 6자리예요.';return}
+  try{saveLogin(await api('login',{id,pin}));$('#lPin').value='';goHome()}catch(e){$('#joinErr').textContent=e.message}});
+$('#lPin').onkeydown=e=>{if(e.key==='Enter')$('#loginGo').click()};
+
+/* 아이디 만들기 */
+function openSign(c){show('sign');$('#signErr').textContent='';if(c)$('#sCode').value=c;($('#sCode').value?$('#sId'):$('#sCode')).focus()}
+$('#goSign').onclick=()=>openSign(store.get('bc-code')||'');
+$('#signBack').onclick=()=>show('join');
+$('#signGo').onclick=()=>busyBtn($('#signGo'),async()=>{const c=$('#sCode').value.trim().toUpperCase(),id=$('#sId').value.trim().toLowerCase(),p1=$('#sPin').value.trim(),p2=$('#sPin2').value.trim();const E=t=>{$('#signErr').textContent=t};E('');
+  if(c.length!==6)return E('초대코드 6자리를 넣어 주세요.');if(!idOk(id))return E('아이디는 영어 소문자, 숫자, _ 로 4~16자예요.');
+  if(!pinOk(p1))return E('비밀번호는 숫자 6자리예요.');if(p1!==p2)return E('비밀번호 두 번이 서로 달라요.');
+  try{saveLogin(await api('signup',{code:c,id,pin:p1}));$('#sPin').value=$('#sPin2').value='';goHome()}
+  catch(e){if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);showWait(null);return}E(e.message)}});
+for(const k of ['#sCode','#rCode'])$(k).oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
+for(const k of ['#lPin','#sPin','#sPin2','#rPin'])$(k).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
+for(const k of ['#lId','#sId','#rId'])$(k).addEventListener('input',e=>{e.target.value=e.target.value.toLowerCase().replace(/\s/g,'')});
+
+/* 비밀번호 다시 정하기 */
+$('#goReset').onclick=()=>{show('reset');$('#resetErr').textContent='';$('#rId').value=$('#lId').value.trim()};
+$('#resetBack').onclick=()=>show('join');
+$('#resetGo').onclick=()=>busyBtn($('#resetGo'),async()=>{const c=$('#rCode').value.trim().toUpperCase(),id=$('#rId').value.trim().toLowerCase(),pin=$('#rPin').value.trim();const E=t=>{$('#resetErr').textContent=t};E('');
+  if(c.length!==6)return E('초대코드 6자리를 넣어 주세요.');if(!id)return E('아이디를 넣어 주세요.');if(!pinOk(pin))return E('새 비밀번호는 숫자 6자리예요.');
+  try{saveLogin(await api('resetPin',{code:c,id,pin}));$('#rPin').value='';goHome()}catch(e){E(e.message)}});
 
 /* ----- 홈 화면에 추가하기 ----- */
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isKakao=/KAKAOTALK/i.test(UA),isInApp=isKakao||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(UA);
@@ -350,50 +441,77 @@ let pollT=null;
 function stopPoll(){clearTimeout(pollT);pollT=null}
 function showWait(k){show('wait');$('#waitWho').textContent=k?`${k.cls} ${k.name} 가족`:'';$('#waitCode').textContent=code;stopPoll();
   const tick=async()=>{if(document.hidden){pollT=setTimeout(tick,6000);return}
-    try{const r=await api('checkCode',{code});kid=r.kid;goHome();return}
-    catch(e){if(e.data&&e.data.state!=='대기'){store.del('bc-code');store.del('bc-kid');show('join');$('#joinErr').textContent=e.message;return}}
+    try{await api('checkCode',{code});stopPoll();openSign(code);$('#signErr').textContent='승인됐어요! 아이디를 만들어 주세요.';return}
+    catch(e){if(e.data&&e.data.state!=='대기'){store.del('bc-code');show('join');$('#joinErr').textContent=e.message;return}}
     pollT=setTimeout(tick,6000)};
   pollT=setTimeout(tick,6000)}
 $('#goReq').onclick=()=>{show('req');$('#reqErr').textContent='';$('#reqCls').hidden=true;$('#reqClsTxt').hidden=false;$('#reqClsTxt').focus()};
 $('#reqBack').onclick=()=>show('join');
-$('#waitOther').onclick=()=>{stopPoll();store.del('bc-code');store.del('bc-kid');code='';show('join')};
+$('#waitOther').onclick=()=>{stopPoll();show('join')};
 /* 아이 이름은 가운데 글자를 O로 가려서 보내요 (안이현 → 안O현) */
 const maskName=n=>{n=n.replace(/\s/g,'');if(/O/.test(n)||n.length<2)return n;return n.length===2?n[0]+'O':n[0]+'O'.repeat(n.length-2)+n[n.length-1]};
 $('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=maskName($('#reqName').value.trim());
   if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
   $('#reqGo').disabled=true;$('#reqErr').textContent='';
-  try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);keepCodeInUrl();showWait({cls,name})}
+  try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);showWait({cls,name})}
   catch(e){$('#reqErr').textContent=e.message}finally{$('#reqGo').disabled=false}};
-$('#codeGo').onclick=()=>{const c=$('#codeIn').value.trim().toUpperCase();if(c.length!==6){$('#joinErr').textContent='초대코드 6자리를 넣어 주세요.';return}enter(c)};
-$('#codeIn').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');$('#joinErr').textContent=''};
 
-/* ----- 카톡 안 브라우저 / 가족 코드 ----- */
+/* ----- 카톡 안 브라우저 / 우리 가족 ----- */
 const inKakao=/KAKAOTALK/i.test(navigator.userAgent);
-function shareUrl(){const u=new URL(location.href);u.search='';if(code)u.searchParams.set('c',code);return u.toString()}
-if(inKakao){$('#inapp').hidden=false;$('#inappGo').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(shareUrl())}}
-function showFam(){if(!code)return;$('#famCode').textContent=code;$('#famBox').hidden=false}
-$('#famShare').onclick=async()=>{const t=`책꼬지 우리 가족 코드: ${code}\n아래 링크를 열면 바로 들어가요.`;const url=shareUrl();
+const famCode=()=>me&&me.kid&&me.kid.code||'';
+function shareUrl(c){const u=new URL(location.href);u.search='';if(c)u.searchParams.set('c',c);return u.toString()}
+if(inKakao){$('#inapp').hidden=false;$('#inappGo').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(shareUrl(urlCode))}}
+function showFam(){if(!me)return;const c=famCode();$('#famCode').textContent=c;$('#famBox').hidden=!c;
+  const lead=me.role==='대표';$('#memHint').hidden=!lead||(me.members||[]).length<2;
+  $('#memList').replaceChildren(...(me.members||[]).map(m=>{const li=document.createElement('li');const sp=document.createElement('span');sp.textContent=m.id+(m.id===me.id?' (나)':'');li.append(sp);
+    if(m.role==='대표'){const em=document.createElement('em');em.textContent='대표';li.append(em)}
+    else if(lead){const b=document.createElement('button');b.type='button';b.textContent='빼기';b.onclick=async()=>{if(!confirm(`'${m.id}' 아이디를 우리 가족에서 뺄까요?`))return;
+      b.disabled=true;try{const r=await api('removeMember',{token,id:m.id});me=r.me;store.set('bc-me',JSON.stringify(me));showFam()}catch(e){alert(e.message);b.disabled=false}};li.append(b)}
+    return li}))}
+$('#famShare').onclick=async()=>{const c=famCode();const t=`[책꼬지] ${me.kid.cls} ${me.kid.name} 가족 초대코드: ${c}\n링크를 열고 [초대코드로 아이디 만들기]에서 각자 아이디를 만들어 주세요.`;const url=shareUrl(c);
   try{if(navigator.share){await navigator.share({title:'책꼬지',text:t,url});return}}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(t+'\n'+url);$('#famShare').textContent='복사했어요! 카톡에 붙여 넣으세요'}catch(e){$('#famShare').textContent='코드: '+code}};
+  try{await navigator.clipboard.writeText(t+'\n'+url);$('#famShare').textContent='복사했어요! 카톡에 붙여 넣으세요'}catch(e){$('#famShare').textContent='코드: '+c}};
+$('#logoutBtn').onclick=()=>{if(!confirm('이 폰에서 로그아웃할까요?'))return;const t=token;dropLogin('');api('logout',{token:t}).catch(()=>{})};
 
 /* ----- 홈 ----- */
-async function goHome(){
-  show('home');showA2();showFam();$('#hi').textContent=kid.name?`${kid.cls} ${kid.name} 가족`:'어서 오세요!';
-  loadLoans();
-}
+let lastLoans=[],left=3;
+function hello(){$('#hi').textContent=me&&me.kid&&me.kid.name?`${me.kid.cls} ${me.kid.name} 가족`:'어서 오세요!';
+  $('#whoAmI').textContent=me?`${me.id}${me.role==='대표'?' · 가족 대표':''}`:''}
+async function goHome(){show('home');showA2();hello();showFam();loadLoans()}
+const dday=d=>{if(!d)return'';const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),n=Math.round((new Date(d+'T00:00:00Z')-new Date(t+'T00:00:00Z'))/864e5);return n<0?`${-n}일 지났어요`:n===0?'오늘까지':`D-${n}`};
+function drawLeft(){const m=$('#leftMsg');m.classList.toggle('zero',left<=0);m.innerHTML=left>0?`지금 <b>${left}권</b> 더 빌릴 수 있어요`:'<b>3권</b>을 모두 빌렸어요. 반납하면 다시 빌릴 수 있어요'}
 async function loadLoans(){
-  const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';
+  const ul=$('#loanList');ul.innerHTML='<li><span>불러오는 중…</span></li>';$('#goRet').disabled=true;
   let r=null,err=null;
-  for(let t=0;t<2&&!r;t++){try{r=await api('myLoans',{code},20000)}catch(e){err=e;if(e.data)break}}
-  if(r){ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.textContent=String(l.since).slice(5,10)||'';li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]));return}
+  for(let t=0;t<2&&!r;t++){try{r=await api('myLoans',{token},20000)}catch(e){err=e;if(e.data)break}}
+  if(r){lastLoans=r.loans;left=r.left;if(r.me){me=r.me;store.set('bc-me',JSON.stringify(me));hello();showFam()}drawLeft();$('#goRet').disabled=!lastLoans.length;
+    ul.replaceChildren(...(r.loans.length?r.loans.map(l=>{const li=document.createElement('li');if(l.over)li.className='over';const a=document.createElement('span');a.textContent=l.title;const b=document.createElement('small');b.className='due';b.textContent=l.due?dday(l.due):String(l.since).slice(5,10);li.append(a,b);return li}):[Object.assign(document.createElement('li'),{textContent:'아직 빌린 책이 없어요.'})]));return}
+  if(err&&err.data&&err.data.relogin)return;
   ul.innerHTML='';const li=document.createElement('li');li.textContent='목록을 불러오지 못했어요. ';
   const bt=document.createElement('button');bt.type='button';bt.textContent='다시 불러오기';bt.style.cssText='border:0;background:none;color:var(--blue);font:inherit;font-weight:700;text-decoration:underline;padding:0';bt.onclick=loadLoans;
   li.append(bt);ul.append(li);
 }
 /* 다른 앱에 갔다가 돌아오면 목록을 새로 불러와요 */
 let lastBg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){lastBg=Date.now();return}
-  if(!$('#home').hidden&&code&&Date.now()-lastBg>3000)loadLoans()});
-$('#goLend').onclick=()=>openCam();
+  if(!$('#home').hidden&&token&&Date.now()-lastBg>3000)loadLoans()});
+$('#goLend').onclick=()=>{if(left<=0){$('#leftMsg').scrollIntoView({block:'center'});alert('한 번에 3권까지 빌릴 수 있어요. 빌린 책을 반납하면 다시 빌릴 수 있어요.');return}openCam()};
+
+/* ----- 반납 (GPS로 어린이집인지만 확인) ----- */
+$('#goRet').onclick=()=>{if(!lastLoans.length)return;show('ret');$('#retErr').textContent='';
+  $('#retList').replaceChildren(...lastLoans.map(l=>{const li=document.createElement('li'),lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.value=l.loanId;
+    const t=document.createElement('span');t.textContent=l.title;const d=document.createElement('small');d.textContent=l.due?dday(l.due):'';lb.append(cb,t,d);li.append(lb);return li}))};
+$('#retBack').onclick=()=>goHome();
+const where=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);
+  navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),()=>res(null),{enableHighAccuracy:true,timeout:10000,maximumAge:30000})});
+$('#retGo').onclick=()=>busyBtn($('#retGo'),async()=>{const ids=[...$('#retList').querySelectorAll('input:checked')].map(x=>x.value);$('#retErr').textContent='';
+  if(!ids.length){$('#retErr').textContent='반납할 책을 골라 주세요.';return}
+  $('#retGo').textContent='위치 확인 중…';const g=await where();$('#retGo').textContent='기록하는 중…';
+  try{const r=await api('giveBack',{token,loanIds:ids,...(g||{})});show('done');$('#doneMsg').textContent=`${r.returned.length}권 반납 완료!`;
+    $('#doneList').replaceChildren(...r.returned.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
+    const n=$('#doneNote');n.hidden=r.check==='어린이집';n.textContent=g?'어린이집 위치에서 조금 멀게 잡혀서, 선생님이 반납 책꽂이를 한 번 더 확인할 거예요.':'위치를 확인하지 못해서, 선생님이 반납 책꽂이를 한 번 더 확인할 거예요.';
+    if(navigator.vibrate)navigator.vibrate(80)}
+  catch(e){$('#retErr').textContent='반납하지 못했어요: '+e.message}
+  finally{$('#retGo').textContent='반납하기'}});
 
 /* ----- 카메라 (버튼으로만 찍어요) ----- */
 const v=$('#v'),st=$('#status'),dlg=$('#dlg'),dlg2=$('#dlg2');
@@ -418,6 +536,7 @@ const hideLoad=()=>{clearTimeout(slowT);disarmSkip();$('#load').hidden=true};
 const sameBook=(a,b)=>(a.isbn&&b.isbn&&a.isbn===b.isbn)||String(a.title).replace(/\s/g,'')===String(b.title).replace(/\s/g,'');
 function addToCart(b,shot){
   if(cart.some(x=>sameBook(x,b))){say(`'${b.title}'은(는) 이미 담았어요.`);return}
+  if(cart.length>=left){say(`지금은 ${left}권까지 빌릴 수 있어요.`);return}
   cart.push({...b,shot});refreshCart();if(navigator.vibrate)navigator.vibrate(60)}
 /* 표지가 없는 책: 첫 단어만 적은 색깔 카드. 색은 AI가 알려 준 표지 바탕색, 없으면 제목으로 정해요 */
 const TILE=['#e5484d','#f28a2e','#e3b505','#4cbf5a','#2fa4a8','#2f7fd8','#7a5ad8','#d6559a'];
@@ -458,7 +577,7 @@ async function findAll(books){
   phase(2,` (${books.length}권)`);
   const ext2={},SK=[];
   const sk2=new Promise(res=>armSkip(5,()=>{ext2.abort&&ext2.abort();res(SK)}));
-  const m=await Promise.race([api('searchMany',{code,books:books.map(b=>({title:b.title,author:b.author}))},15000,ext2).catch(e=>e),sk2]);
+  const m=await Promise.race([api('searchMany',{token,books:books.map(b=>({title:b.title,author:b.author}))},15000,ext2).catch(e=>e),sk2]);
   if(m===SK)books.forEach(b=>b.candidates=[]);
   else if(m&&m.candidates)books.forEach((b,i)=>b.candidates=m.candidates[i]||[]);
   disarmSkip();
@@ -472,7 +591,7 @@ async function run(){
     const skipP=new Promise(res=>armSkip(10,()=>{ext.abort&&ext.abort();res(SKIP)}));
     /* 읽기와 찾기를 서버 한 번 방문으로 끝내요(왕복을 한 번 줄여서 빨라요). 안내 문구만 4초 뒤 2단계로 넘겨요. */
     const ph2=setTimeout(()=>phase(2),4000);
-    let r=await Promise.race([api('recognize',{code,image:img.split(',')[1]},45000,ext),skipP]).finally(()=>clearTimeout(ph2));
+    let r=await Promise.race([api('recognize',{token,image:img.split(',')[1]},45000,ext),skipP]).finally(()=>clearTimeout(ph2));
     if(r===SKIP){hideLoad();busy=false;$('#manual').hidden=false;$('#mt').focus();say('책 제목을 적고 [찾기]를 눌러 주세요.');return}
     disarmSkip();
     await findAll(r.books);
@@ -481,7 +600,7 @@ async function run(){
     if(!r.books.length||good(r.books)<r.books.length){
       $('#ltext').textContent='AI가 더 꼼꼼하게 다시 읽고 있어요';clearTimeout(slowT);
       const ext3={},SK3={};const sk3=new Promise(res=>armSkip(8,()=>{ext3.abort&&ext3.abort();res(SK3)}));
-      const r2=await Promise.race([api('recognize',{code,image:img.split(',')[1],strong:true},45000,ext3).catch(()=>null),sk3]);
+      const r2=await Promise.race([api('recognize',{token,image:img.split(',')[1],strong:true},45000,ext3).catch(()=>null),sk3]);
       disarmSkip();
       if(r2&&r2!==SK3&&r2.books&&r2.books.length){await findAll(r2.books);if(good(r2.books)>good(r.books)||(!r.books.length))r=r2}
     }
@@ -501,7 +620,7 @@ async function confirmBook(b,k,tot,shot){
   else{
     const ext={};
     const skipP=new Promise(res=>{if(!$('#load').hidden)armSkip(5,()=>{ext.abort&&ext.abort();res([])})});
-    c=await Promise.race([api('search',{code,title:b.title,author:b.author},12000,ext).then(r=>r.candidates||[]).catch(()=>[]),skipP]);
+    c=await Promise.race([api('search',{token,title:b.title,author:b.author},12000,ext).then(r=>r.candidates||[]).catch(()=>[]),skipP]);
   }
   hideLoad();
   if(!c.length)return titleOnly(b,pos,shot);
@@ -520,8 +639,8 @@ dlg.oncancel=dlg2.oncancel=e=>e.preventDefault();
 /* ----- 대여 저장 ----- */
 $('#camDone').onclick=async()=>{
   if(!cart.length)return;$('#camDone').disabled=true;say('기록하는 중…');
-  try{const r=await api('lend',{code,books:cart.map(({shot,color,...b})=>b)});closeCam();show('done');
-    $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
+  try{const r=await api('lend',{token,books:cart.map(({shot,color,...b})=>b)});closeCam();show('done');
+    $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneNote').hidden=false;$('#doneNote').textContent=r.due?`반납 기한: ${r.due.slice(5).replace('-','월 ')}일까지`:'';$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
     if(navigator.vibrate)navigator.vibrate(80)}
   catch(e){say('⚠ 저장하지 못했어요: '+e.message);$('#camDone').disabled=false}
 };
@@ -534,19 +653,15 @@ $('#fbBtn').onclick=()=>{$('#fbErr').textContent='';$('#fbSend').disabled=false;
 $('#fbClose').onclick=()=>dlg3.close();
 $('#fbSend').onclick=async()=>{const t=$('#fbText').value.trim();if(!t){$('#fbErr').textContent='내용을 적어 주세요.';return}
   $('#fbSend').disabled=true;$('#fbSend').textContent='보내는 중…';
-  try{await api('feedback',{code,kind:fbKind,text:t});$('#fbText').value='';dlg3.close();$('#hi').scrollIntoView();alertDone()}
+  try{await api('feedback',{token,kind:fbKind,text:t});$('#fbText').value='';dlg3.close();$('#hi').scrollIntoView();alertDone()}
   catch(e){$('#fbErr').textContent='보내지 못했어요: '+e.message;$('#fbSend').disabled=false;$('#fbSend').textContent='보내기'}};
 function alertDone(){const n=$('.note');const old=n.textContent;n.textContent='의견 고마워요! 잘 받았어요.';n.style.color='var(--ok)';setTimeout(()=>{n.textContent=old;n.style.color=''},4000)}
 
 /* ----- 첫 화면 결정 ----- */
-/* 다녀간 적 있는 폰이면 기억해 둔 이름으로 홈을 바로 보여 주고, 서버 확인은 뒤에서 해요 */
-let cachedKid=null;try{const x=JSON.parse(store.get('bc-kid')||'null');if(x&&x.code===code)cachedKid=x}catch(e){}
-/* 초대코드만 있어도(아이폰 홈 화면 첫 실행 등) 홈부터 바로 띄우고, 서버 확인은 뒤에서 해요 */
-if(code){kid=cachedKid?{cls:cachedKid.cls,name:cachedKid.name}:{cls:'',name:''};keepCodeInUrl();goHome();
-  api('checkCode',{code}).then(r=>{kid=r.kid;store.set('bc-code',code);store.set('bc-kid',JSON.stringify({code,...r.kid}));
-    if(!$('#home').hidden)$('#hi').textContent=`${kid.cls} ${kid.name} 가족`}).catch(e=>{
-    if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}
-    if(e.data){store.del('bc-code');store.del('bc-kid');show('join');$('#joinErr').textContent=e.message}})}
+/* 로그인한 폰이면 기억해 둔 정보로 홈을 바로 보여 주고, 서버 확인은 뒤에서 해요 */
+if(token&&me)goHome();
+else if(urlCode){code=urlCode;api('checkCode',{code}).then(()=>openSign(code)).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}show('join');$('#joinErr').textContent=e.data?e.message:''});show('join')}
+else if(store.get('bc-code')){code=store.get('bc-code');api('checkCode',{code}).then(()=>openSign(code)).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}store.del('bc-code');show('join')});show('join')}
 else show('join');
 }
 
