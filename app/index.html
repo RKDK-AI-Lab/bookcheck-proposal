@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .loans li{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .loans li small{color:var(--mute);white-space:nowrap}
 .note{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
-#fbBtn{margin-top:18px}
+#fbBtn{margin-top:0}
 #splash{position:fixed;inset:0;z-index:20;background:var(--blue);display:flex;align-items:center;justify-content:center}
 #splash .spl{display:flex;flex-direction:column;align-items:center;gap:14px}
 #splash .logo{font-size:44px;color:#fff;background:none}#splash p{margin:0;color:#dce8f7;font-size:15px}
@@ -180,6 +180,21 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 .big{background:var(--pine);box-shadow:0 12px 24px -12px #1d7a4a99;display:flex;align-items:center;justify-content:center;gap:12px}
 .big svg{width:38px;height:38px}
 .done-jd{width:min(200px,55vw);height:auto;margin:0 auto 4px;display:block}
+/* v0.28 책 찾기·아이디 찾기·소식 */
+#find,#news{flex:1;display:flex;flex-direction:column;gap:8px}
+.findbtn{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}.findbtn svg{width:20px;height:20px;flex:none}
+.hb{margin-top:14px}.hb .btn{margin:0}
+.fbar{display:grid;grid-template-columns:1fr auto;gap:8px}.fbar .btn{min-height:52px;padding:0 18px}
+.fsum{margin:2px 0;color:var(--mute);font-size:14px}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flist li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.flist img{width:44px;height:62px;object-fit:cover;border-radius:4px;flex:none;background:#eef2f7}
+.flist .bi{flex:1;min-width:0}.flist b{display:block;font-size:16px;line-height:1.35}.flist small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}.pill.in{background:#e6f6ec;color:#15803d}.pill.out{background:#fff1e0;color:#b45309}
+.idrow{display:flex;justify-content:space-between;align-items:center}.idrow .linkbtn{min-height:30px;font-size:13px}
+.idpick{display:flex;flex-wrap:wrap;gap:6px}.idpick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}.idpick p{margin:0;font-size:13px;color:var(--mute);width:100%}
+.nw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}.nw h2{font-size:17px;margin:0 0 8px}.nw ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}.nw li small{color:var(--mute)}
+.nw.soon{background:#fffbea;border-color:#f3e2a3}
 </style>
 </head>
 <body>
@@ -197,7 +212,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
     <button class="btn" id="loginGo">로그인</button>
     <p class="err" id="joinErr" role="alert"></p>
   </div>
-  <button class="linkbtn" id="goReset">비밀번호를 잊었어요</button>
+  <button class="linkbtn" id="goReset">아이디·비밀번호를 잊었어요</button>
   <div class="newfam"><p>처음이세요?</p>
     <button class="btn ghost" id="goSign">초대코드로 아이디 만들기</button>
     <button class="btn ghost" id="goReq">가족 신청하기 (초대코드가 없어요)</button>
@@ -223,11 +238,12 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 
 <section id="reset" hidden>
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="resetBack" style="width:auto;min-height:40px">뒤로</button></div>
-  <h1 class="ttl">비밀번호 다시 정하기</h1>
-  <p class="sub">우리 가족 초대코드와 아이디를 넣고 새 비밀번호를 정해요. 초대코드를 모르면 가족 대표나 선생님께 물어봐 주세요.</p>
+  <h1 class="ttl">아이디·비밀번호 찾기</h1>
+  <p class="sub">우리 가족 초대코드로 아이디를 찾고, 새 비밀번호를 정해요. 초대코드를 모르면 가족 대표나 선생님께 물어봐 주세요.</p>
   <label class="lab" for="rCode">초대코드 6자리</label>
   <input class="fld" id="rCode" maxlength="6" autocomplete="off" autocapitalize="characters" style="letter-spacing:.3em;text-transform:uppercase">
-  <label class="lab" for="rId">아이디</label>
+  <div class="lab idrow"><label for="rId">아이디</label><button class="linkbtn" id="findIdGo" type="button">아이디가 생각 안 나요</button></div>
+  <div class="idpick" id="idPick" hidden></div>
   <input class="fld" id="rId" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false">
   <label class="lab" for="rPin">새 비밀번호 (숫자 6자리)</label>
   <input class="fld pinf" id="rPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
@@ -268,6 +284,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <button class="btn big" id="goLend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#fff"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ffd34d"/><rect x="10.5" y="6" width="3" height="15" fill="#e0453f"/><path d="M12 6c-2-4-6-4-6-1.5S10 6 12 6c2 0 6 .5 6-1.5S14 2 12 6z" fill="none" stroke="#e0453f" stroke-width="1.8"/></svg>대여</button>
   <p class="left" id="leftMsg"></p>
   <button class="btn big ret" id="goRet">반납</button>
+  <button class="btn ghost findbtn" id="goFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>우리 어린이집에 어떤 책이 있나 찾아보기</button>
   <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
   <p class="note">한 번에 3권까지, 1주일 동안 빌릴 수 있어요. 반납은 어린이집 반납 책꽂이에 꽂고 [반납]을 눌러 주세요.</p>
   <div class="famcode" id="famBox" hidden>
@@ -279,10 +296,25 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
     <ul class="mem" id="memList"></ul>
     <p class="hintp" id="memHint" hidden>모르는 아이디가 있으면 [빼기]를 눌러 주세요. 가족 대표만 뺄 수 있어요.</p>
   </div>
-  <button class="btn ghost" id="fbBtn">의견 보내기</button>
+  <div class="two hb"><button class="btn ghost" id="fbBtn">의견 보내기</button><button class="btn ghost" id="goNews">책꼬지 소식</button></div>
   <button class="linkbtn" id="a2how" style="display:block;margin:6px auto 0" hidden>홈 화면에 추가하는 방법</button>
   <button class="linkbtn" id="logoutBtn" style="display:block;margin:0 auto">이 폰에서 로그아웃</button>
   <footer>책꼬지</footer>
+</section>
+
+<section id="find" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="findBack" style="width:auto;min-height:40px">닫기</button></div>
+  <h1 class="ttl">책 찾아보기</h1>
+  <div class="fbar"><input class="fld" id="fq" type="search" enterkeyhint="search" placeholder="제목이나 지은이, 전집 이름" aria-label="책 찾기"><button class="btn" id="fGo" style="width:auto">찾기</button></div>
+  <p class="fsum" id="fSum">도서 대장에 있는 책 1,450여 권 중에서 찾아요.</p>
+  <ul class="flist" id="fList"></ul>
+</section>
+
+<section id="news" hidden>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="newsBack" style="width:auto;min-height:40px">닫기</button></div>
+  <h1 class="ttl">책꼬지 소식</h1>
+  <p class="sub">새로 바뀐 것과 앞으로 바뀔 것을 여기에 적어 둘게요.</p>
+  <div id="newsBody"></div>
 </section>
 
 <section id="ret" hidden>
@@ -358,12 +390,12 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.27';
+const VER='v0.28';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
 const T0=Date.now();let splashGone=false,nextId=null;
-const show=id=>{const w=1200-(Date.now()-T0);if(!splashGone&&w>0){const first=nextId===null;nextId=id;if(first)setTimeout(()=>{splashGone=true;show(nextId)},w);return}splashGone=true;$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done','sign','reset','ret'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
+const show=id=>{const w=1200-(Date.now()-T0);if(!splashGone&&w>0){const first=nextId===null;nextId=id;if(first)setTimeout(()=>{splashGone=true;show(nextId)},w);return}splashGone=true;$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done','sign','reset','ret','find','news'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
@@ -389,6 +421,8 @@ async function fake(action,d){
   if(action==='recognize')return {ok:true,books:[{title:'숲속 꼬마 음악회',author:'제담이'}]};
   if(action==='search')return {ok:true,candidates:[{title:d.title,author:'제담이',pub:'그림책출판',year:'2021',isbn:'',img:''}]};
   if(action==='feedback')return {ok:true};
+  if(action==='findBooks')return {ok:true,books:[{title:'눈 오는 날',author:'에즈라 잭 키츠',pub:'비룡소',series:'',img:'',loc:'',copies:2,left:1,back:''},{title:'눈사람 아저씨',author:'레이먼드 브릭스',pub:'마루벌',series:'',img:'',loc:'',copies:1,left:0,back:'12-20'}]};
+  if(action==='findIds')return {ok:true,ids:['demo']};
   if(action==='signup'||action==='login'||action==='resetPin')return {ok:true,token:'demo',me:{id:d.id||'demo',role:'대표',kid:{cls:'파랑새반',name:'체험',code:'DEMO01'},members:[{id:d.id||'demo',role:'대표'}]}};
   if(action==='me')return {ok:true,me:{id:'demo',role:'대표',kid:{cls:'파랑새반',name:'체험',code:'DEMO01'},members:[{id:'demo',role:'대표'}]}};
   if(action==='giveBack'){const n=d.loanIds.length;demoLoans=demoLoans.filter(l=>d.loanIds.indexOf(l.loanId)<0);return {ok:true,returned:Array(n).fill('책'),check:'어린이집',dist:30}}
@@ -432,6 +466,53 @@ $('#resetBack').onclick=()=>show('join');
 $('#resetGo').onclick=()=>busyBtn($('#resetGo'),async()=>{const c=$('#rCode').value.trim().toUpperCase(),id=$('#rId').value.trim().toLowerCase(),pin=$('#rPin').value.trim();const E=t=>{$('#resetErr').textContent=t};E('');
   if(c.length!==6)return E('초대코드 6자리를 넣어 주세요.');if(!id)return E('아이디를 넣어 주세요.');if(!pinOk(pin))return E('새 비밀번호는 숫자 6자리예요.');
   try{saveLogin(await api('resetPin',{code:c,id,pin}));$('#rPin').value='';goHome()}catch(e){E(e.message)}});
+
+/* 아이디 찾기 */
+$('#findIdGo').onclick=()=>busyBtn($('#findIdGo'),async()=>{const c=$('#rCode').value.trim().toUpperCase(),E=t=>{$('#resetErr').textContent=t};E('');
+  if(c.length!==6)return E('먼저 초대코드 6자리를 넣어 주세요.');
+  try{const r=await api('findIds',{code:c});const box=$('#idPick');box.hidden=false;box.replaceChildren();
+    if(!r.ids.length){box.append(Object.assign(document.createElement('p'),{textContent:'이 코드로 만든 아이디가 아직 없어요. [초대코드로 아이디 만들기]로 새로 만들어 주세요.'}));return}
+    box.append(Object.assign(document.createElement('p'),{textContent:'우리 가족 아이디예요. 눌러서 고르세요.'}));
+    r.ids.forEach(id=>{const b=document.createElement('button');b.type='button';b.textContent=id;b.onclick=()=>{$('#rId').value=id;$('#rPin').focus()};box.append(b)})}
+  catch(e){E(e.message)}});
+
+/* 책 찾기: 있어요 / 대여 중만 보여요. 누가 빌렸는지는 안 보여요 */
+$('#goFind').onclick=()=>{show('find');$('#fq').focus()};
+$('#findBack').onclick=()=>goHome();
+async function findNow(){const q=$('#fq').value.trim();if(!q){$('#fq').focus();return}
+  $('#fSum').textContent='찾는 중…';$('#fList').replaceChildren();
+  try{const r=await api('findBooks',{token,q});
+    const n=r.books.filter(b=>b.left).length;
+    $('#fSum').textContent=r.books.length?`${r.books.length+(r.more||0)}권 찾았어요 · 지금 빌릴 수 있는 책 ${n}권${r.more?' (앞의 40권만 보여요)':''}`:`'${q}'로 찾은 책이 없어요. 제목을 짧게 넣어 보세요.`;
+    $('#fList').replaceChildren(...r.books.map(b=>{const li=document.createElement('li');
+      if(b.img){const im=document.createElement('img');im.src=b.img;im.alt='';im.loading='lazy';li.append(im)}
+      const d=document.createElement('div');d.className='bi';
+      const sub=[b.author,b.pub].filter(Boolean).join(' · ');
+      d.append(Object.assign(document.createElement('b'),{textContent:b.title}));
+      if(sub)d.append(Object.assign(document.createElement('small'),{textContent:sub}));
+      if(b.series)d.append(Object.assign(document.createElement('small'),{textContent:'전집: '+b.series}));
+      d.append(Object.assign(document.createElement('span'),{className:'pill '+(b.left?'in':'out'),textContent:b.left?('있어요'+(b.loc?' · '+b.loc:'')+(b.copies>1?` (${b.left}/${b.copies}권)`:'')):('대여 중'+(b.back?` · ${b.back.replace('-','/')} 반납 예정`:''))}));
+      li.append(d);return li}))}
+  catch(e){$('#fSum').textContent=e.message}}
+$('#fGo').onclick=findNow;$('#fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#fq').blur();findNow()}};
+
+/* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
+const NEWS={done:[
+  ['12/13','v0.28','책 찾아보기, 아이디 찾기, 책꼬지 소식'],
+  ['12/13','v0.27','아이디·비밀번호 가입, 한 번에 3권·1주일, 반납할 때 위치 확인'],
+  ['12/11','v0.26','크리스마스 디자인'],
+],soon:[
+  '반납 알림 (앱을 열면 "반납할 책 n권"으로 먼저 알려 드려요)',
+  '예약하기: 대여 중인 책을 찜해 두기',
+  '독서 기록장: 읽은 책 표지와 아이 한마디 모아 보기',
+  '추천 도서: 우리 원에 있는 인기 책 골라 보기',
+  '선생님용 책장 정리 기능',
+  '1월 중순: 설날 디자인',
+]};
+function drawNews(){const mk=(t,c,items)=>{const w=document.createElement('div');w.className='nw'+(c?' '+c:'');w.append(Object.assign(document.createElement('h2'),{textContent:t}));const ul=document.createElement('ul');items.forEach(x=>{const li=document.createElement('li');li.append(x);ul.append(li)});w.append(ul);return w};
+  $('#newsBody').replaceChildren(mk('바뀐 것','',NEWS.done.map(([d,v,t])=>{const f=document.createDocumentFragment();f.append(t+' ');f.append(Object.assign(document.createElement('small'),{textContent:`${d} ${v}`}));return f})),mk('앞으로 바뀔 것','soon',NEWS.soon))}
+$('#goNews').onclick=()=>{drawNews();show('news')};
+$('#newsBack').onclick=()=>goHome();
 
 /* ----- 홈 화면에 추가하기 ----- */
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),isKakao=/KAKAOTALK/i.test(UA),isInApp=isKakao||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(UA);
