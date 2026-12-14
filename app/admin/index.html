@@ -258,8 +258,8 @@ function drawCls(){const cl=data.classes||[];
 async function resetPin(k){const m=k.members[0];if(!confirm(`${k.name} 가족의 비밀번호를 새 숫자 6자리로 바꿀까요?`))return;
   try{const r=await api('adminResetPin',{id:m.id,name:k.name});alert(`${k.name} 가족 새 비밀번호: ${r.temp}\n가족에게 알려 주세요. 들어온 뒤 홈에서 바꿀 수 있어요.`)}catch(e){toast(e.message)}}
 async function delKid(k){if(k.loans){toast(`빌린 책이 ${k.loans}권 남아 있어요. 반납하거나 분실 처리한 뒤 삭제해 주세요.`);return}
-  if(!confirm(`${k.cls?k.cls+' ':''}${k.name} 가족을 삭제할까요?\n로그인이 막히고 목록에서 사라져요. 대여·반납 기록은 시트에 남아요.`))return;
-  try{await api('adminDeleteKid',{code:k.code,name:k.name});data.kids=data.kids.filter(x=>x!==k);draw();toast('삭제했어요.');load().catch(()=>{})}catch(e){toast(e.message)}}
+  if(!confirm(`${k.cls?k.cls+' ':''}${k.name} 가족을 삭제할까요?\n바로 로그인·대여·반납이 막히고 목록에서 사라져요. 대여 기록은 한 달 동안 보관한 뒤 지워져요.`))return;
+  try{await api('adminDeleteKid',{code:k.code,name:k.name});data.kids=data.kids.filter(x=>x!==k);draw();toast('삭제했어요. 기록은 한 달 뒤 지워져요.');load().catch(()=>{})}catch(e){toast(e.message)}}
 /* 예전 방식으로 신청해 로그인이 없는 가족: 아이 이름 + 임시 비밀번호를 만들어 알려 줘요 */
 async function makeLogin(k){if(!confirm(`${k.name} 가족의 로그인을 만들까요?\n아이 이름 '${k.name}'와 임시 비밀번호가 만들어져요.`))return;
   try{const r=await api('adminMakeLogin',{code:k.code,name:k.name});k.members=[{id:r.id,role:'대표'}];draw();
