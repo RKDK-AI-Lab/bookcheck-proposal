@@ -198,6 +198,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 #famCode{letter-spacing:.02em}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.duo .big{margin:0;min-height:132px;flex-direction:column;gap:6px;font-size:32px;padding:0}.duo .big.ret{min-height:132px;font-size:32px;background:#fff;color:var(--ink);border:2px solid var(--pine);box-shadow:0 12px 24px -14px #1d7a4a66}.duo .big.ret svg{color:var(--pine)}.duo+.left{margin:0 0 14px}
 .top .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}.top .logo:active{opacity:.6}
+.notours{margin:8px 0 0;background:#fff7e0;color:#8a5a00;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
@@ -362,6 +363,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
     <div class="tbl"><div><small>제목</small><b id="d1"></b></div><div><small>저자</small><b id="d2"></b></div><div><small>출판사</small><b id="d3"></b></div><div><small>출간 연도</small><b id="d4"></b></div></div>
   </div>
   <p class="cand" id="d5"></p>
+  <p class="notours" id="dout" hidden>우리 어린이집 책 목록에 없는 책이에요. 맞는지 한 번 더 봐 주세요.</p>
   <div class="act"><button class="btn" id="yes">맞아요</button><button class="btn ghost" id="nx">다음 후보</button><button class="btn ghost" id="no">여기 없어요</button></div>
 </dialog>
 
@@ -698,7 +700,7 @@ async function findAll(books){
   phase(2,` (${books.length}권)`);
   const ext2={},SK=[];
   const sk2=new Promise(res=>armSkip(5,()=>{ext2.abort&&ext2.abort();res(SK)}));
-  const m=await Promise.race([api('searchMany',{token,books:books.map(b=>({title:b.title,author:b.author}))},15000,ext2).catch(e=>e),sk2]);
+  const m=await Promise.race([api('searchMany',{token,books:books.map(b=>({title:b.title,author:b.author,pub:b.pub}))},15000,ext2).catch(e=>e),sk2]);
   if(m===SK)books.forEach(b=>b.candidates=[]);
   else if(m&&m.candidates)books.forEach((b,i)=>b.candidates=m.candidates[i]||[]);
   disarmSkip();
@@ -741,7 +743,7 @@ async function confirmBook(b,k,tot,shot){
   else{
     const ext={};
     const skipP=new Promise(res=>{if(!$('#load').hidden)armSkip(5,()=>{ext.abort&&ext.abort();res([])})});
-    c=await Promise.race([api('search',{token,title:b.title,author:b.author},12000,ext).then(r=>r.candidates||[]).catch(()=>[]),skipP]);
+    c=await Promise.race([api('search',{token,title:b.title,author:b.author,pub:b.pub},12000,ext).then(r=>r.candidates||[]).catch(()=>[]),skipP]);
   }
   hideLoad();
   if(!c.length)return titleOnly(b,pos,shot);
@@ -749,7 +751,7 @@ async function confirmBook(b,k,tot,shot){
     const showC=()=>{const x=c[i];$('#dq').innerHTML='';$('#dq').append('이 책이 맞나요?',Object.assign(document.createElement('small'),{textContent:pos}));
       const pic=$('#dpic');pic.replaceChildren();if(x.img){const im=new Image();im.alt=x.title;im.src=x.img;im.onerror=()=>{pic.textContent='표지 없음'};pic.append(im)}else pic.textContent='표지 없음';
       $('#d1').textContent=x.title;$('#d2').textContent=x.author||'정보 없음';$('#d3').textContent=x.pub||'정보 없음';$('#d4').textContent=x.year||'정보 없음';
-      $('#d5').textContent=`후보 ${i+1}/${c.length}`+(b.title?` · AI가 읽은 제목: ${b.title}`:'')};
+      $('#d5').textContent=`후보 ${i+1}/${c.length}`+(b.title?` · AI가 읽은 제목: ${b.title}`:'');$('#dout').hidden=x.ours!==false};
     $('#yes').onclick=()=>{dlg.close();addToCart(c[i],shot);res()};
     $('#no').onclick=async()=>{dlg.close();await titleOnly(b,pos,shot);res()};
     $('#nx').hidden=c.length<2;$('#nx').onclick=()=>{i=(i+1)%c.length;showC()};
