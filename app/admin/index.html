@@ -234,8 +234,8 @@ function draw(){
   $('#sOver').textContent=S.overdue||0;$('#sOverB').classList.toggle('hot',(S.overdue||0)>0);$('#sRet').textContent=S.todayReturns||0;
   $('#sChk').textContent=S.needCheck||0;$('#sChkB').classList.toggle('hot',(S.needCheck||0)>0);$('#baseBar').hidden=!!S.base;
   $('#tWait').replaceChildren(...(w.length?w.map(k=>el('div',{className:'item'},
-      el('div',{className:'who'},el('b',{textContent:`${k.cls} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`+(data.kids.some(o=>o!==k&&o.state==='승인'&&o.cls===k.cls&&o.name===k.name)?' · 같은 이름 가족이 이미 있어요(코드를 잃어버린 재신청일 수 있어요)':'')})),
-      el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절'))))):
+      el('div',{className:'who'},el('b',{textContent:`${k.cls||'(반 미정)'} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`+(data.kids.some(o=>o!==k&&o.state==='승인'&&o.cls===k.cls&&o.name===k.name)?' · 같은 이름 가족이 이미 있어요(코드를 잃어버린 재신청일 수 있어요)':'')})),
+      el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('반 정하기','ghost',()=>setCls(k)),btn('거절','no',()=>setState(k,'거절'))))):
     [el('div',{className:'empty',textContent:'기다리는 신청이 없어요.'})]));
   drawAll();drawCls();drawTch();drawWho();
   document.querySelectorAll('#stats>div').forEach(x=>x.classList.toggle('on',x.dataset.go===(curTab==='ret'?'ret:'+retF:curTab==='act'?'act:'+actF:curTab)));
@@ -243,7 +243,7 @@ function draw(){
 function btn(t,cls,fn){const b=el('button',{className:'btn sm '+(cls||''),textContent:t});b.onclick=async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};return b}
 function drawAll(){const q=$('#q').value.trim();const ks=data.kids.filter(k=>!q||(k.cls+k.name).includes(q));
   $('#allList').replaceChildren(...(ks.length?ks.map(k=>el('div',{className:'item'},
-    el('div',{className:'who'},el('b',{},`${k.cls} ${k.name}`,el('span',{className:'st '+k.state,textContent:k.state})),el('small',{textContent:`대여 중 ${k.loans}권${k.over?` (기한 지남 ${k.over})`:''} · 아이디 ${(k.members||[]).length}개 · ${k.code}`})),
+    el('div',{className:'who'},el('b',{},`${k.cls||'(반 미정)'} ${k.name}`,el('span',{className:'st '+k.state,textContent:k.state})),el('small',{textContent:`대여 중 ${k.loans}권${k.over?` (기한 지남 ${k.over})`:''} · 아이디 ${(k.members||[]).length}개 · ${k.code}`})),
     el('div',{className:'acts'},...(k.state==='승인'?[btn('반 바꾸기','ghost',()=>setCls(k)),btn('끄기','no',()=>setState(k,'꺼짐'))]:
       k.state==='대기'?[btn('승인','ok',()=>setState(k,'승인'))]:[btn('다시 켜기','ghost',()=>setState(k,'승인'))])),
     ...((k.members||[]).length?[el('div',{className:'mems'},...k.members.map(m=>el('div',{},el('span',{textContent:m.id+(m.role==='대표'?' · 대표':'')}),
@@ -253,7 +253,7 @@ function drawAll(){const q=$('#q').value.trim();const ks=data.kids.filter(k=>!q|
 function drawCls(){const cl=data.classes||[];
   $('#clsList').replaceChildren(...(cl.length?cl.map(c=>el('div',{className:'item'},el('div',{className:'who'},el('b',{textContent:c})))):[el('div',{className:'empty',textContent:'아직 반이 없어요. 아래에서 추가해 주세요.'})]));
   const sel=$('#nCls'),cur=sel.value;sel.replaceChildren(el('option',{value:'',textContent:'반을 골라 주세요'}),...cl.map(c=>el('option',{value:c,textContent:c})));sel.value=cl.includes(cur)?cur:''}
-async function setCls(k){const cl=data.classes||[];const c=(prompt(`${k.name}의 새 반을 적어 주세요 (${cl.join(', ')})`,k.cls)||'').trim();if(!c||c===k.cls)return;
+async function setCls(k){const cl=data.classes||[];const c=(prompt(`${k.name}의 반을 적어 주세요 (${cl.join(', ')})`,k.cls||'')||'').trim();if(!c||c===k.cls)return;
   const hit=cl.find(x=>x.replace(/\s|반$/g,'')===c.replace(/\s|반$/g,''));if(!hit){toast('반 목록에 없는 이름이에요. [반·위치] 탭에서 먼저 추가해 주세요.');return}
   try{await api('adminSetCls',{code:k.code,cls:hit,name:k.name});k.cls=hit;draw();toast(`${k.name}: ${hit}으로 바꿨어요. 로그인은 그대로예요.`)}catch(e){toast(e.message)}}
 async function setState(k,state){try{await api('adminSetState',{code:k.code,state});k.state=state;draw();toast(state==='승인'?`${k.cls} ${k.name} 가족을 승인했어요. 이제 아이 이름과 비밀번호로 들어올 수 있어요.`:state==='거절'?'신청을 거절했어요.':'초대코드를 껐어요.')}catch(e){toast(e.message)}}
