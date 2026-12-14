@@ -26,6 +26,9 @@ main{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction
 .logo{display:inline-flex;align-items:center;gap:.1em;font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:24px;letter-spacing:-.03em;color:var(--ink);line-height:1}.logo svg{width:1.15em;height:1.15em}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .top small{color:var(--mute)}
+.top .bk{order:-1;border:0;background:none;font:inherit;font-size:17px;font-weight:700;color:#1f5fb0;padding:8px 10px 8px 0;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}.top .bk:active{opacity:.5}
+.dx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#eef2f7;color:#334;font-size:18px;cursor:pointer;line-height:40px;padding:0}
+dialog:has(.dx) .q{padding-right:46px}
 .btn{font:inherit;font-weight:700;min-height:52px;padding:0 22px;border:0;border-radius:14px;background:var(--blue);color:#fff;cursor:pointer;width:100%}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
 .btn:disabled{opacity:.5}
@@ -224,7 +227,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </section>
 
 <section id="sign" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="signBack" style="width:auto;min-height:40px">뒤로</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="signBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">아이디 만들기</h1>
   <p class="sub">엄마, 아빠, 할머니도 각자 아이디를 만들어요. 같은 초대코드로 만들면 한 가족으로 묶여요.</p>
   <label class="lab" for="sCode">초대코드 6자리</label>
@@ -241,7 +244,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </section>
 
 <section id="reset" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="resetBack" style="width:auto;min-height:40px">뒤로</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="resetBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">아이디·비밀번호 찾기</h1>
   <p class="sub">우리 가족 초대코드로 아이디를 찾고, 새 비밀번호를 정해요. 초대코드를 모르면 가족 대표나 선생님께 물어봐 주세요.</p>
   <label class="lab" for="rCode">초대코드 6자리</label>
@@ -256,7 +259,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </section>
 
 <section id="req" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="reqBack" style="width:auto;min-height:40px">뒤로</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="reqBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">가족 신청하기</h1>
   <p class="sub">선생님이 승인하면 <b>아이 이름과 비밀번호</b>로 들어와요. 엄마·아빠 모두 같이 써요.</p>
   <select class="fld" id="reqCls" hidden></select>
@@ -276,7 +279,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <h1>신청했어요!</h1>
   <p id="waitWho"></p>
   <p class="mycode" hidden>내 초대코드 <b id="waitCode" class="cpy" role="button" tabindex="0" title="눌러서 복사"></b><button class="linkbtn" id="waitCopy" type="button">코드 복사하기</button></p>
-  <p class="sub">선생님이 승인하면 이 화면이 저절로 바뀌어요. 다음부터는 <b>아이 이름과 비밀번호</b>로 들어오면 돼요.<br>신청은 다음 날 오전 10시에 확인해요. 바로 승인이 필요하면 원장실에 문의해 주세요.</p>
+  <p class="sub">선생님이 승인하면 이 화면이 저절로 바뀌어요. 다음부터는 <b>아이 이름과 비밀번호</b>로 들어오면 돼요.<br>신청은 다음 날 오전 중에 확인해요. 바로 승인이 필요하면 원장실에 문의해 주세요.</p>
   <button class="btn ghost" id="waitOther" style="max-width:320px">처음 화면으로</button>
 </section>
 
@@ -306,7 +309,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </section>
 
 <section id="find" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="findBack" style="width:auto;min-height:40px">닫기</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="findBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">책 찾아보기</h1>
   <div class="fbar"><input class="fld" id="fq" type="search" enterkeyhint="search" placeholder="제목이나 지은이, 전집 이름" aria-label="책 찾기"><button class="btn" id="fGo" style="width:auto">찾기</button></div>
   <p class="fsum" id="fSum">도서 대장에 있는 책 1,450여 권 중에서 찾아요.</p>
@@ -314,14 +317,14 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </section>
 
 <section id="news" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="newsBack" style="width:auto;min-height:40px">닫기</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="newsBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">책꼬지 소식</h1>
   <p class="sub">새로 바뀐 것과 앞으로 바뀔 것을 여기에 적어 둘게요.</p>
   <div id="newsBody"></div>
 </section>
 
 <section id="ret" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="retBack" style="width:auto;min-height:40px">닫기</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="retBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">반납하기</h1>
   <p class="sub">반납 책꽂이에 꽂은 책을 골라 주세요. 어린이집에서 반납하는지 위치로 한 번만 확인해요. 위치는 저장하지 않아요.</p>
   <ul class="rlist" id="retList"></ul>
@@ -330,7 +333,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 </section>
 
 <section id="cam" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="camBack" style="width:auto;min-height:40px">닫기</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="camBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <div class="view" id="view">
     <video id="v" playsinline muted autoplay></video>
     <div class="frame" id="frame"></div>
@@ -363,7 +366,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
     <div class="tbl"><div><small>제목</small><b id="d1"></b></div><div><small>저자</small><b id="d2"></b></div><div><small>출판사</small><b id="d3"></b></div><div><small>출간 연도</small><b id="d4"></b></div></div>
   </div>
   <p class="cand" id="d5"></p>
-  <p class="notours" id="dout" hidden>우리 어린이집 책 목록에 없는 책이에요. 맞는지 한 번 더 봐 주세요.</p>
+  <p class="notours" id="dout" hidden>어린이집 도서 목록에는 없는 책이에요. 육아책처럼 목록 밖에 있는 어린이집 책이면 그대로 빌리면 돼요.</p>
   <div class="act"><button class="btn" id="yes">맞아요</button><button class="btn ghost" id="nx">다음 후보</button><button class="btn ghost" id="no">여기 없어요</button></div>
 </dialog>
 
@@ -371,16 +374,19 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <p class="q" id="tq">책 제목만 확인해 주세요. 맞습니까?</p>
   <p class="why">전집이나 학습지는 낱권 정보가 등록되어 있지 않아 검색되지 않을 수 있어요. 제목만 맞으면 그대로 빌릴 수 있어요.</p>
   <input class="ti" id="ti" aria-label="책 제목">
+  <p class="notours" id="tout" hidden>어린이집 도서 목록에는 없는 책이에요. 육아책처럼 목록 밖에 있는 어린이집 책이면 그대로 빌리면 돼요.</p>
   <div class="act" style="grid-template-columns:1fr 1fr"><button class="btn" id="tyes">맞아요</button><button class="btn ghost" id="tskip">건너뛰기</button></div>
 </dialog>
 
 <dialog id="dlgA2" aria-labelledby="a2q">
+  <button class="dx" type="button" aria-label="닫기" data-close="a2Close">✕</button>
   <p class="q" id="a2q">홈 화면에 추가하기</p>
   <ol class="a2steps" id="a2steps"></ol>
   <div class="act" style="grid-template-columns:1fr"><button class="btn" id="a2Close">알겠어요</button></div>
 </dialog>
 
 <dialog id="dlgPin" aria-labelledby="pinq">
+  <button class="dx" type="button" aria-label="닫기" data-close="pClose">✕</button>
   <p class="q" id="pinq">비밀번호 바꾸기</p>
   <p class="why">가족 모두 같이 쓰는 비밀번호예요. 바꾸면 가족에게도 알려 주세요.</p>
   <label class="lab" for="pOld">지금 비밀번호</label><input class="fld pinf" id="pOld" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
@@ -389,6 +395,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="act" style="grid-template-columns:1fr 1fr"><button class="btn" id="pGo">바꾸기</button><button class="btn ghost" id="pClose">닫기</button></div>
 </dialog>
 <dialog id="dlg3" aria-labelledby="fbq">
+  <button class="dx" type="button" aria-label="닫기" data-close="fbClose">✕</button>
   <p class="q" id="fbq">책꼬지에 의견 보내기</p>
   <p class="why">불편한 점, 좋은 점, 바라는 기능 무엇이든 괜찮아요. 운영자가 읽고 반영할게요.</p>
   <div class="kinds" id="kinds" role="group" aria-label="의견 종류"><button type="button" aria-pressed="true">좋아요</button><button type="button" aria-pressed="false">불편해요</button><button type="button" aria-pressed="false">바라는 기능</button><button type="button" aria-pressed="false">기타</button></div>
@@ -402,12 +409,20 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.31';
+const VER='v0.32';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
 const T0=Date.now();let splashGone=false,nextId=null;
-const show=id=>{const w=1200-(Date.now()-T0);if(!splashGone&&w>0){const first=nextId===null;nextId=id;if(first)setTimeout(()=>{splashGone=true;show(nextId)},w);return}splashGone=true;$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done','sign','reset','ret','find','news'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll()};
+/* 폰의 뒤로 가기(안드로이드 버튼·아이폰 밀기)도 화면의 '‹ 뒤로'처럼 동작해요 */
+const SUB={req:'#reqBack',sign:'#signBack',reset:'#resetBack',find:'#findBack',news:'#newsBack',ret:'#retBack',cam:'#camBack'};let cur='';
+const show=id=>{const w=1200-(Date.now()-T0);if(!splashGone&&w>0){const first=nextId===null;nextId=id;if(first)setTimeout(()=>{splashGone=true;show(nextId)},w);return}splashGone=true;$('#splash').hidden=true;for(const s of ['join','req','wait','home','cam','done','sign','reset','ret','find','news'])$('#'+s).hidden=s!==id;if(id!=='wait')stopPoll();
+  if(SUB[id]&&cur!==id){try{history.pushState({s:id},'')}catch(e){}}cur=id};
+addEventListener('popstate',()=>{const d=[...document.querySelectorAll('dialog[open]')];
+  if(d.length){const x=d[d.length-1],c=x.querySelector('.dx');if(c){c.click()}else{try{history.pushState({s:cur},'')}catch(e){}}return}
+  if(SUB[cur])$(SUB[cur]).click()});
+document.addEventListener('click',e=>{const b=e.target.closest('.dx');if(b)$('#'+b.dataset.close).click()});
+{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){try{history.pushState({d:1},'')}catch(e){}return sm.call(this)}}
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
@@ -513,6 +528,7 @@ $('#fGo').onclick=findNow;$('#fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDe
 /* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
 const NEWS={done:[
   ['12/14','v0.30','대여·반납 버튼 나란히, 로고를 누르면 첫 화면으로'],
+  ['12/14','v0.32','모든 화면 왼쪽 위에 ‹ 뒤로, 폰의 뒤로 가기도 돼요'],
   ['12/14','v0.31','책을 찍으면 우리 어린이집 책 목록에서 먼저 찾아요'],
   ['12/14','v0.29','가족 신청이 곧 가입: 아이 이름과 비밀번호로 들어와요'],
   ['12/13','v0.28','책 찾아보기, 책꼬지 소식'],
@@ -734,7 +750,7 @@ async function run(){
   }catch(e){say('⚠ '+e.message)}
   hideLoad();busy=false;
 }
-function titleOnly(b,pos,shot){return new Promise(res=>{$('#tq').textContent='책 제목만 확인해 주세요. 맞습니까?'+pos;$('#ti').value=b.title||'';
+function titleOnly(b,pos,shot,none){return new Promise(res=>{$('#tq').textContent='책 제목만 확인해 주세요. 맞습니까?'+pos;$('#ti').value=b.title||'';$('#tout').hidden=!none;
   $('#tyes').onclick=()=>{const t=$('#ti').value.trim();dlg2.close();if(t)addToCart({title:t,author:b.author||'',pub:'',year:'',isbn:'',img:'',color:b.color||null,unverified:true},shot);res()};
   $('#tskip').onclick=()=>{dlg2.close();res()};dlg2.showModal()})}
 async function confirmBook(b,k,tot,shot){
@@ -747,7 +763,7 @@ async function confirmBook(b,k,tot,shot){
     c=await Promise.race([api('search',{token,title:b.title,author:b.author,pub:b.pub},12000,ext).then(r=>r.candidates||[]).catch(()=>[]),skipP]);
   }
   hideLoad();
-  if(!c.length)return titleOnly(b,pos,shot);
+  if(!c.length)return titleOnly(b,pos,shot,true);
   return new Promise(res=>{let i=0;
     const showC=()=>{const x=c[i];$('#dq').innerHTML='';$('#dq').append('이 책이 맞나요?',Object.assign(document.createElement('small'),{textContent:pos}));
       const pic=$('#dpic');pic.replaceChildren();if(x.img){const im=new Image();im.alt=x.title;im.src=x.img;im.onerror=()=>{pic.textContent='표지 없음'};pic.append(im)}else pic.textContent='표지 없음';
