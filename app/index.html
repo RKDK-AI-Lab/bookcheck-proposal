@@ -195,6 +195,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 .idpick{display:flex;flex-wrap:wrap;gap:6px}.idpick button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}.idpick p{margin:0;font-size:13px;color:var(--mute);width:100%}
 .nw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}.nw h2{font-size:17px;margin:0 0 8px}.nw ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}.nw li small{color:var(--mute)}
 .nw.soon{background:#fffbea;border-color:#f3e2a3}
+#famCode{letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -207,15 +208,15 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <p class="xmas">메리 크리스마스!</p>
   <h1>환영합니다</h1>
   <div class="lform">
-    <input class="fld" id="lId" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="아이디" aria-label="아이디">
-    <input class="fld pinf" id="lPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="비밀번호 6자리" aria-label="비밀번호 6자리">
+    <input class="fld" id="lId" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="아이 이름 (예: 홍길동)" aria-label="아이 이름">
+    <input class="fld pinf" id="lPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="아이 생년월일 6자리 (예: 210315)" aria-label="비밀번호 6자리">
     <button class="btn" id="loginGo">로그인</button>
     <p class="err" id="joinErr" role="alert"></p>
   </div>
-  <button class="linkbtn" id="goReset">아이디·비밀번호를 잊었어요</button>
+  <button class="linkbtn" id="goReset">비밀번호를 잊었어요</button>
   <div class="newfam"><p>처음이세요?</p>
-    <button class="btn ghost" id="goSign">초대코드로 아이디 만들기</button>
-    <button class="btn ghost" id="goReq">가족 신청하기 (초대코드가 없어요)</button>
+    <button class="btn ghost" id="goReq">가족 신청하기</button>
+    <button class="btn ghost" id="goSign" hidden>초대코드로 아이디 만들기</button>
   </div>
 </section>
 
@@ -254,13 +255,15 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 <section id="req" hidden>
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="btn ghost" id="reqBack" style="width:auto;min-height:40px">뒤로</button></div>
   <h1 class="ttl">가족 신청하기</h1>
-  <p class="sub">반과 아이 이름을 적어 주세요. 운영자가 확인하면 바로 시작돼요.</p>
+  <p class="sub">선생님이 승인하면 <b>아이 이름과 비밀번호</b>로 들어와요. 엄마·아빠 모두 같이 써요.</p>
   <label class="lab" for="reqCls">반</label>
   <select class="fld" id="reqCls" hidden></select>
   <input class="fld" id="reqClsTxt" maxlength="20" placeholder="예: 파랑새반" autocomplete="off">
   <label class="lab" for="reqName">아이 이름</label>
   <input class="fld" id="reqName" maxlength="12" placeholder="예: 홍길동" autocomplete="off">
-  <p class="hintp">아이 이름은 운영자(선생님)만 봐요. 다른 가족에게는 보이지 않아요.</p>
+  <div class="two"><div><label class="lab" for="reqPin">비밀번호 (숫자 6자리)</label><input class="fld pinf" id="reqPin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="생년월일 6자리"></div>
+    <div><label class="lab" for="reqPin2">한 번 더</label><input class="fld pinf" id="reqPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="예: 210315"></div></div>
+  <p class="hintp">아이 생년월일 6자리로 하면 잊지 않아요. 다른 숫자도 괜찮아요.</p>
   <button class="btn" id="reqGo">신청하기</button>
   <p class="err" id="reqErr" role="alert"></p>
 </section>
@@ -270,9 +273,8 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="hourglass" aria-hidden="true">⏳</div>
   <h1>신청했어요!</h1>
   <p id="waitWho"></p>
-  <p class="mycode">내 초대코드 <b id="waitCode" class="cpy" role="button" tabindex="0" title="눌러서 복사"></b><button class="linkbtn" id="waitCopy" type="button">코드 복사하기</button></p>
-  <p class="hintp">승인되면 이 코드로 가족 모두 각자 아이디를 만들어요. 캡처해 두세요.</p>
-  <p class="sub">운영자가 승인하면 이 화면이 저절로 아이디 만들기로 바뀌어요.<br>신청은 다음 날 오전 10시에 확인해요. 바로 승인이 필요하면 원장실에 문의해 주세요.</p>
+  <p class="mycode" hidden>내 초대코드 <b id="waitCode" class="cpy" role="button" tabindex="0" title="눌러서 복사"></b><button class="linkbtn" id="waitCopy" type="button">코드 복사하기</button></p>
+  <p class="sub">선생님이 승인하면 이 화면이 저절로 바뀌어요. 다음부터는 <b>아이 이름과 비밀번호</b>로 들어오면 돼요.<br>신청은 다음 날 오전 10시에 확인해요. 바로 승인이 필요하면 원장실에 문의해 주세요.</p>
   <button class="btn ghost" id="waitOther" style="max-width:320px">처음 화면으로</button>
 </section>
 
@@ -288,13 +290,10 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
   <p class="note">한 번에 3권까지, 1주일 동안 빌릴 수 있어요. 반납은 어린이집 반납 책꽂이에 꽂고 [반납]을 눌러 주세요.</p>
   <div class="famcode" id="famBox" hidden>
-    <small>우리 가족 초대코드</small>
-    <b id="famCode" class="cpy" role="button" tabindex="0" title="눌러서 복사"></b>
-    <button class="linkbtn" id="famCopy" type="button">코드 복사하기</button>
-    <p>엄마·아빠·조부모님도 이 코드로 각자 아이디를 만들면 같은 가족으로 묶여요.</p>
-    <button class="btn ghost" id="famShare">가족에게 초대코드 보내기</button>
-    <ul class="mem" id="memList"></ul>
-    <p class="hintp" id="memHint" hidden>모르는 아이디가 있으면 [빼기]를 눌러 주세요. 가족 대표만 뺄 수 있어요.</p>
+    <small>우리 가족 로그인</small>
+    <b id="famCode"></b>
+    <p>엄마·아빠·조부모님 모두 이 이름과 같은 비밀번호로 들어와요.</p>
+    <div class="two"><button class="btn ghost" id="pinBtn">비밀번호 바꾸기</button><button class="btn ghost" id="famShare">가족에게 알리기</button></div>
   </div>
   <div class="two hb"><button class="btn ghost" id="fbBtn">의견 보내기</button><button class="btn ghost" id="goNews">책꼬지 소식</button></div>
   <button class="linkbtn" id="a2how" style="display:block;margin:6px auto 0" hidden>홈 화면에 추가하는 방법</button>
@@ -376,6 +375,14 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="act" style="grid-template-columns:1fr"><button class="btn" id="a2Close">알겠어요</button></div>
 </dialog>
 
+<dialog id="dlgPin" aria-labelledby="pinq">
+  <p class="q" id="pinq">비밀번호 바꾸기</p>
+  <p class="why">가족 모두 같이 쓰는 비밀번호예요. 바꾸면 가족에게도 알려 주세요.</p>
+  <label class="lab" for="pOld">지금 비밀번호</label><input class="fld pinf" id="pOld" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password">
+  <div class="two"><div><label class="lab" for="pNew">새 비밀번호</label><input class="fld pinf" id="pNew" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div><div><label class="lab" for="pNew2">한 번 더</label><input class="fld pinf" id="pNew2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div></div>
+  <p class="err" id="pErr" role="alert"></p>
+  <div class="act" style="grid-template-columns:1fr 1fr"><button class="btn" id="pGo">바꾸기</button><button class="btn ghost" id="pClose">닫기</button></div>
+</dialog>
 <dialog id="dlg3" aria-labelledby="fbq">
   <p class="q" id="fbq">책꼬지에 의견 보내기</p>
   <p class="why">불편한 점, 좋은 점, 바라는 기능 무엇이든 괜찮아요. 운영자가 읽고 반영할게요.</p>
@@ -390,7 +397,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.28';
+const VER='v0.29';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -416,7 +423,8 @@ async function fake(action,d){
   await new Promise(r=>setTimeout(r,action==='recognize'?1500:300));
   if(action==='checkCode'){if(d.code==='WAIT01'){if(++demoPoll<3){const er=new Error('운영자가 확인하고 있어요.');er.data={state:'대기',kid:{cls:'파랑새반',name:'체험'}};throw er}}return d.code.length===6?{ok:true,kid:{cls:'파랑새반',name:'체험'}}:Promise.reject(new Error('6자리를 넣어 주세요.'))}
   if(action==='classes')return {ok:true,classes:['파랑새반','햇살반','꿈나무반']};
-  if(action==='request')return {ok:true,code:'WAIT01'};
+  if(action==='request')return {ok:true,code:'WAIT01',id:d.name};
+  if(action==='changePin')return {ok:true};
   if(action==='myLoans')return {ok:true,loans:demoLoans,left:3-demoLoans.length,max:3};
   if(action==='recognize')return {ok:true,books:[{title:'숲속 꼬마 음악회',author:'제담이'}]};
   if(action==='search')return {ok:true,candidates:[{title:d.title,author:'제담이',pub:'그림책출판',year:'2021',isbn:'',img:''}]};
@@ -442,9 +450,9 @@ const idOk=v=>/^[a-z0-9_]{4,16}$/.test(v),pinOk=v=>/^\d{6}$/.test(v);
 const busyBtn=async(b,fn)=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};
 
 /* 로그인 */
-$('#loginGo').onclick=()=>busyBtn($('#loginGo'),async()=>{const id=$('#lId').value.trim().toLowerCase(),pin=$('#lPin').value.trim();$('#joinErr').textContent='';
-  if(!id){$('#joinErr').textContent='아이디를 넣어 주세요.';return}if(!pinOk(pin)){$('#joinErr').textContent='비밀번호는 숫자 6자리예요.';return}
-  try{saveLogin(await api('login',{id,pin}));$('#lPin').value='';goHome()}catch(e){$('#joinErr').textContent=e.message}});
+$('#loginGo').onclick=()=>busyBtn($('#loginGo'),async()=>{const id=$('#lId').value.trim().toLowerCase(),pin=$('#lPin').value.trim();$('#joinErr').textContent='';$('#joinErr').classList.remove('okmsg');
+  if(!id){$('#joinErr').textContent='아이 이름을 넣어 주세요.';return}if(!pinOk(pin)){$('#joinErr').textContent='비밀번호는 숫자 6자리예요.';return}
+  try{saveLogin(await api('login',{id,pin}));$('#lPin').value='';goHome()}catch(e){if(e.data&&e.data.state==='대기'){code=e.data.code;store.set('bc-code',code);store.set('bc-wid',id);pend={id,pin};showWait(e.data.kid);return}$('#joinErr').textContent=e.message}});
 $('#lPin').onkeydown=e=>{if(e.key==='Enter')$('#loginGo').click()};
 
 /* 아이디 만들기 */
@@ -457,11 +465,12 @@ $('#signGo').onclick=()=>busyBtn($('#signGo'),async()=>{const c=$('#sCode').valu
   $('#signErr').classList.remove('okmsg');try{saveLogin(await api('signup',{code:c,id,pin:p1}));$('#sPin').value=$('#sPin2').value='';goHome()}
   catch(e){if(e.data&&e.data.state==='대기'){code=c;store.set('bc-code',c);showWait(null);return}E(e.message)}});
 for(const k of ['#sCode','#rCode'])$(k).oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
-for(const k of ['#lPin','#sPin','#sPin2','#rPin'])$(k).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
-for(const k of ['#lId','#sId','#rId'])$(k).addEventListener('input',e=>{e.target.value=e.target.value.toLowerCase().replace(/\s/g,'')});
+for(const k of ['#lPin','#sPin','#sPin2','#rPin','#reqPin','#reqPin2','#pOld','#pNew','#pNew2'])$(k).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')});
+for(const k of ['#sId','#rId'])$(k).addEventListener('input',e=>{e.target.value=e.target.value.toLowerCase().replace(/\s/g,'')});
+$('#lId').addEventListener('input',e=>{$('#joinErr').classList.remove('okmsg');e.target.value=e.target.value.replace(/\s/g,'')});
 
 /* 비밀번호 다시 정하기 */
-$('#goReset').onclick=()=>{show('reset');$('#resetErr').textContent='';$('#rId').value=$('#lId').value.trim()};
+$('#goReset').onclick=()=>{const e=$('#joinErr');e.classList.add('okmsg');e.textContent='선생님(원장실)께 말씀해 주시면 새 비밀번호를 알려 드려요.'};
 $('#resetBack').onclick=()=>show('join');
 $('#resetGo').onclick=()=>busyBtn($('#resetGo'),async()=>{const c=$('#rCode').value.trim().toUpperCase(),id=$('#rId').value.trim().toLowerCase(),pin=$('#rPin').value.trim();const E=t=>{$('#resetErr').textContent=t};E('');
   if(c.length!==6)return E('초대코드 6자리를 넣어 주세요.');if(!id)return E('아이디를 넣어 주세요.');if(!pinOk(pin))return E('새 비밀번호는 숫자 6자리예요.');
@@ -498,8 +507,9 @@ $('#fGo').onclick=findNow;$('#fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDe
 
 /* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
 const NEWS={done:[
-  ['12/13','v0.28','책 찾아보기, 아이디 찾기, 책꼬지 소식'],
-  ['12/13','v0.27','아이디·비밀번호 가입, 한 번에 3권·1주일, 반납할 때 위치 확인'],
+  ['12/14','v0.29','가족 신청이 곧 가입: 아이 이름과 비밀번호로 들어와요'],
+  ['12/13','v0.28','책 찾아보기, 책꼬지 소식'],
+  ['12/13','v0.27','한 번에 3권·1주일, 반납할 때 위치 확인'],
   ['12/11','v0.26','크리스마스 디자인'],
 ],soon:[
   '반납 알림 (앱을 열면 "반납할 책 n권"으로 먼저 알려 드려요)',
@@ -533,11 +543,16 @@ $('#a2Go').onclick=async()=>{
   $('#a2steps').innerHTML=st.map(x=>`<li>${x}</li>`).join('');$('#dlgA2').showModal()};
 
 /* ----- 가족 신청과 승인 기다리기 ----- */
-let pollT=null;
+let pollT=null,pend=null;
+/* 승인되면: 방금 신청한 폰이면 바로 들어가고, 아니면 이름을 채운 로그인 화면으로 */
+async function approved(){const wid=store.get('bc-wid')||'';store.del('bc-code');
+  if(pend){try{saveLogin(await api('login',pend));pend=null;store.del('bc-wid');goHome();return}catch(e){}}
+  if(wid){store.del('bc-wid');show('join');$('#lId').value=wid;$('#lPin').focus();const e=$('#joinErr');e.classList.add('okmsg');e.textContent='승인됐어요! 아이 이름과 비밀번호로 로그인해 주세요.';return}
+  openSign(code);$('#signErr').textContent='승인됐어요! 아이디를 만들어 주세요.';$('#signErr').classList.add('okmsg')}
 function stopPoll(){clearTimeout(pollT);pollT=null}
 function showWait(k){show('wait');$('#waitWho').textContent=k?`${k.cls} ${k.name} 가족`:'';$('#waitCode').textContent=code;stopPoll();
   const tick=async()=>{if(document.hidden){pollT=setTimeout(tick,6000);return}
-    try{await api('checkCode',{code});stopPoll();openSign(code);$('#signErr').textContent='승인됐어요! 아이디를 만들어 주세요.';$('#signErr').classList.add('okmsg');return}
+    try{await api('checkCode',{code});stopPoll();approved();return}
     catch(e){if(e.data&&e.data.state!=='대기'){store.del('bc-code');show('join');$('#joinErr').textContent=e.message;return}}
     pollT=setTimeout(tick,6000)};
   pollT=setTimeout(tick,6000)}
@@ -546,38 +561,39 @@ $('#reqBack').onclick=()=>show('join');
 $('#waitOther').onclick=()=>{stopPoll();show('join')};
 /* 아이 이름은 가운데 글자를 O로 가려서 보내요 (안이현 → 안O현) */
 const maskName=n=>{n=n.replace(/\s/g,'');if(/O/.test(n)||n.length<2)return n;return n.length===2?n[0]+'O':n[0]+'O'.repeat(n.length-2)+n[n.length-1]};
-$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim().replace(/\s/g,'');
+$('#reqGo').onclick=async()=>{const cls=($('#reqCls').hidden?$('#reqClsTxt').value:$('#reqCls').value).trim(),name=$('#reqName').value.trim().replace(/\s/g,''),p1=$('#reqPin').value.trim(),p2=$('#reqPin2').value.trim();
   if(!cls){$('#reqErr').textContent='반을 골라 주세요.';return}if(!name){$('#reqErr').textContent='아이 이름을 적어 주세요.';return}
+  if(!pinOk(p1)){$('#reqErr').textContent='비밀번호는 숫자 6자리예요.';return}if(p1!==p2){$('#reqErr').textContent='비밀번호 두 번이 서로 달라요.';return}
   $('#reqGo').disabled=true;$('#reqErr').textContent='';
-  try{const r=await api('request',{cls,name});code=r.code;store.set('bc-code',code);showWait({cls,name})}
+  try{const r=await api('request',{cls,name,pin:p1});code=r.code;store.set('bc-code',code);store.set('bc-wid',r.id||name.toLowerCase());pend={id:r.id||name,pin:p1};$('#reqPin').value=$('#reqPin2').value='';showWait({cls,name})}
   catch(e){$('#reqErr').textContent=e.message}finally{$('#reqGo').disabled=false}};
 
 /* ----- 초대코드 복사 (코드를 누르거나 [코드 복사하기]) ----- */
 async function copyCode(c,btn){if(!c)return;try{await navigator.clipboard.writeText(c);btn.textContent='복사했어요!'}catch(e){btn.textContent='코드: '+c}setTimeout(()=>{btn.textContent='코드 복사하기'},2500)}
 $('#waitCopy').onclick=()=>copyCode($('#waitCode').textContent,$('#waitCopy'));$('#waitCode').onclick=()=>copyCode($('#waitCode').textContent,$('#waitCopy'));
-$('#famCopy').onclick=()=>copyCode($('#famCode').textContent,$('#famCopy'));$('#famCode').onclick=()=>copyCode($('#famCode').textContent,$('#famCopy'));
+
 
 /* ----- 카톡 안 브라우저 / 우리 가족 ----- */
 const inKakao=/KAKAOTALK/i.test(navigator.userAgent);
 const famCode=()=>me&&me.kid&&me.kid.code||'';
 function shareUrl(c){const u=new URL(location.href);u.search='';if(c)u.searchParams.set('c',c);return u.toString()}
 if(inKakao){$('#inapp').hidden=false;$('#inappGo').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(shareUrl(urlCode))}}
-function showFam(){if(!me)return;const c=famCode();$('#famCode').textContent=c;$('#famBox').hidden=!c;
-  const lead=me.role==='대표';$('#memHint').hidden=!lead||(me.members||[]).length<2;
-  $('#memList').replaceChildren(...(me.members||[]).map(m=>{const li=document.createElement('li');const sp=document.createElement('span');sp.textContent=m.id+(m.id===me.id?' (나)':'');li.append(sp);
-    if(m.role==='대표'){const em=document.createElement('em');em.textContent='대표';li.append(em)}
-    else if(lead){const b=document.createElement('button');b.type='button';b.textContent='빼기';b.onclick=async()=>{if(!confirm(`'${m.id}' 아이디를 우리 가족에서 뺄까요?`))return;
-      b.disabled=true;try{const r=await api('removeMember',{token,id:m.id});me=r.me;store.set('bc-me',JSON.stringify(me));showFam()}catch(e){alert(e.message);b.disabled=false}};li.append(b)}
-    return li}))}
-$('#famShare').onclick=async()=>{const c=famCode();const t=`[책꼬지] ${me.kid.cls} ${me.kid.name} 가족 초대코드: ${c}\n링크를 열고 [초대코드로 아이디 만들기]에서 각자 아이디를 만들어 주세요.`;const url=shareUrl(c);
+function showFam(){if(!me)return;$('#famCode').textContent=me.id;$('#famBox').hidden=false}
+$('#famShare').onclick=async()=>{const t=`[책꼬지] 우리 어린이집 책 대여 앱이에요. 아이 이름 '${me.id}'와 우리 가족 비밀번호로 들어오면 돼요.`;const url=shareUrl('');
   try{if(navigator.share){await navigator.share({title:'책꼬지',text:t,url});return}}catch(e){if(e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(t+'\n'+url);$('#famShare').textContent='복사했어요! 카톡에 붙여 넣으세요'}catch(e){$('#famShare').textContent='코드: '+c}};
+  try{await navigator.clipboard.writeText(t+'\n'+url);$('#famShare').textContent='복사했어요!'}catch(e){}};
+const dlgPin=$('#dlgPin');
+$('#pinBtn').onclick=()=>{$('#pErr').textContent='';$('#pOld').value=$('#pNew').value=$('#pNew2').value='';dlgPin.showModal()};
+$('#pClose').onclick=()=>dlgPin.close();
+$('#pGo').onclick=()=>busyBtn($('#pGo'),async()=>{const o=$('#pOld').value,n=$('#pNew').value,n2=$('#pNew2').value,E=t=>{$('#pErr').textContent=t};
+  if(!pinOk(o)||!pinOk(n))return E('비밀번호는 숫자 6자리예요.');if(n!==n2)return E('새 비밀번호 두 번이 서로 달라요.');
+  try{await api('changePin',{token,old:o,pin:n});dlgPin.close();$('#pinBtn').textContent='바꿨어요!';setTimeout(()=>{$('#pinBtn').textContent='비밀번호 바꾸기'},3000)}catch(e){E(e.message)}});
 $('#logoutBtn').onclick=()=>{if(!confirm('이 폰에서 로그아웃할까요?'))return;const t=token;dropLogin('');api('logout',{token:t}).catch(()=>{})};
 
 /* ----- 홈 ----- */
 let lastLoans=[],left=3;
 function hello(){$('#hi').textContent=me&&me.kid&&me.kid.name?`${me.kid.cls} ${me.kid.name} 가족`:'어서 오세요!';
-  $('#whoAmI').textContent=me?`${me.id}${me.role==='대표'?' · 가족 대표':''}`:''}
+  $('#whoAmI').textContent=''}
 async function goHome(){show('home');showA2();hello();showFam();loadLoans()}
 const dday=d=>{if(!d)return'';const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),n=Math.round((new Date(d+'T00:00:00Z')-new Date(t+'T00:00:00Z'))/864e5);return n<0?`${-n}일 지났어요`:n===0?'오늘까지':`D-${n}`};
 function drawLeft(){const m=$('#leftMsg');m.classList.toggle('zero',left<=0);m.innerHTML=left>0?`지금 <b>${left}권</b> 더 빌릴 수 있어요`:'<b>3권</b>을 모두 빌렸어요. 반납하면 다시 빌릴 수 있어요'}
@@ -762,7 +778,7 @@ function alertDone(){const n=$('.note');const old=n.textContent;n.textContent='�
 /* 로그인한 폰이면 기억해 둔 정보로 홈을 바로 보여 주고, 서버 확인은 뒤에서 해요 */
 if(token&&me)goHome();
 else if(urlCode){code=urlCode;api('checkCode',{code}).then(()=>openSign(code)).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}show('join');$('#joinErr').textContent=e.data?e.message:''});show('join')}
-else if(store.get('bc-code')){code=store.get('bc-code');api('checkCode',{code}).then(()=>openSign(code)).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}store.del('bc-code');show('join')});show('join')}
+else if(store.get('bc-code')){code=store.get('bc-code');api('checkCode',{code}).then(()=>approved()).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}store.del('bc-code');show('join')});show('join')}
 else show('join');
 }
 

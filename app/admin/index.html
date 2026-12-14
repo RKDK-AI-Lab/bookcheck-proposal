@@ -134,7 +134,7 @@ dialog{width:min(92vw,460px);border:0;border-radius:20px;padding:18px;background
   <div id="tFeed" hidden><div class="list" id="feedList"></div></div>
   <div id="tAll" hidden><input class="fld" id="q" placeholder="반이나 이름으로 찾기" style="margin-bottom:10px"><div class="list" id="allList"></div></div>
   <div id="tNew" hidden class="card"><div class="form">
-    <p class="mute">신청 없이 바로 쓸 수 있는 초대 링크를 만들어요. 폰을 바꿨거나 링크를 잃어버린 가족에게 써요.</p>
+    <p class="mute">신청 없이 선생님이 바로 가족을 만들어요. 임시 비밀번호가 나오니 가족에게 알려 주세요. 가족이 들어온 뒤 바꿀 수 있어요.</p>
     <select class="fld" id="nCls" aria-label="반"></select>
     <input class="fld" id="nName" maxlength="12" placeholder="아이 이름 (예: 홍길동)" aria-label="아이 이름">
     <button class="btn" id="nGo">만들기</button>
@@ -196,7 +196,7 @@ async function shareLink(title,text,url){
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+'\n'+url);toast('링크를 복사했어요. 메시지 창에 붙여 넣어 주세요.')}catch(e){prompt('이 링크를 복사해 주세요',url)}
 }
-const inviteText=k=>`[책꼬지] ${k.cls} ${k.name} 가족 초대 링크예요. 링크를 열고 엄마·아빠 각자 아이디를 만들어 주세요. 같은 링크로 만들면 한 가족으로 묶여요.`;
+const inviteText=k=>`[책꼬지] ${k.cls} ${k.name} 가족이 준비됐어요. 링크를 열고 아이 이름 '${k.name}'${k.temp?`와 비밀번호 ${k.temp}`:'과 신청할 때 정한 비밀번호'}로 들어와 주세요.${k.temp?' 들어온 뒤 홈 아래쪽에서 비밀번호를 바꿀 수 있어요.':''}`;
 
 /* 로그인 */
 async function login(p){pin=p;$('#loginErr').textContent='';$('#loginGo').disabled=true;
@@ -235,7 +235,7 @@ function draw(){
   $('#sChk').textContent=S.needCheck||0;$('#sChkB').classList.toggle('hot',(S.needCheck||0)>0);$('#baseBar').hidden=!!S.base;
   $('#tWait').replaceChildren(...(w.length?w.map(k=>el('div',{className:'item'},
       el('div',{className:'who'},el('b',{textContent:`${k.cls} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`+(data.kids.some(o=>o!==k&&o.state==='승인'&&o.cls===k.cls&&o.name===k.name)?' · 같은 이름 가족이 이미 있어요(코드를 잃어버린 재신청일 수 있어요)':'')})),
-      el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절')),btn('링크 보내기','ghost',()=>shareLink('책꼬지 초대',inviteText(k),link(k.code)))))):
+      el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절'))))):
     [el('div',{className:'empty',textContent:'기다리는 신청이 없어요.'})]));
   drawAll();drawCls();drawTch();drawWho();
   document.querySelectorAll('#stats>div').forEach(x=>x.classList.toggle('on',x.dataset.go===(curTab==='ret'?'ret:'+retF:curTab==='act'?'act:'+actF:curTab)));
@@ -244,7 +244,7 @@ function btn(t,cls,fn){const b=el('button',{className:'btn sm '+(cls||''),textCo
 function drawAll(){const q=$('#q').value.trim();const ks=data.kids.filter(k=>!q||(k.cls+k.name).includes(q));
   $('#allList').replaceChildren(...(ks.length?ks.map(k=>el('div',{className:'item'},
     el('div',{className:'who'},el('b',{},`${k.cls} ${k.name}`,el('span',{className:'st '+k.state,textContent:k.state})),el('small',{textContent:`대여 중 ${k.loans}권${k.over?` (기한 지남 ${k.over})`:''} · 아이디 ${(k.members||[]).length}개 · ${k.code}`})),
-    el('div',{className:'acts'},...(k.state==='승인'?[btn('링크 보내기','',()=>shareLink('책꼬지 초대',inviteText(k),link(k.code))),btn('끄기','no',()=>setState(k,'꺼짐'))]:
+    el('div',{className:'acts'},...(k.state==='승인'?[btn('반 바꾸기','ghost',()=>setCls(k)),btn('끄기','no',()=>setState(k,'꺼짐'))]:
       k.state==='대기'?[btn('승인','ok',()=>setState(k,'승인'))]:[btn('다시 켜기','ghost',()=>setState(k,'승인'))])),
     ...((k.members||[]).length?[el('div',{className:'mems'},...k.members.map(m=>el('div',{},el('span',{textContent:m.id+(m.role==='대표'?' · 대표':'')}),
       btn('비밀번호 초기화','ghost',async()=>{if(!confirm(`'${m.id}'의 비밀번호를 새 숫자 6자리로 바꿀까요?`))return;try{const r=await api('adminResetPin',{id:m.id});alert(`'${m.id}' 새 비밀번호: ${r.temp}\n이 숫자를 가족에게 알려 주세요. 로그인한 뒤 바꿀 수 있어요.`)}catch(e){toast(e.message)}}),
@@ -253,7 +253,10 @@ function drawAll(){const q=$('#q').value.trim();const ks=data.kids.filter(k=>!q|
 function drawCls(){const cl=data.classes||[];
   $('#clsList').replaceChildren(...(cl.length?cl.map(c=>el('div',{className:'item'},el('div',{className:'who'},el('b',{textContent:c})))):[el('div',{className:'empty',textContent:'아직 반이 없어요. 아래에서 추가해 주세요.'})]));
   const sel=$('#nCls'),cur=sel.value;sel.replaceChildren(el('option',{value:'',textContent:'반을 골라 주세요'}),...cl.map(c=>el('option',{value:c,textContent:c})));sel.value=cl.includes(cur)?cur:''}
-async function setState(k,state){try{await api('adminSetState',{code:k.code,state});k.state=state;draw();toast(state==='승인'?`${k.cls} ${k.name} 가족을 승인했어요. 가족 목록에서 링크를 보낼 수 있어요.`:state==='거절'?'신청을 거절했어요.':'초대코드를 껐어요.')}catch(e){toast(e.message)}}
+async function setCls(k){const cl=data.classes||[];const c=(prompt(`${k.name}의 새 반을 적어 주세요 (${cl.join(', ')})`,k.cls)||'').trim();if(!c||c===k.cls)return;
+  const hit=cl.find(x=>x.replace(/\s|반$/g,'')===c.replace(/\s|반$/g,''));if(!hit){toast('반 목록에 없는 이름이에요. [반·위치] 탭에서 먼저 추가해 주세요.');return}
+  try{await api('adminSetCls',{code:k.code,cls:hit,name:k.name});k.cls=hit;draw();toast(`${k.name}: ${hit}으로 바꿨어요. 로그인은 그대로예요.`)}catch(e){toast(e.message)}}
+async function setState(k,state){try{await api('adminSetState',{code:k.code,state});k.state=state;draw();toast(state==='승인'?`${k.cls} ${k.name} 가족을 승인했어요. 이제 아이 이름과 비밀번호로 들어올 수 있어요.`:state==='거절'?'신청을 거절했어요.':'초대코드를 껐어요.')}catch(e){toast(e.message)}}
 $('#q').oninput=drawAll;
 
 /* 탭 */
@@ -371,10 +374,10 @@ $('#baseGo').onclick=saveBase;$('#baseGo2').onclick=saveBase;
 let lastMade=null;
 $('#nGo').onclick=async()=>{const cls=$('#nCls').value,name=$('#nName').value.trim();$('#nErr').textContent='';
   if(!cls){$('#nErr').textContent='반을 골라 주세요.';return}if(!name){$('#nErr').textContent='아이 이름을 적어 주세요.';return}
-  $('#nGo').disabled=true;try{const r=await api('adminCreate',{cls,name});lastMade={code:r.code,cls,name};$('#made').hidden=false;$('#madeWho').textContent=`${cls} ${name} 가족 링크가 준비됐어요`;$('#madeLink').textContent=link(r.code);$('#nName').value='';load()}
+  $('#nGo').disabled=true;try{const r=await api('adminCreate',{cls,name});lastMade={code:r.code,cls,name,temp:r.temp};$('#made').hidden=false;$('#madeWho').textContent=`${cls} ${name} 가족을 만들었어요`;$('#madeLink').textContent=`이름 ${name} · 임시 비밀번호 ${r.temp}`;$('#nName').value='';load()}
   catch(e){$('#nErr').textContent=e.message}finally{$('#nGo').disabled=false}};
-$('#madeShare').onclick=()=>lastMade&&shareLink('책꼬지 초대',inviteText(lastMade),link(lastMade.code));
-$('#madeCopy').onclick=async()=>{if(!lastMade)return;try{await navigator.clipboard.writeText(link(lastMade.code));toast('복사했어요.')}catch(e){prompt('이 링크를 복사해 주세요',link(lastMade.code))}};
+$('#madeShare').onclick=()=>lastMade&&shareLink('책꼬지',inviteText(lastMade),APP_URL);
+$('#madeCopy').onclick=async()=>{if(!lastMade)return;const t=inviteText(lastMade)+'\n'+APP_URL;try{await navigator.clipboard.writeText(t);toast('복사했어요.')}catch(e){prompt('복사해 주세요',t)}};
 
 /* 반 관리 */
 $('#cGo').onclick=async()=>{const c=$('#cName').value.trim();$('#cErr').textContent='';if(!c){$('#cErr').textContent='반 이름을 적어 주세요.';return}
