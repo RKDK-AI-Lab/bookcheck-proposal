@@ -246,16 +246,20 @@ function draw(){
 function btn(t,cls,fn){const b=el('button',{className:'btn sm '+(cls||''),textContent:t});b.onclick=async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};return b}
 function drawAll(){const q=$('#q').value.trim();const ks=data.kids.filter(k=>!q||(k.cls+k.name).includes(q));
   $('#allList').replaceChildren(...(ks.length?ks.map(k=>el('div',{className:'item'},
-    el('div',{className:'who'},el('b',{},`${k.cls||'(반 미정)'} ${k.name}`,el('span',{className:'st '+k.state,textContent:k.state})),el('small',{textContent:`대여 중 ${k.loans}권${k.over?` (기한 지남 ${k.over})`:''} · ${(k.members||[]).length?`아이디 ${(k.members||[]).length}개`:'로그인 없음'} · ${k.code}`})),
-    el('div',{className:'acts'},...(k.state==='승인'?[...(!(k.members||[]).length?[btn('로그인 만들기','ok',()=>makeLogin(k))]:[]),btn('반 바꾸기','ghost',()=>setCls(k)),btn('끄기','no',()=>setState(k,'꺼짐'))]:
-      k.state==='대기'?[btn('승인','ok',()=>setState(k,'승인'))]:[btn('다시 켜기','ghost',()=>setState(k,'승인'))])),
-    ...((k.members||[]).length?[el('div',{className:'mems'},...k.members.map(m=>el('div',{},el('span',{textContent:m.id+(m.role==='대표'?' · 대표':'')}),
-      btn('비밀번호 초기화','ghost',async()=>{if(!confirm(`'${m.id}'의 비밀번호를 새 숫자 6자리로 바꿀까요?`))return;try{const r=await api('adminResetPin',{id:m.id});alert(`'${m.id}' 새 비밀번호: ${r.temp}\n이 숫자를 가족에게 알려 주세요. 로그인한 뒤 바꿀 수 있어요.`)}catch(e){toast(e.message)}}),
-      btn('빼기','no',async()=>{if(!confirm(`'${m.id}' 아이디를 이 가족에서 뺄까요?`))return;try{await api('adminRemoveUser',{id:m.id});toast('뺐어요.');load()}catch(e){toast(e.message)}}))))]:[]))):
+    el('div',{className:'who'},el('b',{},`${k.cls||'(반 미정)'} ${k.name}`,el('span',{className:'st '+k.state,textContent:k.state})),el('small',{textContent:`대여 중 ${k.loans}권${k.over?` (기한 지남 ${k.over})`:''} ${(k.members||[]).length?'':' · 로그인 없음'}`})),
+    el('div',{className:'acts'},...(k.state==='승인'?[
+        ...((k.members||[]).length?[btn('비밀번호 초기화','ghost',()=>resetPin(k))]:[btn('로그인 만들기','ok',()=>makeLogin(k))]),
+        btn('반 바꾸기','ghost',()=>setCls(k)),btn('삭제','no',()=>delKid(k))]:
+      k.state==='대기'?[btn('승인','ok',()=>setState(k,'승인')),btn('삭제','no',()=>delKid(k))]:[btn('다시 켜기','ghost',()=>setState(k,'승인')),btn('삭제','no',()=>delKid(k))])))):
     [el('div',{className:'empty',textContent:q?'찾는 가족이 없어요.':'아직 가족이 없어요.'})]))}
 function drawCls(){const cl=data.classes||[];
   $('#clsList').replaceChildren(...(cl.length?cl.map(c=>el('div',{className:'item'},el('div',{className:'who'},el('b',{textContent:c})))):[el('div',{className:'empty',textContent:'아직 반이 없어요. 아래에서 추가해 주세요.'})]));
   const sel=$('#nCls'),cur=sel.value;sel.replaceChildren(el('option',{value:'',textContent:'반을 골라 주세요'}),...cl.map(c=>el('option',{value:c,textContent:c})));sel.value=cl.includes(cur)?cur:''}
+async function resetPin(k){const m=k.members[0];if(!confirm(`${k.name} 가족의 비밀번호를 새 숫자 6자리로 바꿀까요?`))return;
+  try{const r=await api('adminResetPin',{id:m.id,name:k.name});alert(`${k.name} 가족 새 비밀번호: ${r.temp}\n가족에게 알려 주세요. 들어온 뒤 홈에서 바꿀 수 있어요.`)}catch(e){toast(e.message)}}
+async function delKid(k){if(k.loans){toast(`빌린 책이 ${k.loans}권 남아 있어요. 반납하거나 분실 처리한 뒤 삭제해 주세요.`);return}
+  if(!confirm(`${k.cls?k.cls+' ':''}${k.name} 가족을 삭제할까요?\n로그인이 막히고 목록에서 사라져요. 대여·반납 기록은 시트에 남아요.`))return;
+  try{await api('adminDeleteKid',{code:k.code,name:k.name});data.kids=data.kids.filter(x=>x!==k);draw();toast('삭제했어요.');load().catch(()=>{})}catch(e){toast(e.message)}}
 /* 예전 방식으로 신청해 로그인이 없는 가족: 아이 이름 + 임시 비밀번호를 만들어 알려 줘요 */
 async function makeLogin(k){if(!confirm(`${k.name} 가족의 로그인을 만들까요?\n아이 이름 '${k.name}'와 임시 비밀번호가 만들어져요.`))return;
   try{const r=await api('adminMakeLogin',{code:k.code,name:k.name});k.members=[{id:r.id,role:'대표'}];draw();
