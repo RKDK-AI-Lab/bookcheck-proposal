@@ -83,6 +83,17 @@ main{max-width:560px;margin:0 auto;min-height:100dvh;padding:max(14px,env(safe-a
 .st{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}.st h3{margin:0 0 10px;font-size:16px}
 .st table{width:100%;border-collapse:collapse;font-size:14px}.st th,.st td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}.st th:first-child,.st td:first-child{text-align:left}.st th{color:var(--mute);font-weight:600}
 .st .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.st .big b{display:block;font-size:22px}.st .big small{color:var(--mute);font-size:12px}.st tr.ov td{color:#b91c1c}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.whob{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700}
+dialog{width:min(92vw,460px);border:0;border-radius:20px;padding:18px;background:#fff;color:var(--ink)}dialog::backdrop{background:rgba(10,20,40,.6)}
+.dh{margin:0 0 4px;font-size:20px}.whol{display:grid;gap:8px;margin-top:12px}.whol button{min-height:48px;border:1px solid var(--line);background:#fff;border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-align:left;padding:0 14px}.whol button small{color:var(--mute);font-weight:400;margin-left:6px}.whol button.me{border-color:#1f5fb0;background:#eef5fd}.whol .etc{font-weight:400;color:var(--mute)}
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0}.pager button{min-height:40px;padding:0 14px}.pager span{color:var(--mute);font-size:14px;min-width:70px;text-align:center}
+#bookList .item{cursor:pointer}.bk{display:flex;gap:10px;align-items:flex-start}.bk img,.bk .noimg{width:40px;height:56px;object-fit:cover;border-radius:4px;flex:none;background:#eef2f7}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}.dtop b{font-size:19px;line-height:1.35}
+.body{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pic{aspect-ratio:3/4;background:#eef5fd;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:13px}.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.tbl{display:grid;grid-template:1fr 1fr/1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}.tbl div{background:#fff;padding:8px;display:flex;flex-direction:column;gap:4px;min-width:0}.tbl small{color:var(--mute);font-size:12px}.tbl b{font-size:14px;word-break:break-all}
+.bdx{margin-top:12px;display:grid;gap:6px;font-size:14px}.bdx p{margin:0}.bdx .ln{background:#fff7ed;border-radius:8px;padding:8px 10px;color:#9a3412}.bdx .ln.ov{background:#fef2f2;color:#b91c1c}
+.tchk{font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -99,7 +110,7 @@ main{max-width:560px;margin:0 auto;min-height:100dvh;padding:max(14px,env(safe-a
 </section>
 
 <section id="dash" hidden>
-  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><span class="badge">관리자</span><button class="btn ghost sm" id="refresh">새로고침</button></div>
+  <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="badge whob" id="whoBtn" aria-label="처리하는 선생님 바꾸기">관리자 ▾</button><button class="btn ghost sm" id="refresh">새로고침</button></div>
   <p class="sync" id="sync"></p>
   <div class="stats" id="stats"><div id="sWait" data-go="wait" role="button" tabindex="0"><b>0</b><span>승인 대기</span></div><div data-go="act:all" role="button" tabindex="0"><b id="sLoan">0</b><span>지금 대여 중</span></div><div id="sOverB" data-go="act:over" role="button" tabindex="0"><b id="sOver">0</b><span>기한 지남</span></div><div data-go="ret:today" role="button" tabindex="0"><b id="sRet">0</b><span>오늘 반납</span></div><div id="sChkB" data-go="ret:check" role="button" tabindex="0"><b id="sChk">0</b><span>반납 확인 필요</span></div><div data-go="feed" role="button" tabindex="0"><b id="sFeed">0</b><span>안 읽은 의견</span></div></div>
   <div class="basebar" id="baseBar" hidden><p><b>어린이집 위치가 아직 없어요.</b> 어린이집 안에서 한 번 눌러 주세요. 그 전까지 반납은 모두 '확인 필요'로 들어와요.</p><button class="btn sm" id="baseGo2">지금 위치 저장</button></div>
@@ -118,7 +129,7 @@ main{max-width:560px;margin:0 auto;min-height:100dvh;padding:max(14px,env(safe-a
   <div id="tWait" class="list"></div>
   <div id="tRet" hidden><div class="flt" id="retFlt"><button data-f="today" aria-pressed="false">오늘</button><button data-f="all" aria-pressed="true">최근 7일</button><button data-f="check" aria-pressed="false">확인 필요</button></div><p class="sum" id="retSum"></p><div class="list" id="retList"></div></div>
   <div id="tAct" hidden><div class="flt" id="actFlt"><button data-f="all" aria-pressed="true">전체</button><button data-f="over" aria-pressed="false">기한 지남</button></div><div class="list" id="actList"></div></div>
-  <div id="tBook" hidden><input class="fld" id="bq" placeholder="제목·지은이로 찾기" style="margin-bottom:10px"><div class="flt" id="bookFlt"><button data-f="all" aria-pressed="true">전체</button><button data-f="in" aria-pressed="false">있어요</button><button data-f="out" aria-pressed="false">대여 중</button></div><p class="sum" id="bookSum"></p><div class="list" id="bookList"></div></div>
+  <div id="tBook" hidden><input class="fld" id="bq" placeholder="제목·지은이·전집으로 찾기" style="margin-bottom:10px"><select class="fld" id="bSort" aria-label="정렬" style="margin-bottom:10px"><option value="ko">가나다순</option><option value="year">출판연도 최신순</option><option value="yearOld">출판연도 오래된순</option><option value="n">많이 빌린 순</option></select><div class="flt" id="bookFlt"><button data-f="all" aria-pressed="true">전체</button><button data-f="in" aria-pressed="false">있어요</button><button data-f="out" aria-pressed="false">대여 중</button></div><p class="sum" id="bookSum"></p><div class="list" id="bookList"></div><div class="pager" id="bookPg"></div></div>
   <div id="tStat" hidden><div id="statBody"><div class="empty">불러오는 중…</div></div></div>
   <div id="tFeed" hidden><div class="list" id="feedList"></div></div>
   <div id="tAll" hidden><input class="fld" id="q" placeholder="반이나 이름으로 찾기" style="margin-bottom:10px"><div class="list" id="allList"></div></div>
@@ -132,6 +143,11 @@ main{max-width:560px;margin:0 auto;min-height:100dvh;padding:max(14px,env(safe-a
   <div id="tCls" hidden class="card"><div class="form">
     <p class="mute"><b>어린이집 위치</b> · GPS 반납 확인의 기준이에요. 어린이집 안에서 눌러 주세요. 반경 150m 안이면 '어린이집', 밖이거나 위치를 못 잡으면 '확인 필요'로 들어와요.</p>
     <button class="btn ghost" id="baseGo">지금 위치를 어린이집으로 저장</button>
+    <p class="mute" style="margin-top:10px"><b>선생님 이름</b> · 관리자 화면에 들어올 때 '누구세요?'에 나와요. 승인·반납 확인·분실 처리를 누가 했는지 시트 '처리 기록' 탭에 남아요.</p>
+    <div class="list" id="tchList"></div>
+    <div class="two"><input class="fld" id="tName" maxlength="20" placeholder="이름 (예: 김하늘)" aria-label="선생님 이름"><select class="fld" id="tchCls" aria-label="반"></select></div>
+    <button class="btn ghost" id="tGo">선생님 추가</button>
+    <p class="err" id="tErr" role="alert"></p>
     <p class="mute" style="margin-top:10px">가족 신청 화면에 이 목록이 나와요. 시트의 '반' 탭에서도 고칠 수 있어요.</p>
     <div class="list" id="clsList"></div>
     <input class="fld" id="cName" maxlength="20" placeholder="새 반 이름 (예: 햇살반)" aria-label="새 반 이름">
@@ -141,6 +157,10 @@ main{max-width:560px;margin:0 auto;min-height:100dvh;padding:max(14px,env(safe-a
   <p class="mute" style="text-align:center;margin-top:20px"><button class="btn ghost sm" id="logout">이 폰에서 로그아웃</button></p>
 </section>
 </main>
+<dialog id="whoDlg"><h2 class="dh">누구세요?</h2><p class="mute">고른 이름으로 승인·반납 확인을 했다고 남아요. 이 폰에서는 다음에도 기억해요.</p><div class="whol" id="whoList"></div></dialog>
+<dialog id="bookDlg"><div class="dtop"><b id="bdT"></b><button class="btn ghost sm" id="bdX">닫기</button></div>
+  <div class="body"><div class="pic" id="bdPic"></div><div class="tbl"><div><small>지은이</small><b id="bd1"></b></div><div><small>출판사</small><b id="bd2"></b></div><div><small>출판연도</small><b id="bd3"></b></div><div><small>분류</small><b id="bd4"></b></div></div></div>
+  <div class="bdx" id="bdMore"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -150,14 +170,14 @@ const $=s=>document.querySelector(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이에요';document.body.appendChild(d)}
-let pin='',data={kids:[],classes:[],stats:{}};
+let pin='',data={kids:[],classes:[],stats:{},teachers:[]},C={},who=store.get('bc-admin-who')||'';
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 
 async function api(action,body={}){
   if(demo)return fake(action,body);
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
-  try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,pin,...body}),signal:ctl.signal});
+  try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,pin,who,...body}),signal:ctl.signal});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'서버 오류');return j}
   catch(e){throw new Error(e.name==='AbortError'?'서버가 20초 넘게 답하지 않아요. 잠시 뒤 다시 들어와 주세요.':(e.message==='Failed to fetch'?'서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.':e.message))}
   finally{clearTimeout(t)}
@@ -165,7 +185,7 @@ async function api(action,body={}){
 const dk=[{code:'K7P3QX',cls:'파랑새반',name:'홍O동',state:'대기',at:'2026-12-08 09:10',loans:0},{code:'M2ZT9A',cls:'햇살반',name:'김O리',state:'승인',at:'2026-12-07 18:02',loans:2}];
 let dcl=['파랑새반','햇살반'];
 async function fake(a,b){await new Promise(r=>setTimeout(r,250));
-  if(a==='adminLogin'||a==='adminList')return {ok:true,kids:dk,classes:dcl,stats:{onLoan:2,newFeedback:1}};
+  if(a==='adminAll')throw new Error('알 수 없는 요청이에요.');if(a==='adminLogin'||a==='adminList')return {ok:true,kids:dk,classes:dcl,teachers:[],stats:{onLoan:2,newFeedback:1}};if(a==='adminBooks')return {ok:true,books:[]};if(a==='adminStats')return {ok:true,classes:[],kids:[],top:[],titles:0,copies:0,never:0,noLoc:0,loans:0};
   if(a==='adminSetState'){dk.find(k=>k.code===b.code).state=b.state;return {ok:true}}
   if(a==='adminCreate'){const c='DEMO'+Math.floor(Math.random()*90+10);dk.unshift({code:c,cls:b.cls,name:b.name,state:'승인',at:'방금',loans:0});return {ok:true,code:c}}
   if(a==='adminAddClass'){dcl.push(b.cls);return {ok:true,classes:dcl}}
@@ -190,8 +210,23 @@ $('#pin').onkeydown=e=>{if(e.key==='Enter')$('#loginGo').click()};
 $('#logout').onclick=()=>{store.del('bc-admin');store.del('bc-admin-cache');pin='';stopAuto();$('#dash').hidden=true;$('#login').hidden=false;$('#pin').value=''};
 
 /* 불러오기와 그리기 */
-async function load(){$('#sync').textContent='새로 불러오는 중…';const r=await api('adminList');data=r;draw();$('#sync').textContent='방금 새로 불러왔어요';
-  if(store.get('bc-admin')||$('#remember').checked)store.set('bc-admin-cache',JSON.stringify({kids:r.kids,classes:r.classes,stats:r.stats,t:Date.now()}))}
+/* 한 번에 다 불러와 두고(adminAll), 탭은 가지고 있는 것으로 바로 그려요. 새로 불러오는 건 뒤에서 해요. */
+let loading=null;
+function load(){if(loading)return loading;
+  loading=(async()=>{$('#sync').textContent='새로 불러오는 중…';
+    let r=null;try{r=await api('adminAll')}catch(e){if(!/알 수 없는 요청/.test(e.message))throw e}
+    if(r){data=r.list;C={act:r.act,ret:r.ret,feed:r.feed,stats:r.stats,books:r.books.books}}
+    else{data=await api('adminList');C={}}
+    draw();redrawTab();$('#sync').textContent='방금 새로 불러왔어요';
+    if(!who&&(data.teachers||[]).length)pickWho();
+    if(store.get('bc-admin')||$('#remember').checked)store.set('bc-admin-cache',JSON.stringify({kids:data.kids,classes:data.classes,stats:data.stats,teachers:data.teachers||[],C,t:Date.now()}))
+  })().finally(()=>{loading=null});
+  return loading}
+/* 서버가 아직 예전 버전이면 탭마다 따로 불러와요 */
+async function need(k,action,extra){if(C[k])return true;
+  try{const r=await api(action,extra);C[k]=k==='books'?r.books:r;return true}catch(e){return e.message}}
+function redrawTab(){if(curTab==='ret')loadRet();if(curTab==='act')loadAct();if(curTab==='feed')loadFeed();if(curTab==='book')loadBooks();if(curTab==='stat')loadStat()}
+const wait=(id)=>{if(!$(id).firstChild)$(id).replaceChildren(el('div',{className:'empty',textContent:'불러오는 중…'}))};
 function draw(){
   const w=data.kids.filter(k=>k.state==='대기');
   $('#sWait').querySelector('b').textContent=w.length;$('#sWait').classList.toggle('hot',w.length>0);
@@ -202,7 +237,7 @@ function draw(){
       el('div',{className:'who'},el('b',{textContent:`${k.cls} ${k.name}`}),el('small',{textContent:`신청 ${k.at}`+(data.kids.some(o=>o!==k&&o.state==='승인'&&o.cls===k.cls&&o.name===k.name)?' · 같은 이름 가족이 이미 있어요(코드를 잃어버린 재신청일 수 있어요)':'')})),
       el('div',{className:'acts'},btn('승인','ok',()=>setState(k,'승인')),btn('거절','no',()=>setState(k,'거절')),btn('링크 보내기','ghost',()=>shareLink('책꼬지 초대',inviteText(k),link(k.code)))))):
     [el('div',{className:'empty',textContent:'기다리는 신청이 없어요.'})]));
-  drawAll();drawCls();
+  drawAll();drawCls();drawTch();drawWho();
   document.querySelectorAll('#stats>div').forEach(x=>x.classList.toggle('on',x.dataset.go===(curTab==='ret'?'ret:'+retF:curTab==='act'?'act:'+actF:curTab)));
 }
 function btn(t,cls,fn){const b=el('button',{className:'btn sm '+(cls||''),textContent:t});b.onclick=async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};return b}
@@ -238,52 +273,83 @@ document.querySelectorAll('#retFlt button').forEach(b=>b.onclick=()=>openTab('re
 document.querySelectorAll('#actFlt button').forEach(b=>b.onclick=()=>openTab('act',b.dataset.f));
 
 /* 의견 */
-async function loadFeed(){$('#feedList').replaceChildren(el('div',{className:'empty',textContent:'불러오는 중…'}));
-  try{const r=await api('adminFeedback');
+async function loadFeed(){wait('#feedList');const ok=await need('feed','adminFeedback');if(ok!==true){$('#feedList').replaceChildren(el('div',{className:'empty',textContent:ok}));return}
+  try{const r=C.feed;
     $('#feedList').replaceChildren(...(r.feedback.length?r.feedback.map(x=>el('div',{className:'item'+(x.done?' read':'')},
       el('div',{className:'who'},el('b',{textContent:`${x.kind} · ${x.cls} ${x.name}`}),el('small',{textContent:x.at.slice(5)+(x.done?' · 읽음':'')}),el('p',{className:'fb',textContent:x.text})),
-      el('div',{className:'acts'},...(x.done?[]:[btn('읽었어요','ok',async()=>{await api('adminFeedDone',{row:x.row});toast('읽음으로 표시했어요.');loadFeed();load()})])))):
+      el('div',{className:'acts'},...(x.done?[]:[btn('읽었어요','ok',async()=>{await api('adminFeedDone',{row:x.row});x.done=true;if(data.stats.newFeedback)data.stats.newFeedback--;draw();loadFeed();toast('읽음으로 표시했어요.');load().catch(()=>{})})])))):
       [el('div',{className:'empty',textContent:'아직 의견이 없어요.'})]))}
   catch(e){$('#feedList').replaceChildren(el('div',{className:'empty',textContent:e.message}))}}
 
 /* 반납 목록 (최근 7일 + 확인 필요) */
-async function loadRet(){$('#retList').replaceChildren(el('div',{className:'empty',textContent:'불러오는 중…'}));
-  try{const r=await api('adminReturns',{days:7});$('#retSum').textContent=`오늘 반납 ${r.today}권 · 최근 7일 ${r.returns.filter(x=>x.state==='반납').length}권`;
+async function loadRet(){wait('#retList');const ok=await need('ret','adminReturns',{days:7});if(ok!==true){$('#retList').replaceChildren(el('div',{className:'empty',textContent:ok}));return}
+  try{const r=C.ret;$('#retSum').textContent=`오늘 반납 ${r.today}권 · 최근 7일 ${r.returns.filter(x=>x.state==='반납').length}권`;
     const today=new Date(Date.now()+9*36e5).toISOString().slice(0,10);
     const L=r.returns.filter(x=>retF==='check'?x.check==='확인 필요':retF==='today'?x.state==='반납'&&x.at.slice(0,10)===today:true);
     $('#retList').replaceChildren(...(L.length?L.map(x=>el('div',{className:'item'},
-      el('div',{className:'who'},el('b',{},x.title,el('span',{className:'ck '+x.check,textContent:x.check||''})),el('small',{textContent:`${x.cls} ${x.name} · ${x.by||''} · ${x.at.slice(5)}${x.dist!==''&&x.dist!=null?` · ${x.dist}m`:''}`})),
-      el('div',{className:'acts'},...(x.check==='확인 필요'?[btn('확인했어요','ok',async()=>{await api('adminCheck',{loanId:x.loanId});toast('확인했어요.');loadRet();load()})]:[])))):
+      el('div',{className:'who'},el('b',{},x.title,el('span',{className:'ck '+x.check,textContent:x.check||''})),el('small',{textContent:`${x.cls} ${x.name} · ${x.by||''} · ${x.at.slice(5)}${x.dist!==''&&x.dist!=null?` · ${x.dist}m`:''}${x.check==='확인함'&&x.tch?` · 확인: ${x.tch}`:''}`})),
+      el('div',{className:'acts'},...(x.check==='확인 필요'?[btn('확인했어요','ok',async()=>{await api('adminCheck',{loanId:x.loanId,title:x.title});x.check='확인함';x.tch=who||'관리자';if(data.stats.needCheck)data.stats.needCheck--;draw();loadRet();toast('확인했어요.');load().catch(()=>{})})]:[])))):
       [el('div',{className:'empty',textContent:retF==='check'?'확인할 반납이 없어요.':retF==='today'?'오늘 반납이 아직 없어요.':'최근 반납이 없어요.'})]))}
   catch(e){$('#retList').replaceChildren(el('div',{className:'empty',textContent:e.message}))}}
 /* 대여 중 (기한 순, 늦은 책은 빨갛게) */
-async function loadAct(){$('#actList').replaceChildren(el('div',{className:'empty',textContent:'불러오는 중…'}));
-  try{const r=await api('adminActive');
+async function loadAct(){wait('#actList');const ok=await need('act','adminActive');if(ok!==true){$('#actList').replaceChildren(el('div',{className:'empty',textContent:ok}));return}
+  try{const r=C.act;
     const L=actF==='over'?r.loans.filter(x=>x.over):r.loans;
     $('#actList').replaceChildren(...(L.length?L.map(x=>el('div',{className:'item'+(x.over?' over':'')},
       el('div',{className:'who'},el('b',{textContent:x.title}),el('small',{textContent:`${x.cls} ${x.name} · ${x.by||''} · 기한 ${x.due.slice(5)}${x.over?' (지남)':''}`})),
-      el('div',{className:'acts'},btn('분실 처리','no',async()=>{if(!confirm(`'${x.title}'을(를) 분실 처리할까요? 그 가족이 다시 빌릴 수 있게 자리가 풀려요.`))return;await api('adminLost',{loanId:x.loanId});toast('분실 처리했어요.');loadAct();load()})))):
+      el('div',{className:'acts'},btn('분실 처리','no',async()=>{if(!confirm(`'${x.title}'을(를) 분실 처리할까요? 그 가족이 다시 빌릴 수 있게 자리가 풀려요.`))return;await api('adminLost',{loanId:x.loanId,title:x.title});C.act.loans=C.act.loans.filter(y=>y!==x);if(data.stats.onLoan)data.stats.onLoan--;draw();loadAct();toast('분실 처리했어요.');load().catch(()=>{})})))):
       [el('div',{className:'empty',textContent:actF==='over'?'기한이 지난 책이 없어요.':'지금 대여 중인 책이 없어요.'})]))}
   catch(e){$('#actList').replaceChildren(el('div',{className:'empty',textContent:e.message}))}}
 
-/* 책 목록 */
-let books=null,bookF='all';
-async function loadBooks(){$('#bookList').replaceChildren(el('div',{className:'empty',textContent:'불러오는 중…'}));
-  try{books=(await api('adminBooks')).books;drawBooks()}catch(e){$('#bookList').replaceChildren(el('div',{className:'empty',textContent:e.message}))}}
-function drawBooks(){if(!books)return;const n=s=>String(s).replace(/\s/g,'').toLowerCase(),k=n($('#bq').value);
-  const out=books.reduce((s,b)=>s+b.loans.length,0),cp=books.reduce((s,b)=>s+b.copies,0);$('#bookSum').textContent=`${books.length}종 ${cp}권 · 대여 중 ${out}권`;
-  const L=books.filter(b=>(bookF==='all'||(bookF==='out')===(b.loans.length>0))&&(!k||n(b.title+b.author+b.series).includes(k)));
-  if(L.length>300)$('#bookSum').textContent+=` · 앞 300종만 보여요. 찾기로 좁혀 보세요`;
-  $('#bookList').replaceChildren(...(L.length?L.slice(0,300).map(b=>el('div',{className:'item'+(b.loan&&b.loan.over?' over':'')},
-    el('div',{className:'who'},el('b',{textContent:b.title}),el('small',{textContent:[b.author,b.pub,b.series&&('전집: '+b.series)].filter(Boolean).join(' · ')||'지은이 정보 없음'})),
-    el('div',{className:'acts'},el('small',{className:'bst'+(b.loans.length?' out':''),textContent:(b.copies>1?`${b.copies}권 중 ${b.copies-b.loans.length}권 있어요`:b.loans.length?'':'있어요')+b.loans.map(l=>`${b.copies>1?'\n':''}대여 중 · ${l.cls} ${l.name} · ${l.due.slice(5)}까지${l.over?' (지남)':''}`).join('\n')})))):
-    [el('div',{className:'empty',textContent:books.length?'맞는 책이 없어요.':'아직 등록된 책이 없어요. 엑셀 도서 대장을 넣으면 여기에 다 나와요.'})]))}
-$('#bq').oninput=drawBooks;
-document.querySelectorAll('#bookFlt button').forEach(b=>b.onclick=()=>{bookF=b.dataset.f;document.querySelectorAll('#bookFlt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===bookF));drawBooks()});
+/* 책 목록: 20권씩, 정렬, 누르면 책 정보 */
+let bookF='all',bookPg=0;const PER=20;
+async function loadBooks(){wait('#bookList');const ok=await need('books','adminBooks');if(ok!==true){$('#bookList').replaceChildren(el('div',{className:'empty',textContent:ok}));return}drawBooks()}
+const nrm=s=>String(s).replace(/\s/g,'').toLowerCase();
+function drawBooks(){const books=C.books;if(!books)return;const k=nrm($('#bq').value),srt=$('#bSort').value;
+  const out=books.reduce((s,b)=>s+b.loans.length,0),cp=books.reduce((s,b)=>s+b.copies,0);
+  let L=books.filter(b=>(bookF==='all'||(bookF==='out')===(b.loans.length>0))&&(!k||nrm(b.title+b.author+b.series+b.pub).includes(k)));
+  const ko=(a,b)=>a.title.localeCompare(b.title,'ko');
+  L=L.slice().sort(srt==='year'?(a,b)=>(b.year||'0').localeCompare(a.year||'0')||ko(a,b):srt==='yearOld'?(a,b)=>(a.year||'9999').localeCompare(b.year||'9999')||ko(a,b):srt==='n'?(a,b)=>(b.n||0)-(a.n||0)||ko(a,b):ko);
+  const pages=Math.max(1,Math.ceil(L.length/PER));if(bookPg>=pages)bookPg=pages-1;
+  const noYear=books.filter(b=>!b.year).length;
+  $('#bookSum').textContent=`${books.length}종 ${cp}권 · 대여 중 ${out}권`+(k||bookF!=='all'?` · 찾은 책 ${L.length}종`:'')+((srt==='year'||srt==='yearOld')&&noYear?` · 출판연도 모르는 책 ${noYear}종은 뒤에 있어요`:'');
+  $('#bookList').replaceChildren(...(L.length?L.slice(bookPg*PER,bookPg*PER+PER).map(b=>{
+    const it=el('div',{className:'item'+(b.loans.some(l=>l.over)?' over':''),role:'button',tabIndex:0},
+      el('div',{className:'who bk'},b.img?el('img',{src:b.img,alt:'',loading:'lazy'}):el('span',{className:'noimg'}),el('div',{},el('b',{textContent:b.title}),el('small',{textContent:[b.author,b.pub,b.year].filter(Boolean).join(' · ')||'지은이 정보 없음'}))),
+      el('div',{className:'acts'},el('small',{className:'bst'+(b.loans.length?' out':''),textContent:b.loans.length?(b.copies>1?`${b.copies-b.loans.length}/${b.copies}권 있어요`:'대여 중'):(b.copies>1?`${b.copies}권 있어요`:'있어요')})));
+    it.onclick=()=>showBook(b);it.onkeydown=e=>{if(e.key==='Enter')showBook(b)};return it}):
+    [el('div',{className:'empty',textContent:books.length?'맞는 책이 없어요.':'아직 등록된 책이 없어요. 시트 메뉴 [도서 대장 넣기]를 눌러 주세요.'})]));
+  const pg=$('#bookPg');pg.replaceChildren();if(pages>1){const prev=el('button',{className:'btn ghost sm',textContent:'‹ 이전',disabled:bookPg===0}),next=el('button',{className:'btn ghost sm',textContent:'다음 ›',disabled:bookPg>=pages-1});
+    prev.onclick=()=>{bookPg--;drawBooks();$('#bq').scrollIntoView({block:'start'})};next.onclick=()=>{bookPg++;drawBooks();$('#bq').scrollIntoView({block:'start'})};pg.append(prev,el('span',{textContent:`${bookPg+1} / ${pages}`}),next)}}
+function showBook(b){$('#bdT').textContent=b.title;
+  $('#bdPic').replaceChildren(b.img?el('img',{src:b.img,alt:b.title+' 표지'}):document.createTextNode('표지 없음'));
+  $('#bd1').textContent=b.author||'정보 없음';$('#bd2').textContent=b.pub||'정보 없음';$('#bd3').textContent=b.year||'정보 없음';$('#bd4').textContent=b.cat||'정보 없음';
+  const m=$('#bdMore');m.replaceChildren(...[b.series&&('전집: '+b.series),`가진 책 ${b.copies}권 · 지금 있어요 ${b.copies-b.loans.length}권 · 지금까지 ${b.n||0}번 빌려 갔어요`,'책장 위치: '+(b.loc||'아직 없어요 (런칭 뒤 책 정리 기능으로 채워요)'),b.isbn&&('ISBN '+b.isbn)].filter(Boolean).map(t=>el('p',{textContent:t})),
+    ...b.loans.map(l=>el('p',{className:'ln'+(l.over?' ov':''),textContent:`대여 중 · ${l.cls} ${l.name} · ${l.due.slice(5).replace('-','/')}까지${l.over?' (기한 지남)':''}`})));
+  $('#bookDlg').showModal()}
+$('#bdX').onclick=()=>$('#bookDlg').close();$('#bookDlg').onclick=e=>{if(e.target===$('#bookDlg'))$('#bookDlg').close()};
+$('#bq').oninput=()=>{bookPg=0;drawBooks()};$('#bSort').onchange=()=>{bookPg=0;drawBooks()};
+document.querySelectorAll('#bookFlt button').forEach(b=>b.onclick=()=>{bookF=b.dataset.f;bookPg=0;document.querySelectorAll('#bookFlt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===bookF));drawBooks()});
+
+/* 누구세요? (선생님 이름 고르기) */
+function drawWho(){$('#whoBtn').textContent=(who?who+' 선생님':'관리자')+' ▾'}
+function pickWho(){const T=data.teachers||[];
+  $('#whoList').replaceChildren(...T.map(t=>{const b=el('button',{className:t.name===who?'me':''},t.name,el('small',{textContent:t.cls||''}));b.onclick=()=>setWho(t.name);return b}),
+    (()=>{const b=el('button',{className:'etc',textContent:T.length?'목록에 없어요 · 관리자로 할게요':'선생님 이름이 아직 없어요. [반·위치] 탭에서 추가해 주세요.'});b.onclick=()=>setWho('');return b})());
+  if(!$('#whoDlg').open)$('#whoDlg').showModal()}
+function setWho(n){who=n;n?store.set('bc-admin-who',n):store.set('bc-admin-who','');$('#whoDlg').close();drawWho();toast(n?`${n} 선생님으로 처리해요.`:'관리자로 처리해요.')}
+$('#whoBtn').onclick=pickWho;
+function drawTch(){const T=data.teachers||[];
+  $('#tchList').replaceChildren(...(T.length?T.map(t=>el('div',{className:'item'},el('div',{className:'who'},el('b',{textContent:t.name}),el('small',{textContent:t.cls||'반 없음'})),
+    el('div',{className:'acts'},btn('빼기','no',async()=>{if(!confirm(`'${t.name}' 선생님을 목록에서 뺄까요? 지난 처리 기록은 그대로 남아요.`))return;try{const r=await api('adminDelTeacher',{name:t.name});data.teachers=r.teachers;if(who===t.name)setWho('');drawTch()}catch(e){toast(e.message)}})))):
+    [el('div',{className:'empty',textContent:'아직 없어요.'})]));
+  const sel=$('#tchCls'),cur=sel.value;sel.replaceChildren(el('option',{value:'',textContent:'반 (선택)'}),...(data.classes||[]).map(c=>el('option',{value:c,textContent:c})));sel.value=cur}
+$('#tGo').onclick=async()=>{const n=$('#tName').value.trim();$('#tErr').textContent='';if(!n){$('#tErr').textContent='이름을 적어 주세요.';return}
+  $('#tGo').disabled=true;try{const r=await api('adminAddTeacher',{name:n,cls:$('#tchCls').value});data.teachers=r.teachers;$('#tName').value='';drawTch();toast(`${n} 선생님을 추가했어요.`)}catch(e){$('#tErr').textContent=e.message}finally{$('#tGo').disabled=false}};
 
 /* 현황판 */
-async function loadStat(){const B=$('#statBody');B.replaceChildren(el('div',{className:'empty',textContent:'불러오는 중…'}));
-  try{const r=await api('adminStats');
+async function loadStat(){const B=$('#statBody');const ok=await need('stats','adminStats');if(ok!==true){B.replaceChildren(el('div',{className:'empty',textContent:ok}));return}
+  try{const r=C.stats;
     const card=(t,...kids)=>el('div',{className:'st'},el('h3',{textContent:t}),...kids);
     const table=(head,rows,cls)=>{const tb=el('table');const tr=el('tr');head.forEach(h=>tr.append(el('th',{textContent:h})));tb.append(tr);rows.forEach((r,i)=>{const x=el('tr',{className:cls?cls(i):''});r.forEach(v=>x.append(el('td',{textContent:String(v)})));tb.append(x)});return tb};
     const big=el('div',{className:'big'},...[[r.titles+'종',r.copies+'권 보유'],[r.loans+'번','지금까지 대여'],[r.never+'종','아직 안 빌린 책']].map(([a,b])=>el('div',{},el('b',{textContent:a}),el('small',{textContent:b}))));
@@ -319,13 +385,13 @@ $('#shareApp').onclick=()=>shareLink('책꼬지','[책꼬지] 어린이집 책 �
 
 /* 새로고침과 자동 새로고침 */
 $('#refresh').onclick=async()=>{$('#refresh').disabled=true;try{await load();toast('새로 불러왔어요.')}catch(e){toast(e.message)}finally{$('#refresh').disabled=false}};
-let auto=null;const startAuto=()=>{stopAuto();auto=setInterval(()=>{if(!document.hidden)load().catch(()=>{})},30000)};const stopAuto=()=>{clearInterval(auto);auto=null};
+let auto=null;const startAuto=()=>{stopAuto();auto=setInterval(()=>{if(!document.hidden)load().catch(()=>{})},60000)};const stopAuto=()=>{clearInterval(auto);auto=null};
 
 setTimeout(()=>{if(!$('#splash').hidden)$('#splMsg').textContent='서버가 깨어나는 중이에요. 처음엔 조금 걸려요…'},4000);
 /* 이 폰에서 기억해 둔 관리자면, 지난번 목록을 바로 보여 주고 뒤에서 새로 불러와요 */
 const saved=store.get('bc-admin');
 if(saved){pin=saved;let c=null;try{c=JSON.parse(store.get('bc-admin-cache')||'null')}catch(e){}
-  if(c){data=c;draw();showDash();$('#sync').textContent='지난번 목록이에요 · 새로 불러오는 중…';
+  if(c){data=c;C=c.C||{};draw();showDash();$('#sync').textContent='지난번 목록이에요 · 새로 불러오는 중…';
     load().then(startAuto).catch(e=>{if(/비밀번호|잠겼/.test(e.message)){store.del('bc-admin');store.del('bc-admin-cache');$('#dash').hidden=true;$('#login').hidden=false;$('#loginErr').textContent=e.message}else $('#sync').textContent='새로 불러오지 못했어요. [새로고침]을 눌러 주세요.'})}
   else{$('#pin').value=saved;login(saved)}}
 else{$('#splash').hidden=true;$('#login').hidden=false}
