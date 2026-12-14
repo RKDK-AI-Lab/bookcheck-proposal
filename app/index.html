@@ -196,6 +196,8 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 .nw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}.nw h2{font-size:17px;margin:0 0 8px}.nw ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:15px}.nw li small{color:var(--mute)}
 .nw.soon{background:#fffbea;border-color:#f3e2a3}
 #famCode{letter-spacing:.02em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.duo .big{margin:0;min-height:132px;flex-direction:column;gap:6px;font-size:32px;padding:0}.duo .big.ret{min-height:132px;font-size:32px;background:#fff;color:var(--ink);border:2px solid var(--pine);box-shadow:0 12px 24px -14px #1d7a4a66}.duo .big.ret svg{color:var(--pine)}.duo+.left{margin:0 0 14px}
+.top .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}.top .logo:active{opacity:.6}
 </style>
 </head>
 <body>
@@ -282,9 +284,11 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><small id="ver">v0.1</small></div>
   <div class="hello"><div class="snow"></div><h1 id="hi">환영합니다</h1><p>메리 크리스마스! 오늘은 어떤 책을 빌려 볼까요?</p><p class="who" id="whoAmI"></p><svg class="tree ht" viewBox="0 0 160 190" aria-hidden="true"><polygon points="80,22 122,78 38,78" fill="#2f9a5f"/><polygon points="80,52 136,122 24,122" fill="#258a52"/><polygon points="80,88 150,166 10,166" fill="#1d7a4a"/><rect x="70" y="166" width="20" height="18" rx="3" fill="#8a5a33"/><path d="M50 74q30 14 58 -2M36 116q44 20 90 -4M22 160q58 22 116 -6" fill="none" stroke="#ffd34d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/><g class="orn"><circle cx="66" cy="66" r="5" fill="#e0453f"/><circle cx="96" cy="72" r="5" fill="#4d9ef0"/><circle cx="56" cy="108" r="5.5" fill="#ffd34d"/><circle cx="104" cy="112" r="5.5" fill="#e0453f"/><circle cx="80" cy="98" r="5" fill="#fff"/><circle cx="40" cy="152" r="6" fill="#4d9ef0"/><circle cx="76" cy="148" r="6" fill="#e0453f"/><circle cx="118" cy="150" r="6" fill="#ffd34d"/></g><rect x="44" y="132" width="13" height="16" rx="2" fill="#4d9ef0" transform="rotate(-10 50 140)"/><rect x="98" y="128" width="12" height="15" rx="2" fill="#fff" transform="rotate(8 104 135)"/><path class="star" d="M80 4l5.6 11.4 12.6 1.8-9.1 8.9 2.1 12.5L80 32.7l-11.2 5.9 2.1-12.5-9.1-8.9 12.6-1.8z" fill="#ffd34d" stroke="#e6a800" stroke-width="1.5"/></svg><img class="jd" src="img/jedami-ski.webp" alt="산타 옷을 입고 책 선물 가방을 멘 제담이" width="440" height="356"></div>
   <div class="a2hs" id="a2hs" hidden><span class="a2i" aria-hidden="true">📲</span><div><b>홈 화면에 추가하기</b><small>다음부터 앱처럼 한 번에 열려요</small></div><button class="btn sm" id="a2Go">추가</button><button class="x" id="a2X" aria-label="닫기">×</button></div>
+  <div class="duo">
   <button class="btn big" id="goLend"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#fff"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ffd34d"/><rect x="10.5" y="6" width="3" height="15" fill="#e0453f"/><path d="M12 6c-2-4-6-4-6-1.5S10 6 12 6c2 0 6 .5 6-1.5S14 2 12 6z" fill="none" stroke="#e0453f" stroke-width="1.8"/></svg>대여</button>
+  <button class="btn big ret" id="goRet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>반납</button>
+  </div>
   <p class="left" id="leftMsg"></p>
-  <button class="btn big ret" id="goRet">반납</button>
   <button class="btn ghost findbtn" id="goFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>우리 어린이집에 어떤 책이 있나 찾아보기</button>
   <div class="loans"><h2>지금 빌린 책</h2><ul id="loanList"><li><span>불러오는 중…</span></li></ul></div>
   <p class="note">한 번에 3권까지, 1주일 동안 빌릴 수 있어요. 반납은 어린이집 반납 책꽂이에 꽂고 [반납]을 눌러 주세요.</p>
@@ -396,7 +400,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.29';
+const VER='v0.30';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -506,6 +510,7 @@ $('#fGo').onclick=findNow;$('#fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDe
 
 /* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
 const NEWS={done:[
+  ['12/14','v0.30','대여·반납 버튼 나란히, 로고를 누르면 첫 화면으로'],
   ['12/14','v0.29','가족 신청이 곧 가입: 아이 이름과 비밀번호로 들어와요'],
   ['12/13','v0.28','책 찾아보기, 책꼬지 소식'],
   ['12/13','v0.27','한 번에 3권·1주일, 반납할 때 위치 확인'],
@@ -775,6 +780,11 @@ function alertDone(){const n=$('.note');const old=n.textContent;n.textContent='�
 
 /* ----- 첫 화면 결정 ----- */
 /* 로그인한 폰이면 기억해 둔 정보로 홈을 바로 보여 주고, 서버 확인은 뒤에서 해요 */
+/* 로고를 누르면 첫 화면(홈)으로 돌아가고 새로 불러와요 */
+document.addEventListener('click',e=>{const l=e.target.closest('.top .logo');if(!l)return;
+  if(!$('#cam').hidden&&cart.length&&!confirm('담은 책이 있어요. 대여하지 않고 처음 화면으로 갈까요?'))return;
+  closeCam();[...document.querySelectorAll('dialog[open]')].forEach(d=>d.close());scrollTo(0,0);
+  if(token&&me)goHome();else location.reload()});
 if(token&&me)goHome();
 else if(urlCode){code=urlCode;api('checkCode',{code}).then(()=>openSign(code)).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}store.del('bc-code');show('join')});show('join')}
 else if(store.get('bc-code')){code=store.get('bc-code');api('checkCode',{code}).then(()=>approved()).catch(e=>{if(e.data&&e.data.state==='대기'){showWait(e.data.kid);return}store.del('bc-code');show('join')});show('join')}
