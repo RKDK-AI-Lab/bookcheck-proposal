@@ -402,7 +402,7 @@ dialog::backdrop{background:rgba(10,20,40,.6)}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbz-CNwY9jXDa_BXHNALCbZy_mzqJUsn6e-fmpZcgdw5e5pBULP4F6mW2_5gqaKn2f5m/exec';
-const VER='v0.30';
+const VER='v0.31';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -513,6 +513,7 @@ $('#fGo').onclick=findNow;$('#fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDe
 /* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
 const NEWS={done:[
   ['12/14','v0.30','대여·반납 버튼 나란히, 로고를 누르면 첫 화면으로'],
+  ['12/14','v0.31','책을 찍으면 우리 어린이집 책 목록에서 먼저 찾아요'],
   ['12/14','v0.29','가족 신청이 곧 가입: 아이 이름과 비밀번호로 들어와요'],
   ['12/13','v0.28','책 찾아보기, 책꼬지 소식'],
   ['12/13','v0.27','한 번에 3권·1주일, 반납할 때 위치 확인'],
