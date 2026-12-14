@@ -96,6 +96,7 @@ dialog{width:min(92vw,460px);border:0;border-radius:20px;padding:18px;background
 .tchk{font-size:12px;color:var(--mute)}
 .csel{width:auto;min-height:38px;padding:0 10px;font-size:14px;margin-left:auto}.who small{display:block}.gotl{display:block;color:var(--ok)!important;font-weight:600}#retBulk .btn{width:100%;margin-bottom:10px}
 .top .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}.top .logo:active{opacity:.6}
+.bimg{position:relative;flex:none;display:block}.bimg img{width:40px;height:56px;object-fit:cover;border-radius:4px;display:block;background:#eef2f7}.pic{position:relative}.setb{position:absolute;left:3px;bottom:3px;background:rgba(21,34,56,.82);color:#fff;font-style:normal;font-size:10px;font-weight:700;border-radius:5px;padding:0 4px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -130,7 +131,7 @@ dialog{width:min(92vw,460px);border:0;border-radius:20px;padding:18px;background
   </div>
   <div id="tWait" class="list"></div>
   <div id="tRet" hidden><div class="flt" id="retFlt"><button data-f="today" aria-pressed="false">오늘</button><button data-f="all" aria-pressed="true">최근 7일</button><button data-f="check" aria-pressed="false">확인 전</button><select class="fld csel" id="retCls" aria-label="반"></select></div><p class="sum" id="retSum"></p><div id="retBulk"></div><div class="list" id="retList"></div></div>
-  <div id="tAct" hidden><div class="flt" id="actFlt"><button data-f="all" aria-pressed="true">전체</button><button data-f="over" aria-pressed="false">기한 지남</button></div><div class="list" id="actList"></div></div>
+  <div id="tAct" hidden><div class="flt" id="actFlt"><button data-f="all" aria-pressed="true">전체</button><button data-f="over" aria-pressed="false">기한 지남</button><button data-f="place" aria-pressed="false">위치 확인 필요</button></div><div class="list" id="actList"></div></div>
   <div id="tBook" hidden><input class="fld" id="bq" placeholder="제목·지은이·전집으로 찾기" style="margin-bottom:10px"><select class="fld" id="bSort" aria-label="정렬" style="margin-bottom:10px"><option value="ko">가나다순</option><option value="year">출판연도 최신순</option><option value="yearOld">출판연도 오래된순</option><option value="n">많이 빌린 순</option></select><div class="flt" id="bookFlt"><button data-f="all" aria-pressed="true">전체</button><button data-f="in" aria-pressed="false">있어요</button><button data-f="out" aria-pressed="false">대여 중</button><button data-f="outside" aria-pressed="false">장부 밖</button></div><p class="sum" id="bookSum"></p><div class="list" id="bookList"></div><div class="pager" id="bookPg"></div></div>
   <div id="tStat" hidden><div id="statBody"><div class="empty">불러오는 중…</div></div></div>
   <div id="tFeed" hidden><div class="list" id="feedList"></div></div>
@@ -331,11 +332,11 @@ $('#retCls').onchange=()=>{retCls=$('#retCls').value;loadRet()};
 /* 대여 중 (기한 순, 늦은 책은 빨갛게) */
 async function loadAct(){wait('#actList');const ok=await need('act','adminActive');if(ok!==true){$('#actList').replaceChildren(el('div',{className:'empty',textContent:ok}));return}
   try{const r=C.act;
-    const L=actF==='over'?r.loans.filter(x=>x.over):r.loans;
+    const L=actF==='over'?r.loans.filter(x=>x.over):actF==='place'?r.loans.filter(x=>x.place==='확인 필요'):r.loans;
     $('#actList').replaceChildren(...(L.length?L.map(x=>el('div',{className:'item'+(x.over?' over':'')},
-      el('div',{className:'who'},el('b',{textContent:x.title}),el('small',{textContent:`${x.cls} ${x.name} · ${x.by||''} · 기한 ${x.due.slice(5)}${x.over?' (지남)':''}`})),
+      el('div',{className:'who'},el('b',{},x.title,...(x.place==='확인 필요'?[el('span',{className:'ck 확인 필요',textContent:'대여 위치 확인 필요'})]:[])),el('small',{textContent:`${x.cls||''} ${x.name} · ${x.by||''} · ${x.since.slice(5,16)} 대여${x.pdist!==''&&x.pdist!=null?` · ${x.pdist}m`:''} · 기한 ${x.due.slice(5)}${x.over?' (지남)':''}`})),
       el('div',{className:'acts'},btn('분실 처리','no',async()=>{if(!confirm(`'${x.title}'을(를) 분실 처리할까요? 그 가족이 다시 빌릴 수 있게 자리가 풀려요.`))return;await api('adminLost',{loanId:x.loanId,title:x.title});C.act.loans=C.act.loans.filter(y=>y!==x);if(data.stats.onLoan)data.stats.onLoan--;draw();loadAct();toast('분실 처리했어요.');load().catch(()=>{})})))):
-      [el('div',{className:'empty',textContent:actF==='over'?'기한이 지난 책이 없어요.':'지금 대여 중인 책이 없어요.'})]))}
+      [el('div',{className:'empty',textContent:actF==='over'?'기한이 지난 책이 없어요.':actF==='place'?'위치를 확인할 대여가 없어요.':'지금 대여 중인 책이 없어요.'})]))}
   catch(e){$('#actList').replaceChildren(el('div',{className:'empty',textContent:e.message}))}}
 
 /* 책 목록: 20권씩, 정렬, 누르면 책 정보 */
@@ -352,14 +353,14 @@ function drawBooks(){const books=C.books;if(!books)return;const k=nrm($('#bq').v
   $('#bookSum').textContent=`${books.length}종 ${cp}권 · 대여 중 ${out}권`+(k||bookF!=='all'?` · 찾은 책 ${L.length}종`:'')+((srt==='year'||srt==='yearOld')&&noYear?` · 출판연도 모르는 책 ${noYear}종은 뒤에 있어요`:'');
   $('#bookList').replaceChildren(...(L.length?L.slice(bookPg*PER,bookPg*PER+PER).map(b=>{
     const it=el('div',{className:'item'+(b.loans.some(l=>l.over)?' over':''),role:'button',tabIndex:0},
-      el('div',{className:'who bk'},b.img?el('img',{src:b.img,alt:'',loading:'lazy'}):el('span',{className:'noimg'}),el('div',{},el('b',{},b.title,...(b.outside?[el('span',{className:'ck 확인 필요',textContent:'장부 밖'})]:[])),el('small',{textContent:[b.author,b.pub,b.year].filter(Boolean).join(' · ')||'지은이 정보 없음'}))),
+      el('div',{className:'who bk'},b.img?el('span',{className:'bimg'},el('img',{src:b.img,alt:'',loading:'lazy'}),...(b.setImg?[el('i',{className:'setb',textContent:'전집'})]:[])):el('span',{className:'noimg'}),el('div',{},el('b',{},b.title,...(b.outside?[el('span',{className:'ck 확인 필요',textContent:'장부 밖'})]:[])),el('small',{textContent:[b.author,b.pub,b.year].filter(Boolean).join(' · ')||'지은이 정보 없음'}))),
       el('div',{className:'acts'},el('small',{className:'bst'+(b.loans.length?' out':''),textContent:b.loans.length?(b.copies>1?`${b.copies-b.loans.length}/${b.copies}권 있어요`:'대여 중'):(b.copies>1?`${b.copies}권 있어요`:'있어요')})));
     it.onclick=()=>showBook(b);it.onkeydown=e=>{if(e.key==='Enter')showBook(b)};return it}):
     [el('div',{className:'empty',textContent:books.length?'맞는 책이 없어요.':'아직 등록된 책이 없어요. 시트 메뉴 [도서 대장 넣기]를 눌러 주세요.'})]));
   const pg=$('#bookPg');pg.replaceChildren();if(pages>1){const prev=el('button',{className:'btn ghost sm',textContent:'‹ 이전',disabled:bookPg===0}),next=el('button',{className:'btn ghost sm',textContent:'다음 ›',disabled:bookPg>=pages-1});
     prev.onclick=()=>{bookPg--;drawBooks();$('#bq').scrollIntoView({block:'start'})};next.onclick=()=>{bookPg++;drawBooks();$('#bq').scrollIntoView({block:'start'})};pg.append(prev,el('span',{textContent:`${bookPg+1} / ${pages}`}),next)}}
 function showBook(b){$('#bdT').textContent=b.title;
-  $('#bdPic').replaceChildren(b.img?el('img',{src:b.img,alt:b.title+' 표지'}):document.createTextNode('표지 없음'));
+  $('#bdPic').replaceChildren(...(b.img?[el('img',{src:b.img,alt:b.title+' 표지'}),...(b.setImg?[el('i',{className:'setb',textContent:'전집 대표 이미지'})]:[])]:[document.createTextNode('표지 없음')]));
   $('#bd1').textContent=b.author||'정보 없음';$('#bd2').textContent=b.pub||'정보 없음';$('#bd3').textContent=b.year||'정보 없음';$('#bd4').textContent=b.cat||'정보 없음';
   const m=$('#bdMore');m.replaceChildren(...[b.series&&('전집: '+b.series),`가진 책 ${b.copies}권 · 지금 있어요 ${b.copies-b.loans.length}권 · 지금까지 ${b.n||0}번 빌려 갔어요`,'책장 위치: '+(b.loc||'아직 없어요 (런칭 뒤 책 정리 기능으로 채워요)'),b.isbn&&('ISBN '+b.isbn)].filter(Boolean).map(t=>el('p',{textContent:t})),
     ...b.loans.map(l=>el('p',{className:'ln'+(l.over?' ov':''),textContent:`대여 중 · ${l.cls} ${l.name} · ${l.due.slice(5).replace('-','/')}까지${l.over?' (기한 지남)':''}`})));

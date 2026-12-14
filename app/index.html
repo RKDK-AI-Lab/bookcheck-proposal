@@ -213,6 +213,8 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.duo .big{margin:0;min-height:132px;flex-direction:column;gap:6px;font-size:32px;padding:0}.duo .big.ret{min-height:132px;font-size:32px;background:#fff;color:var(--ink);border:2px solid var(--pine);box-shadow:0 12px 24px -14px #1d7a4a66}.duo .big.ret svg{color:var(--pine)}.duo+.left{margin:0 0 14px}
 .top .logo{cursor:pointer;-webkit-tap-highlight-color:transparent}.top .logo:active{opacity:.6}
 .notours{margin:8px 0 0;background:#fff7e0;color:#8a5a00;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
+.cov,.fimg,#dpic{position:relative}.setb{position:absolute;left:4px;bottom:4px;background:rgba(21,34,56,.82);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;line-height:1.5}
+.fimg{flex:none;display:block}.fimg img{width:44px;height:62px;object-fit:cover;border-radius:4px;display:block;background:#eef2f7}.fimg .setb{font-size:9px;left:2px;bottom:2px;padding:0 3px}
 </style>
 </head>
 <body>
@@ -420,7 +422,7 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwzB_nr0EVv2b26Jh3CF6X2dWdnPIPZxwO44igEpTa3Yrd_Ky01YEWG0hhKDYaJEIwH/exec';
-const VER='v0.34';
+const VER='v0.35';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -525,7 +527,7 @@ async function findNow(){const q=$('#fq').value.trim();if(!q){$('#fq').focus();r
     const n=r.books.filter(b=>b.left).length;
     $('#fSum').textContent=r.books.length?`${r.books.length+(r.more||0)}권 찾았어요 · 지금 빌릴 수 있는 책 ${n}권${r.more?' (앞의 40권만 보여요)':''}`:`'${q}'로 찾은 책이 없어요. 제목을 짧게 넣어 보세요.`;
     $('#fList').replaceChildren(...r.books.map(b=>{const li=document.createElement('li');
-      if(b.img){const im=document.createElement('img');im.src=b.img;im.alt='';im.loading='lazy';li.append(im)}
+      if(b.img){const w=document.createElement('span');w.className='fimg';const im=document.createElement('img');im.src=b.img;im.alt='';im.loading='lazy';w.append(im);if(b.setImg)w.append(Object.assign(document.createElement('i'),{className:'setb',textContent:'전집'}));li.append(w)}
       const d=document.createElement('div');d.className='bi';
       const sub=[b.author,b.pub].filter(Boolean).join(' · ');
       d.append(Object.assign(document.createElement('b'),{textContent:b.title}));
@@ -636,7 +638,7 @@ const CARD_BG=['#e8f1fb','#fdeee6','#e9f6ee','#fdf6dc','#f1ebfb','#fde9ef'];
 function loanCard(l){const li=document.createElement('li');if(l.over)li.className='over';
   const pic=document.createElement('div');pic.className='cov';
   const ph=()=>{pic.replaceChildren(Object.assign(document.createElement('span'),{textContent:l.title}));let h=0;for(const c of l.title)h=(h*31+c.charCodeAt(0))%997;pic.style.background=CARD_BG[h%CARD_BG.length];pic.classList.add('ph')};
-  if(l.img){const im=new Image();im.alt='';im.src=l.img;im.onerror=ph;pic.append(im)}else ph();
+  if(l.img){const im=new Image();im.alt='';im.src=l.img;im.onerror=ph;pic.append(im);if(l.setImg)pic.append(Object.assign(document.createElement('i'),{className:'setb',textContent:'전집'}))}else ph();
   const t=document.createElement('b');t.textContent=l.title;
   const d=document.createElement('small');d.className='due';d.textContent=l.due?dday(l.due):String(l.since).slice(5,10);
   li.append(pic,t,d);return li}
@@ -720,11 +722,12 @@ function refreshCart(){$('#camDone').disabled=!cart.length;$('#camDone').textCon
     bt.onclick=()=>{if(confirm(`'${b.title}'을(를) 뺄까요?`)){cart.splice(i,1);refreshCart()}};return bt}))}
 $('#reset').onclick=()=>{if(cart.length&&confirm('담은 책을 모두 비울까요?')){cart=[];refreshCart();say('비웠어요. 다시 찍어 주세요.')}};
 
+let lendPos=null; // 대여할 때도 어린이집인지 위치로 확인해요 (카메라 쓰는 동안 미리 잡아요, 좌표는 저장 안 해요)
 async function openCam(){
-  cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');$('#manual').hidden=true;
+  lendPos=null;cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');$('#manual').hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('이 브라우저는 카메라를 쓸 수 없어요. [제목으로 찾기]를 써 주세요.');return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
-    v.srcObject=stream;await v.play();setupTorch();say('책 제목이 바로 보이게, 겹치지 않게 놓고 찍어 주세요. 여러 권을 한 번에 찍어도 돼요.')}
+    v.srcObject=stream;await v.play();setupTorch();if(!lendPos)lendPos=where();say('책 제목이 바로 보이게, 겹치지 않게 놓고 찍어 주세요. 여러 권을 한 번에 찍어도 돼요.')}
   catch(e){say(({NotAllowedError:'카메라 권한을 허용해 주세요. 브라우저 설정에서 바꿀 수 있어요.',NotFoundError:'카메라를 찾지 못했어요.',NotReadableError:'다른 앱이 카메라를 쓰고 있어요.'}[e.name]||'카메라를 열지 못했어요.')+' [제목으로 찾기]로도 빌릴 수 있어요.')}
 }
 function closeCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;hideLoad();$('#torch').hidden=true;$('#torch').setAttribute('aria-pressed','false')}
@@ -794,7 +797,7 @@ async function confirmBook(b,k,tot,shot){
   if(!c.length)return titleOnly(b,pos,shot,true);
   return new Promise(res=>{let i=0;
     const showC=()=>{const x=c[i];$('#dq').innerHTML='';$('#dq').append('이 책이 맞나요?',Object.assign(document.createElement('small'),{textContent:pos}));
-      const pic=$('#dpic');pic.replaceChildren();if(x.img){const im=new Image();im.alt=x.title;im.src=x.img;im.onerror=()=>{pic.textContent='표지 없음'};pic.append(im)}else pic.textContent='표지 없음';
+      const pic=$('#dpic');pic.replaceChildren();if(x.img){const im=new Image();im.alt=x.title;im.src=x.img;im.onerror=()=>{pic.textContent='표지 없음'};pic.append(im);if(x.setImg)pic.append(Object.assign(document.createElement('i'),{className:'setb',textContent:'전집 대표 이미지'}))}else pic.textContent='표지 없음';
       $('#d1').textContent=x.title;$('#d2').textContent=x.author||'정보 없음';$('#d3').textContent=x.pub||'정보 없음';$('#d4').textContent=x.year||'정보 없음';
       $('#d5').textContent=`후보 ${i+1}/${c.length}`+(b.title?` · AI가 읽은 제목: ${b.title}`:'');$('#dout').hidden=x.ours!==false};
     $('#yes').onclick=()=>{dlg.close();addToCart(c[i],shot);res()};
@@ -807,7 +810,8 @@ dlg.oncancel=dlg2.oncancel=e=>e.preventDefault();
 /* ----- 대여 저장 ----- */
 $('#camDone').onclick=async()=>{
   if(!cart.length)return;$('#camDone').disabled=true;say('기록하는 중…');
-  try{const r=await api('lend',{token,books:cart.map(({shot,color,...b})=>b)});store.del('bc-loans');closeCam();show('done');
+  const g=lendPos?await Promise.race([lendPos,new Promise(r=>setTimeout(()=>r(null),3000))]):null;lendPos=null;
+  try{const r=await api('lend',{token,books:cart.map(({shot,color,...b})=>b),...(g||{})});store.del('bc-loans');closeCam();show('done');
     $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneNote').hidden=false;$('#doneNote').textContent=r.due?`반납 기한: ${r.due.slice(5).replace('-','월 ')}일까지`:'';$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
     if(navigator.vibrate)navigator.vibrate(80)}
   catch(e){say('⚠ 저장하지 못했어요: '+e.message);$('#camDone').disabled=false}
