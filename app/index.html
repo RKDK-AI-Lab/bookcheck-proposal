@@ -216,8 +216,15 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 .cov,.fimg,#dpic{position:relative}.setb{position:absolute;left:4px;bottom:4px;background:rgba(21,34,56,.82);color:#fff;font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;line-height:1.5}
 .fimg{flex:none;display:block}.fimg img{width:44px;height:62px;object-fit:cover;border-radius:4px;display:block;background:#eef2f7}.fimg .setb{font-size:9px;left:2px;bottom:2px;padding:0 3px}
 #hist{flex:1;display:flex;flex-direction:column;gap:8px}
-.hlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.hlist li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
-.hlist b{font-size:15px;grid-column:1}.hlist small{color:var(--mute);font-size:13px;grid-column:1}.hst{grid-column:2;grid-row:1/3;align-self:center;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#eef2f7;color:#445}.hst.on{background:#e9f6ee;color:#1f7a4c}.hst.lost{background:#fde2e2;color:var(--xred)}
+.hlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hlist li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
+.hlist .cov{aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#eef2f7;display:grid;place-items:center;position:relative}.hlist .cov img{width:100%;height:100%;object-fit:cover;display:block}
+.hlist .cov.ph span{padding:6px;font-family:Jua,'Noto Sans KR',sans-serif;font-size:13px;line-height:1.3;text-align:center;color:#334;word-break:keep-all}
+.hb{min-width:0;display:flex;flex-direction:column;gap:3px}.ht{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.ht b{font-size:16px;line-height:1.35}
+.hb small{color:var(--mute);font-size:13px}
+.hst{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;background:#eef2f7;color:#445}.hst.on{background:#e9f6ee;color:#1f7a4c}.hst.lost{background:#fde2e2;color:var(--xred)}
+.stars{display:flex;gap:2px;margin-top:2px}.stars button{border:0;background:none;font-size:26px;line-height:1;padding:2px;color:#c9d2de;cursor:pointer;min-width:34px;min-height:34px}.stars button.on{color:#f2a900}
+.hb .note{text-align:left;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;background:#fbfcfe;width:100%}.hb .note:focus{outline:2px solid #1f5fb0;background:#fff}.hb .note.ok{border-color:#2f8f5b;background:#f0faf4}
 .histlink{display:block;margin:6px auto 0}
 .robox{background:#fff7e0;border:1px solid #f3dc9a;border-radius:16px;padding:16px;margin-top:12px}.robox b{font-size:17px}.robox p{margin:6px 0 12px;color:#6b4e00;font-size:15px}
 #home.ro .duo,#home.ro #leftMsg,#home.ro #goFind,#home.ro .note,#home.ro #famBox,#home.ro .loans,#home.ro #goHist{display:none!important}
@@ -342,6 +349,7 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 <section id="hist" hidden>
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="histBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">지난 대여 기록</h1>
+  <p class="sub" style="margin-top:-4px">별을 누르고 한 줄 감상을 남겨 두면, 나중에 사진이나 엑셀로 받을 때 같이 담겨요.</p>
   <p class="sub" id="histSub"></p>
   <div class="two"><button class="btn" id="histImg">사진으로 저장</button><button class="btn ghost" id="histDl">엑셀 파일로 받기</button></div>
   <ul class="hlist" id="histList"><li>불러오는 중…</li></ul>
@@ -440,7 +448,7 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwzB_nr0EVv2b26Jh3CF6X2dWdnPIPZxwO44igEpTa3Yrd_Ky01YEWG0hhKDYaJEIwH/exec';
-const VER='v0.37';
+const VER='v0.38';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -558,11 +566,28 @@ $('#fGo').onclick=findNow;$('#fq').onkeydown=e=>{if(e.key==='Enter'){e.preventDe
 
 /* 지난 대여 기록: 모든 가족이 볼 수 있고, 삭제된 가족은 30일 동안 이것만 볼 수 있어요 */
 let histData=null;
+/* 기록 한 줄: 표지 · 제목 · 날짜 · 상태 · 별점 · 한 줄 감상 */
+function histItem(x){const li=document.createElement('li');
+  const pic=document.createElement('div');pic.className='cov';
+  const ph=()=>{pic.replaceChildren(Object.assign(document.createElement('span'),{textContent:x.title}));let h=0;for(const c of x.title)h=(h*31+c.charCodeAt(0))%997;pic.style.background=CARD_BG[h%CARD_BG.length];pic.classList.add('ph')};
+  if(x.img){const im=new Image();im.alt='';im.loading='lazy';im.src=x.img;im.onerror=ph;pic.append(im);if(x.setImg)pic.append(Object.assign(document.createElement('i'),{className:'setb',textContent:'전집'}))}else ph();
+  const body=document.createElement('div');body.className='hb';
+  const top=document.createElement('div');top.className='ht';
+  top.append(Object.assign(document.createElement('b'),{textContent:x.title}),Object.assign(document.createElement('span'),{className:'hst '+(x.state==='대여 중'?'on':x.state==='분실'?'lost':''),textContent:x.state}));
+  const dt=Object.assign(document.createElement('small'),{textContent:`${x.since.slice(2).replace(/-/g,'.')} 빌림${x.back?' → '+x.back.slice(2).replace(/-/g,'.')+' 반납':''}`});
+  const st=document.createElement('div');st.className='stars';st.setAttribute('role','radiogroup');st.setAttribute('aria-label','별점');
+  const paint=()=>[...st.children].forEach((b,k)=>{b.textContent=k<x.stars?'★':'☆';b.classList.toggle('on',k<x.stars);b.setAttribute('aria-checked',k+1===x.stars)});
+  for(let k=1;k<=5;k++){const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',`별 ${k}개`);
+    b.onclick=async()=>{const old=x.stars;x.stars=x.stars===k?0:k;paint();try{await api('saveReview',{token,loanId:x.loanId,stars:x.stars,note:x.note})}catch(e){x.stars=old;paint();alert(e.message)}};st.append(b)}
+  paint();
+  const nt=document.createElement('input');nt.className='note';nt.maxLength=100;nt.placeholder='✏️ 한 줄 감상 남기기';nt.value=x.note||'';nt.setAttribute('aria-label',x.title+' 한 줄 감상');
+  let saved=x.note||'';const saveNote=async()=>{const v=nt.value.trim();if(v===saved)return;x.note=v;try{await api('saveReview',{token,loanId:x.loanId,stars:x.stars,note:v});saved=v;nt.classList.add('ok');setTimeout(()=>nt.classList.remove('ok'),1200)}catch(e){alert(e.message)}};
+  nt.onblur=saveNote;nt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();nt.blur()}};
+  body.append(top,dt,st,nt);li.append(pic,body);return li}
 async function openHist(){show('hist');$('#histList').innerHTML='<li>불러오는 중…</li>';
   try{const r=await api('myHistory',{token});histData=r;
     $('#histSub').textContent=`${r.kid.cls?r.kid.cls+' ':''}${r.kid.name} 가족 · 모두 ${r.list.length}권`+(r.until?` · ${+r.until.slice(5,7)}월 ${+r.until.slice(8,10)}일까지 볼 수 있어요. 캡처하거나 내려받아 두세요.`:'');
-    $('#histList').replaceChildren(...(r.list.length?r.list.map(x=>{const li=document.createElement('li');
-      li.append(Object.assign(document.createElement('b'),{textContent:x.title}),Object.assign(document.createElement('small'),{textContent:`${x.since.slice(2).replace(/-/g,'.')} 빌림${x.back?' → '+x.back.slice(2).replace(/-/g,'.')+' 반납':''}`}),Object.assign(document.createElement('span'),{className:'hst '+(x.state==='대여 중'?'on':x.state==='분실'?'lost':''),textContent:x.state}));return li}):[Object.assign(document.createElement('li'),{textContent:'아직 기록이 없어요.'})]))}
+    $('#histList').replaceChildren(...(r.list.length?r.list.map(histItem):[Object.assign(document.createElement('li'),{textContent:'아직 기록이 없어요.'})]))}
   catch(e){$('#histList').innerHTML='';$('#histList').append(Object.assign(document.createElement('li'),{textContent:e.message}))}}
 $('#goHist').onclick=openHist;$('#roHist').onclick=openHist;$('#histBack').onclick=()=>goHome();
 /* 파일 저장: 폰이면 공유 창(카톡·갤러리·파일), 안 되면 내려받기 */
@@ -589,26 +614,40 @@ function xlsx(rows){const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt
     ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="대여 기록" sheetId="1" r:id="rId1"/></sheets></workbook>'],
     ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
     ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-    ['xl/worksheets/sheet1.xml','<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="34" customWidth="1"/><col min="2" max="4" width="13" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>']])}
+    ['xl/worksheets/sheet1.xml','<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="34" customWidth="1"/><col min="2" max="4" width="13" customWidth="1"/><col min="5" max="5" width="12" customWidth="1"/><col min="6" max="6" width="50" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>']])}
 $('#histDl').onclick=()=>{if(!histData)return;
-  saveFile(xlsx([['제목','빌린 날','반납한 날','상태'],...histData.list.map(x=>[x.title,x.since,x.back,x.state])]),`책꼬지_대여기록_${histData.kid.name}.xlsx`,'책꼬지 대여 기록')};
+  saveFile(xlsx([['제목','빌린 날','반납한 날','상태','별점','한 줄 감상'],...histData.list.map(x=>[x.title,x.since,x.back,x.state,x.stars?'★'.repeat(x.stars)+'☆'.repeat(5-x.stars):'',x.note||''])]),`책꼬지_대여기록_${histData.kid.name}.xlsx`,'책꼬지 대여 기록')};
 /* 사진으로 저장: 목록을 한 장 그림으로 그려 갤러리에 저장하거나 카톡으로 보내요 */
-$('#histImg').onclick=()=>{if(!histData)return;const L=histData.list,W=1080,rowH=136,top=250,H=top+Math.max(1,L.length)*rowH+110;
+/* 표지를 그림에 넣으려면 다른 사이트 그림을 허락받아야 해요. 안 되면 색 바탕에 제목으로 그려요 */
+const loadImg=src=>new Promise(res=>{if(!src)return res(null);const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;setTimeout(()=>res(null),4000)});
+$('#histImg').onclick=async()=>{if(!histData)return;const btn=$('#histImg');btn.disabled=true;btn.textContent='만드는 중…';
+  try{const L=histData.list,W=1080,rowH=260,top=230,H=top+Math.max(1,L.length)*rowH+100;
+  const imgs=await Promise.all(L.map(x=>loadImg(x.img)));
   const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-  g.fillStyle='#f5f8fc';g.fillRect(0,0,W,H);g.fillStyle='#c62f2f';g.fillRect(0,0,W,190);
-  g.fillStyle='#fff';g.font=`700 58px ${F}`;g.fillText('책꼬지 대여 기록',60,98);
-  g.font=`400 34px ${F}`;g.fillText(`${histData.kid.cls?histData.kid.cls+' ':''}${histData.kid.name} 가족 · 모두 ${L.length}권`,60,152);
+  g.fillStyle='#f5f8fc';g.fillRect(0,0,W,H);g.fillStyle='#c62f2f';g.fillRect(0,0,W,180);
+  g.fillStyle='#fff';g.font=`700 58px ${F}`;g.fillText('책꼬지 독서 기록',60,95);
+  g.font=`400 34px ${F}`;g.fillText(`${histData.kid.cls?histData.kid.cls+' ':''}${histData.kid.name} 가족 · 모두 ${L.length}권`,60,148);
   const fit=(t,w)=>{if(g.measureText(t).width<=w)return t;while(t.length&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
-  L.forEach((x,i)=>{const bt=top-40+i*rowH;g.fillStyle='#fff';g.strokeStyle='#dbe3ee';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(40,bt,W-80,rowH-16,22):g.rect(40,bt,W-80,rowH-16);g.fill();g.stroke();
-    g.fillStyle='#152238';g.font=`700 38px ${F}`;g.fillText(fit(x.title,700),76,bt+52);
-    g.fillStyle='#53627a';g.font=`400 28px ${F}`;g.fillText(`${x.since.replace(/-/g,'.')} 빌림${x.back?'  →  '+x.back.replace(/-/g,'.')+' 반납':''}`,76,bt+96);
-    g.fillStyle=x.state==='대여 중'?'#1f7a4c':x.state==='분실'?'#c62f2f':'#53627a';g.font=`700 30px ${F}`;const tw=g.measureText(x.state).width;g.fillText(x.state,W-80-tw-20,bt+74)});
-  g.fillStyle='#8a97ab';g.font=`400 26px ${F}`;g.fillText('제담이 어린이집 · 책꼬지',60,H-46);
-  c.toBlob(b=>saveFile(b,`책꼬지_대여기록_${histData.kid.name}.png`,'책꼬지 대여 기록'),'image/png')};
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+  L.forEach((x,i)=>{const bt=top-30+i*rowH,bh=rowH-20;g.fillStyle='#fff';g.strokeStyle='#dbe3ee';g.lineWidth=2;rr(40,bt,W-80,bh,24);g.fill();g.stroke();
+    const cx=64,cy=bt+20,cw=150,ch=bh-40;let ok=false;
+    if(imgs[i]){try{g.save();rr(cx,cy,cw,ch,10);g.clip();const im=imgs[i],sc=Math.max(cw/im.width,ch/im.height);g.drawImage(im,cx+(cw-im.width*sc)/2,cy+(ch-im.height*sc)/2,im.width*sc,im.height*sc);g.restore();ok=true}catch(e){g.restore()}}
+    if(!ok){let h=0;for(const q of x.title)h=(h*31+q.charCodeAt(0))%997;g.fillStyle=CARD_BG[h%CARD_BG.length];rr(cx,cy,cw,ch,10);g.fill();g.fillStyle='#334';g.font=`700 24px ${F}`;
+      const t=x.title;let line='',ly=cy+50;for(const q of t){if(g.measureText(line+q).width>cw-24){g.fillText(line,cx+12,ly);line=q;ly+=32;if(ly>cy+ch-20)break}else line+=q}if(ly<=cy+ch-20)g.fillText(line,cx+12,ly)}
+    const tx=cx+cw+30,tw=W-80-(tx-40)-30;
+    g.fillStyle='#152238';g.font=`700 38px ${F}`;g.fillText(fit(x.title,tw),tx,bt+64);
+    g.fillStyle='#53627a';g.font=`400 26px ${F}`;g.fillText(`${x.since.replace(/-/g,'.')} 빌림${x.back?'  →  '+x.back.replace(/-/g,'.')+' 반납':''}`,tx,bt+104);
+    g.font=`400 40px ${F}`;g.fillStyle='#f2a900';g.fillText('★'.repeat(x.stars||0),tx,bt+158);g.fillStyle='#d3dae5';g.fillText('★'.repeat(5-(x.stars||0)),tx+g.measureText('★'.repeat(x.stars||0)).width,bt+158);
+    if(x.note){g.fillStyle='#152238';g.font=`400 30px ${F}`;g.fillText(fit('“'+x.note+'”',tw),tx,bt+206)}});
+  g.fillStyle='#8a97ab';g.font=`400 26px ${F}`;g.fillText('제담이 어린이집 · 책꼬지',60,H-40);
+  await new Promise(res=>c.toBlob(b=>{saveFile(b,`책꼬지_독서기록_${histData.kid.name}.png`,'책꼬지 독서 기록');res()},'image/png'))}
+  catch(e){alert('사진을 만들지 못했어요. 엑셀 파일로 받아 주세요.')}
+  finally{btn.disabled=false;btn.textContent='사진으로 저장'}};
 
 /* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
 const NEWS={done:[
   ['12/14','v0.30','대여·반납 버튼 나란히, 로고를 누르면 첫 화면으로'],
+  ['12/15','v0.38','지난 대여 기록에 표지·별점·한 줄 감상'],
   ['12/14','v0.36','지난 대여 기록 보기·내려받기'],
   ['12/14','v0.32','모든 화면 왼쪽 위에 ‹ 뒤로, 폰의 뒤로 가기도 돼요'],
   ['12/14','v0.31','책을 찍으면 우리 어린이집 책 목록에서 먼저 찾아요'],
