@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f5fb0">
+<title>책꼬지 사용 설명서</title>
+<link rel="icon" href="../app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#152238;--mute:#53627a;--blue:#1f5fb0;--blue2:#eaf2fc;--line:#dbe3ee;--green:#1f7a4c;--yel:#ffd34d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#f5f8fc;color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.25;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 48px}
+.hero{background:linear-gradient(160deg,#c62f2f,#8f1d1d);color:#fff;padding:26px 22px 24px;position:relative;overflow:hidden}
+.hero .in{max-width:760px;margin:0 auto;position:relative}
+.hero .logo{display:inline-flex;align-items:center;gap:.1em;font-weight:900;font-size:22px;letter-spacing:-.03em;color:#fff;line-height:1}.hero .logo svg{width:1.15em;height:1.15em}
+.hero h1{font-size:32px;margin:14px 0 8px}
+.hero p{margin:0;opacity:.92;max-width:24em}
+.hero img{position:absolute;right:-8px;bottom:-26px;width:120px;height:auto}
+.cta{display:inline-block;margin-top:16px;background:#fff;color:#8f1d1d;text-decoration:none;border-radius:12px;padding:10px 18px;font-weight:700}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(245,248,252,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .in{max-width:760px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:500}
+section.st{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:18px}
+section.st>h2{font-size:24px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font:700 16px/32px "Noto Sans KR";text-align:center}
+.lead{margin:0 0 12px;color:var(--mute)}
+.steps{display:grid;gap:16px}
+.step{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.step figure{margin:0;text-align:center}.step figcaption{font-size:11px;color:var(--mute);margin-top:4px}
+.step img{width:100%;height:auto;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(21,34,56,.08);background:#fff}
+.step h3{font-size:19px;margin:4px 0 4px}
+.step p{margin:0 0 6px}
+.step ul{margin:4px 0 0;padding-left:18px}.step li{margin:3px 0}
+b.k{background:var(--blue2);color:var(--blue);border-radius:6px;padding:0 6px;font-weight:700;white-space:nowrap}
+.tip{background:#fffbea;border-left:4px solid var(--yel);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0 0;font-size:15px}
+.tip.ok{background:#e9f6ee;border-left-color:#2f8f5b}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.os div{background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.os h3{font-size:17px;margin-bottom:6px}.os ol{margin:0;padding-left:18px;font-size:15px}.os li{margin:3px 0}
+.faq details{border-top:1px solid var(--line);padding:12px 0}.faq details:first-of-type{border-top:0}
+.faq summary{font-weight:700;cursor:pointer;list-style-position:outside}
+.faq p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.ex{font-size:13px;color:var(--mute);text-align:center;margin:16px 0 0}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px}
+@media (max-width:560px){.step{grid-template-columns:118px 1fr;gap:12px}.os{grid-template-columns:1fr}.hero h1{font-size:28px}.hero img{width:96px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span>
+  <h1>책꼬지 사용 설명서</h1>
+  <p>제담이 어린이집 책을 폰으로 빌리고 반납해요. 앱을 깔 필요 없이 링크만 열면 돼요.</p>
+  <a class="cta" href="../app/">책꼬지 열기 →</a>
+  <img src="../app/img/jedami-ski.webp" alt="">
+</div></header>
+<nav class="toc" aria-label="목차"><div class="in">
+  <a href="#start">가족 신청</a><a href="#home">홈 화면</a><a href="#lend">빌리기</a><a href="#ret">반납</a><a href="#find">책 찾기</a><a href="#hist">지난 기록</a><a href="#fam">가족 로그인</a><a href="#a2hs">홈 화면에 추가</a><a href="#faq">자주 묻는 질문</a>
+</div></nav>
+<main class="wrap">
+
+<section class="st" id="start">
+  <h2><span class="n">1</span>처음 한 번: 가족 신청하기</h2>
+  <p class="lead">한 가족이 한 번만 하면 돼요. 엄마, 아빠, 조부모님은 같은 이름과 비밀번호를 같이 써요.</p>
+  <div class="steps">
+    <div class="step"><figure><a href="img/01-join.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/01-join.webp" alt="첫 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>첫 화면에서 [가족 신청하기]</h3><p>링크를 열면 이 화면이 나와요. 아래쪽 <b class="k">가족 신청하기</b>를 눌러요.</p></div></div>
+    <div class="step"><figure><a href="img/02-req.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/02-req.webp" alt="가족 신청 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>아이 이름과 비밀번호 6자리</h3>
+        <ul><li><b>아이 이름</b>을 적어요. 로그인할 때 이 이름을 써요.</li>
+        <li><b>비밀번호는 숫자 6자리</b>예요. 아이 생년월일 6자리(예: 210315)로 하면 잊지 않아요. 다른 숫자도 괜찮아요.</li></ul>
+        <p>같은 반에 이름이 같은 친구가 있으면 이름 뒤에 숫자를 붙여 주세요 (예: 김하나2).</p></div></div>
+    <div class="step"><figure><a href="img/03-wait.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/03-wait.webp" alt="신청 완료 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>선생님 승인을 기다려요</h3><p>신청은 다음 날 오전 중에 확인해요. 승인되면 이 화면이 저절로 홈으로 바뀌어요.</p>
+        <p>화면을 닫았다면, 다음에 첫 화면에서 <b>아이 이름</b>과 <b>비밀번호</b>를 넣고 <b class="k">로그인</b>을 누르면 돼요.</p></div></div>
+  </div>
+</section>
+
+<section class="st" id="home">
+  <h2><span class="n">2</span>홈 화면 둘러보기</h2>
+  <div class="steps">
+    <div class="step"><figure><a href="img/09-home.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/09-home.webp" alt="홈 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><ul>
+        <li><b class="k">대여</b> 책을 빌릴 때 눌러요.</li>
+        <li><b class="k">반납</b> 반납 책꽂이에 책을 꽂은 뒤 눌러요.</li>
+        <li><b>우리 어린이집 책 찾아보기</b> 어떤 책이 있는지, 지금 빌릴 수 있는지 봐요.</li>
+        <li><b>지금 빌린 책</b> 표지와 남은 기간(D-7)이 카드로 보여요. 기한이 지나면 빨간색으로 바뀌어요.</li>
+        <li>아래쪽에는 <b>지난 대여 기록</b>, <b>의견 보내기</b>, <b>책꼬지 소식</b>이 있어요.</li></ul>
+        <div class="tip">한 아이가 한 번에 <b>3권</b>까지, <b>1주일</b> 동안 빌려요. 3권 중 2권을 반납하면 2권을 새로 빌릴 수 있어요.</div></div></div>
+  </div>
+</section>
+
+<section class="st" id="lend">
+  <h2><span class="n">3</span>책 빌리기: 하원길에</h2>
+  <div class="steps">
+    <div class="step"><figure><a href="img/05-cam.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/05-cam.webp" alt="카메라 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>책등을 찍어요</h3><p>홈에서 <b class="k">대여</b>를 누르면 카메라가 켜져요. 고른 책의 <b>책등(옆면)</b> 제목이 보이게 세워 놓고 가운데 동그란 버튼을 눌러요.</p>
+        <ul><li>여러 권을 한 번에 찍어도 돼요. 겹치지 않게 나란히 놓아 주세요.</li>
+        <li>어두우면 💡 손전등 버튼을 켜요. (보이는 폰에서만)</li>
+        <li>찍기 어려우면 <b>제목으로 찾기</b>로 제목을 적어도 돼요.</li></ul>
+        <div class="tip ok">처음 빌릴 때 위치 허용을 물으면 <b>앱 사용 중에만 허용</b>을 골라 주세요. 어린이집 안인지만 확인하고, 어디에 계셨는지는 저장하지 않아요.</div></div></div>
+    <div class="step"><figure><a href="img/06-confirm.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/06-confirm.webp" alt="이 책이 맞나요 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>"이 책이 맞나요?"</h3><p>찍은 책을 <b>왼쪽 책부터</b> 하나씩 보여 줘요. 맞으면 <b class="k">맞아요</b>를 눌러요.</p>
+        <ul><li>다른 책이면 <b>다음 후보</b> 또는 <b>여기 없어요</b>를 눌러요. 제목만 확인하고 빌릴 수도 있어요.</li>
+        <li>전집 책은 낱권 표지 대신 <b>전집 대표 사진</b>이 나올 수 있어요.</li>
+        <li>노란 줄로 "아직 어린이집 도서 목록에는 없는 책이에요"가 나오면, 어린이집 책이 맞는지 다시 한번 확인하고 빌려 주세요.</li></ul></div></div>
+    <div class="step"><figure><a href="img/07-cart.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/07-cart.webp" alt="담은 책 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>[대여하기]</h3><p>담은 책이 아래에 모여요. 다 담았으면 <b class="k">대여하기</b>를 눌러요. 잘못 담은 책은 ✕로 빼요.</p></div></div>
+    <div class="step"><figure><a href="img/08-done.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/08-done.webp" alt="대여 완료 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>대여 완료!</h3><p>빌린 책과 반납 기한이 나와요. 홈의 '지금 빌린 책'에도 바로 보여요.</p></div></div>
+  </div>
+</section>
+
+<section class="st" id="ret">
+  <h2><span class="n">4</span>반납하기</h2>
+  <div class="steps">
+    <div class="step"><figure><a href="img/12-return.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/12-return.webp" alt="반납 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>반납 책꽂이에 꽂고 [반납]</h3><ol style="margin:0;padding-left:18px">
+        <li>어린이집 <b>반납 책꽂이</b>에 책을 꽂아요.</li>
+        <li>홈에서 <b class="k">반납</b>을 눌러요. 빌린 책이 모두 골라진 채로 나와요.</li>
+        <li>이번에 반납하지 않는 책은 카드를 눌러 빼요 (흐리게 바뀌어요).</li>
+        <li><b class="k">반납하기</b>를 눌러요.</li></ol></div></div>
+    <div class="step"><figure><a href="img/13-return-done.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/13-return-done.webp" alt="반납 완료 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><h3>반납 완료!</h3><p>선생님이 책꽂이에서 책을 확인하면 반납이 마무리돼요. 그 자리만큼 바로 새로 빌릴 수 있어요.</p></div></div>
+  </div>
+</section>
+
+<section class="st" id="find">
+  <h2><span class="n">5</span>책 찾아보기</h2>
+  <div class="steps">
+    <div class="step"><figure><a href="img/11-find.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/11-find.webp" alt="책 찾아보기 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><p>홈의 <b class="k">우리 어린이집 책 찾아보기</b>에서 제목, 지은이, 전집 이름으로 찾아요.</p>
+        <ul><li><b>있어요</b>: 지금 빌릴 수 있어요. 책장 위치를 알면 같이 보여요.</li>
+        <li><b>대여 중</b>: 다른 가족이 빌려 갔어요. 반납 예정일이 보여요.</li></ul>
+        <p>누가 빌렸는지는 보이지 않아요.</p></div></div>
+  </div>
+</section>
+
+<section class="st" id="hist">
+  <h2><span class="n">6</span>지난 대여 기록</h2>
+  <div class="steps">
+    <div class="step"><figure><a href="img/14-hist.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/14-hist.webp" alt="지난 대여 기록 화면" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><p>홈의 '지금 빌린 책' 아래 <b>지난 대여 기록 보기</b>를 누르면, 우리 아이가 빌린 책을 모두 볼 수 있어요.</p>
+        <p><b class="k">기록 내려받기</b>를 누르면 엑셀에서 열리는 파일로 저장하거나, 카톡 등으로 보낼 수 있어요.</p></div></div>
+  </div>
+</section>
+
+<section class="st" id="fam">
+  <h2><span class="n">7</span>우리 가족 로그인</h2>
+  <div class="steps">
+    <div class="step"><figure><a href="img/15-fam.webp" target="_blank" rel="noopener" aria-label="크게 보기"><img src="img/15-fam.webp" alt="우리 가족 로그인 상자" loading="lazy" width="600" height="1200"></a><figcaption>눌러서 크게</figcaption></figure>
+      <div><ul><li><b class="k">가족에게 알리기</b> 엄마·아빠·조부모님께 링크와 로그인 이름을 보내요. 비밀번호는 가족끼리 따로 알려 주세요.</li>
+        <li><b class="k">비밀번호 바꾸기</b> 지금 비밀번호를 넣고 새 숫자 6자리로 바꿔요. 바꾸면 가족에게도 알려 주세요.</li>
+        <li>비밀번호를 잊으면 첫 화면의 <b>비밀번호를 잊었어요</b>를 누르고, 담임 선생님께 말씀해 주세요. 새 비밀번호를 알려 드려요.</li></ul></div></div>
+  </div>
+</section>
+
+<section class="st" id="a2hs">
+  <h2><span class="n">8</span>홈 화면에 추가하기</h2>
+  <p class="lead">한 번 추가해 두면 다음부터 앱처럼 아이콘 하나로 열려요. 홈 화면의 <b>홈 화면에 추가하기</b> 버튼을 눌러도 방법을 알려 줘요.</p>
+  <div class="os">
+    <div><h3>아이폰 (Safari)</h3><ol>
+      <li>Safari 아래쪽 <b>공유 버튼</b>(네모에 위쪽 화살표)을 눌러요. 안 보이면 주소창 옆 <b>···</b> → <b>공유</b>.</li>
+      <li>목록을 올려서 <b>홈 화면에 추가</b>를 눌러요.</li>
+      <li>오른쪽 위 <b>추가</b>를 누르면 끝이에요.</li></ol></div>
+    <div><h3>갤럭시 (크롬·삼성 인터넷)</h3><ol>
+      <li>오른쪽 위(삼성 인터넷은 아래) <b>⋮</b> 또는 <b>≡</b> 메뉴를 눌러요.</li>
+      <li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 눌러요.</li>
+      <li><b>추가</b>를 누르면 끝이에요.</li></ol></div>
+  </div>
+  <div class="tip">카카오톡 안에서는 홈 화면 추가가 안 돼요. 링크를 카톡에서 열었다면 <b>⋮</b>(아이폰은 <b>공유</b>) → <b>다른 브라우저로 열기</b>로 크롬·Safari에서 연 뒤 추가해 주세요. 카메라와 로그인 유지도 더 잘 돼요.</div>
+</section>
+
+<section class="st faq" id="faq">
+  <h2 style="margin-bottom:6px">자주 묻는 질문</h2>
+  <details><summary>위치 허용을 꼭 해야 하나요?</summary><p>빌릴 때와 반납할 때 어린이집 안인지 확인하는 데만 써요. 좌표는 저장하지 않고, 어린이집에서 떨어진 거리만 남겨요. 허용하지 않아도 빌리고 반납할 수는 있지만, 선생님이 한 번 더 확인하게 돼요.</p></details>
+  <details><summary>책을 못 알아봐요</summary><p>책등 제목이 잘 보이게, 반사되지 않게 찍어 주세요. 그래도 안 되면 <b>제목으로 찾기</b>로 제목을 적으면 돼요. 틀린 책이 나왔다면 <b>의견 보내기</b>로 제목을 알려 주세요.</p></details>
+  <details><summary>4권 이상 빌릴 수 있나요?</summary><p>한 아이가 한 번에 3권까지예요. 빌린 책을 반납하면 그만큼 다시 빌릴 수 있어요. 1주일이 지난 책은 반납할 때까지 그 자리를 차지해요.</p></details>
+  <details><summary>책을 잃어버렸어요</summary><p>담임 선생님께 말씀해 주세요. 선생님이 '분실 처리'를 하면 그 자리만큼 다시 빌릴 수 있어요.</p></details>
+  <details><summary>졸업이나 퇴소하면 어떻게 되나요?</summary><p>그날부터 대여와 반납은 쉬고, 한 달 동안 로그인해서 <b>지난 대여 기록</b>을 보고 내려받을 수 있어요. 한 달이 지나면 기록은 지워져요.</p></details>
+  <details><summary>다른 가족에게 우리 기록이 보이나요?</summary><p>아니요. 책 찾기에는 '있어요 / 대여 중'만 보이고, 누가 빌렸는지는 선생님만 볼 수 있어요.</p></details>
+  <details><summary>불편한 점이 있어요</summary><p>홈 아래쪽 <b>의견 보내기</b>로 한 줄만 남겨 주세요. 하나씩 읽고 고쳐 나갈게요. 바뀐 것과 바뀔 것은 <b>책꼬지 소식</b>에서 볼 수 있어요.</p></details>
+</section>
+
+<p class="ex">설명서의 화면은 예시예요. 이름과 책 표지는 실제와 달라요.</p>
+<footer>책꼬지 · 제담이 어린이집 도서 대여<br>궁금한 점은 담임 선생님께 물어봐 주세요</footer>
+</main>
+</body>
+</html>
