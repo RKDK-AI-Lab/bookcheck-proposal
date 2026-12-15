@@ -921,7 +921,7 @@ dlg.oncancel=dlg2.oncancel=e=>e.preventDefault();
 /* ----- 대여 저장 ----- */
 $('#camDone').onclick=async()=>{
   if(!cart.length)return;$('#camDone').disabled=true;say('기록하는 중…');
-  const g=lendPos?await Promise.race([lendPos,new Promise(r=>setTimeout(()=>r(null),3000))]):null;lendPos=null;
+  const g=lendPos?await Promise.race([lendPos,new Promise(r=>setTimeout(()=>r(null),1200))]):null;lendPos=null;
   try{const r=await api('lend',{token,books:cart.map(({shot,color,...b})=>b),...(g||{})});store.del('bc-loans');closeCam();show('done');
     $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneNote').hidden=false;$('#doneNote').textContent=r.due?`반납 기한: ${r.due.slice(5).replace('-','월 ')}일까지`:'';$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
     if(navigator.vibrate)navigator.vibrate(80)}
