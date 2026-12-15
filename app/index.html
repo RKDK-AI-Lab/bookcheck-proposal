@@ -343,7 +343,7 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
   <div class="top"><span class="logo" role="img" aria-label="책꼬지"><svg viewBox="0 0 100 100"  aria-hidden="true"><path d="M50 2 Q52 12 55 24 H45 Q48 12 50 2 Z" fill="#c8915a"/><rect x="45" y="76" width="10" height="22" rx="5" fill="#a86f3c"/><rect x="16" y="22" width="70" height="17" rx="4" fill="#e5484d"/><path d="M20 22H27V39H20A4 4 0 0 1 16 35V26A4 4 0 0 1 20 22Z" fill="#b8323a"/><rect x="66" y="25" width="17" height="11" rx="2" fill="#ffffff"/><path d="M68 28.5H81M68 32.5H81" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="10" y="41" width="70" height="17" rx="4" fill="#2f7fd8"/><path d="M14 41H21V58H14A4 4 0 0 1 10 54V45A4 4 0 0 1 14 41Z" fill="#1f5fb0"/><rect x="60" y="44" width="17" height="11" rx="2" fill="#ffffff"/><path d="M62 47.5H75M62 51.5H75" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/><rect x="18" y="60" width="70" height="17" rx="4" fill="#4cbf5a"/><path d="M22 60H29V77H22A4 4 0 0 1 18 73V64A4 4 0 0 1 22 60Z" fill="#2f9445"/><rect x="68" y="63" width="17" height="11" rx="2" fill="#ffffff"/><path d="M70 66.5H83M70 70.5H83" stroke="#b9c3cf" stroke-width="1.6" stroke-linecap="round"/></svg><span aria-hidden="true">책꼬지</span></span><button class="bk" id="histBack" aria-label="뒤로 가기">‹ 뒤로</button></div>
   <h1 class="ttl">지난 대여 기록</h1>
   <p class="sub" id="histSub"></p>
-  <button class="btn ghost" id="histDl">기록 내려받기 (엑셀에서 열려요)</button>
+  <div class="two"><button class="btn" id="histImg">사진으로 저장</button><button class="btn ghost" id="histDl">엑셀 파일로 받기</button></div>
   <ul class="hlist" id="histList"><li>불러오는 중…</li></ul>
 </section>
 
@@ -440,7 +440,7 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwzB_nr0EVv2b26Jh3CF6X2dWdnPIPZxwO44igEpTa3Yrd_Ky01YEWG0hhKDYaJEIwH/exec';
-const VER='v0.36';
+const VER='v0.37';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -565,11 +565,46 @@ async function openHist(){show('hist');$('#histList').innerHTML='<li>불러오�
       li.append(Object.assign(document.createElement('b'),{textContent:x.title}),Object.assign(document.createElement('small'),{textContent:`${x.since.slice(2).replace(/-/g,'.')} 빌림${x.back?' → '+x.back.slice(2).replace(/-/g,'.')+' 반납':''}`}),Object.assign(document.createElement('span'),{className:'hst '+(x.state==='대여 중'?'on':x.state==='분실'?'lost':''),textContent:x.state}));return li}):[Object.assign(document.createElement('li'),{textContent:'아직 기록이 없어요.'})]))}
   catch(e){$('#histList').innerHTML='';$('#histList').append(Object.assign(document.createElement('li'),{textContent:e.message}))}}
 $('#goHist').onclick=openHist;$('#roHist').onclick=openHist;$('#histBack').onclick=()=>goHome();
-$('#histDl').onclick=async()=>{if(!histData)return;const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
-  const csv='﻿'+[['제목','빌린 날','반납한 날','상태'],...histData.list.map(x=>[x.title,x.since,x.back,x.state])].map(r=>r.map(q).join(',')).join('\r\n');
-  const name=`책꼬지_대여기록_${histData.kid.name}.csv`,blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-  try{const f=new File([blob],name,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'책꼬지 대여 기록'});return}}catch(e){if(e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+/* 파일 저장: 폰이면 공유 창(카톡·갤러리·파일), 안 되면 내려받기 */
+async function saveFile(blob,name,title){
+  try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return}}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+/* 진짜 엑셀(.xlsx) 만들기: 압축 없이 묶는 작은 zip */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=n=>[n&255,n>>8&255],u32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
+  for(const [name,text] of files){const nb=enc.encode(name),db=enc.encode(text),c=crc32(db);
+    const h=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0)]);
+    parts.push(h,nb,db);cen.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(db.length),...u32(db.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=h.length+nb.length+db.length}
+  const cs=cen.reduce((s,x)=>s+x.length,0);
+  return new Blob([...parts,...cen,new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(rows){const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const col=i=>String.fromCharCode(65+i);
+  const data=rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>`<c r="${col(ci)}${ri+1}" t="inlineStr"${ri===0?' s="1"':''}><is><t>${x(v)}</t></is></c>`).join('')+'</row>').join('');
+  return zip([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="대여 기록" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ['xl/worksheets/sheet1.xml','<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="34" customWidth="1"/><col min="2" max="4" width="13" customWidth="1"/></cols><sheetData>'+data+'</sheetData></worksheet>']])}
+$('#histDl').onclick=()=>{if(!histData)return;
+  saveFile(xlsx([['제목','빌린 날','반납한 날','상태'],...histData.list.map(x=>[x.title,x.since,x.back,x.state])]),`책꼬지_대여기록_${histData.kid.name}.xlsx`,'책꼬지 대여 기록')};
+/* 사진으로 저장: 목록을 한 장 그림으로 그려 갤러리에 저장하거나 카톡으로 보내요 */
+$('#histImg').onclick=()=>{if(!histData)return;const L=histData.list,W=1080,rowH=136,top=250,H=top+Math.max(1,L.length)*rowH+110;
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  g.fillStyle='#f5f8fc';g.fillRect(0,0,W,H);g.fillStyle='#c62f2f';g.fillRect(0,0,W,190);
+  g.fillStyle='#fff';g.font=`700 58px ${F}`;g.fillText('책꼬지 대여 기록',60,98);
+  g.font=`400 34px ${F}`;g.fillText(`${histData.kid.cls?histData.kid.cls+' ':''}${histData.kid.name} 가족 · 모두 ${L.length}권`,60,152);
+  const fit=(t,w)=>{if(g.measureText(t).width<=w)return t;while(t.length&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  L.forEach((x,i)=>{const bt=top-40+i*rowH;g.fillStyle='#fff';g.strokeStyle='#dbe3ee';g.lineWidth=2;g.beginPath();g.roundRect?g.roundRect(40,bt,W-80,rowH-16,22):g.rect(40,bt,W-80,rowH-16);g.fill();g.stroke();
+    g.fillStyle='#152238';g.font=`700 38px ${F}`;g.fillText(fit(x.title,700),76,bt+52);
+    g.fillStyle='#53627a';g.font=`400 28px ${F}`;g.fillText(`${x.since.replace(/-/g,'.')} 빌림${x.back?'  →  '+x.back.replace(/-/g,'.')+' 반납':''}`,76,bt+96);
+    g.fillStyle=x.state==='대여 중'?'#1f7a4c':x.state==='분실'?'#c62f2f':'#53627a';g.font=`700 30px ${F}`;const tw=g.measureText(x.state).width;g.fillText(x.state,W-80-tw-20,bt+74)});
+  g.fillStyle='#8a97ab';g.font=`400 26px ${F}`;g.fillText('제담이 어린이집 · 책꼬지',60,H-46);
+  c.toBlob(b=>saveFile(b,`책꼬지_대여기록_${histData.kid.name}.png`,'책꼬지 대여 기록'),'image/png')};
 
 /* 책꼬지 소식: 바뀐 것은 위에, 바뀔 것은 아래에 한 줄씩 더하면 돼요 */
 const NEWS={done:[
