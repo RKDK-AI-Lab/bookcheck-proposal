@@ -178,8 +178,14 @@ let pin='',data={kids:[],classes:[],stats:{},teachers:[]},C={},who=store.get('bc
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 
+/* 서버 미리 깨우기 (장부는 안 건드려요): 열 때, 돌아올 때, 화면을 만질 때, 켜 둔 동안 3분마다 */
+let lastSrv=0;
+function warm(gap=180000){if(demo||navigator.onLine===false)return;const n=Date.now();if(n-lastSrv<gap)return;lastSrv=n;fetch(API_URL,{mode:'no-cors',cache:'no-store'}).catch(()=>{})}
+warm(0);document.addEventListener('visibilitychange',()=>{if(!document.hidden)warm(60000)});addEventListener('pageshow',()=>warm(60000));addEventListener('online',()=>warm(0));
+document.addEventListener('pointerdown',()=>warm(),{capture:true,passive:true});setInterval(()=>{if(!document.hidden)warm()},180000);
+
 async function api(action,body={}){
-  if(demo)return fake(action,body);
+  if(demo)return fake(action,body);lastSrv=Date.now();
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
   try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,pin,who,...body}),signal:ctl.signal});
     const j=await r.json();if(!j.ok)throw new Error(j.error||'서버 오류');return j}

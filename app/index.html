@@ -17,6 +17,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"></noscript>
 <style>
 html{color-scheme:only light}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:8px auto 0;max-width:320px}.prog i{display:block;height:100%;width:0;background:var(--blue);border-radius:3px}.prog.run i{width:92%;transition:width 5s cubic-bezier(.15,.7,.3,1)}.prog.end i{width:100%;transition:width .2s}
 :root{--blue:#1f5fb0;--blue2:#eaf2fc;--ink:#152238;--mute:#53627a;--line:#dbe3ee;--red:#d23a3a;--gold:#d99a00;--ok:#17734f}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#f5f8fc;color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -448,7 +449,7 @@ ul.cards{list-style:none;margin:0;padding:0;display:grid}
 {
 /* ===== 설정: Apps Script 웹 앱 주소를 여기에 넣어요. 비워 두면 체험(데모) 모드로 돌아가요. ===== */
 const API_URL='https://script.google.com/macros/s/AKfycbwzB_nr0EVv2b26Jh3CF6X2dWdnPIPZxwO44igEpTa3Yrd_Ky01YEWG0hhKDYaJEIwH/exec';
-const VER='v0.38';
+const VER='v0.39';
 
 const $=s=>document.querySelector(s);
 /* 로딩 화면은 처음 열 때 적어도 1.2초 보여 줘요 */
@@ -467,9 +468,24 @@ const demo=!API_URL;
 if(demo){const d=document.createElement('div');d.className='demo';d.textContent='체험 모드 · 서버 연결 전이라 기록은 저장되지 않아요';document.body.appendChild(d)}
 $('#ver').textContent=VER;
 
+
+/* ----- 서버 미리 깨우기: 구글 서버가 잠들어 있으면 첫 요청에 1~2초가 더 걸려요.
+   앱을 열 때, 돌아올 때, 화면을 만질 때, 켜 둔 동안 3분마다 가볍게 인사해서 깨워 둬요 (장부는 안 건드려요) ----- */
+let lastSrv=0;
+function warm(gap=180000){if(demo||navigator.onLine===false)return;const n=Date.now();if(n-lastSrv<gap)return;lastSrv=n;fetch(API_URL,{mode:'no-cors',cache:'no-store'}).catch(()=>{})}
+warm(0);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)warm(60000)});
+addEventListener('pageshow',()=>warm(60000));addEventListener('online',()=>warm(0));
+document.addEventListener('pointerdown',()=>warm(),{capture:true,passive:true});
+setInterval(()=>{if(!document.hidden)warm()},180000);
+/* 저장하는 동안 진행 막대 + 단계 안내 */
+function progBar(after,on){let b=after.nextElementSibling;if(!b||!b.classList.contains('prog')){b=document.createElement('div');b.className='prog';b.innerHTML='<i></i>';after.after(b)}
+  if(on){b.hidden=false;b.classList.remove('run','end');void b.offsetWidth;b.classList.add('run')}else{b.classList.add('end');setTimeout(()=>{b.hidden=true;b.classList.remove('run','end')},250)}}
+
 /* ----- 서버 호출 ----- */
 async function api(action,data,ms=60000,ext){
   if(demo)return fake(action,data);
+  lastSrv=Date.now();
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);if(ext)ext.abort=()=>ctl.abort();
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...data}),signal:ctl.signal});
@@ -777,7 +793,8 @@ let lastBg=0;document.addEventListener('visibilitychange',()=>{if(document.hidde
 $('#goLend').onclick=()=>{if(left<=0){$('#leftMsg').scrollIntoView({block:'center'});alert('한 번에 3권까지 빌릴 수 있어요. 빌린 책을 반납하면 다시 빌릴 수 있어요.');return}openCam()};
 
 /* ----- 반납 (GPS로 어린이집인지만 확인) ----- */
-$('#goRet').onclick=()=>{if(!lastLoans.length)return;show('ret');$('#retErr').textContent='';
+let retPos=null; // 반납 화면을 열 때부터 위치를 미리 잡아요
+$('#goRet').onclick=()=>{if(!lastLoans.length)return;show('ret');$('#retErr').textContent='';retPos=where();warm(30000);
   const ul=$('#retList');ul.classList.add('cards');
   ul.replaceChildren(...lastLoans.map(l=>{const li=loanCard(l),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;cb.value=l.loanId;cb.setAttribute('aria-label',l.title+' 반납');
     li.classList.add('sel');li.prepend(cb);const sync=()=>li.classList.toggle('sel',cb.checked);cb.onchange=sync;li.onclick=e=>{if(e.target!==cb){cb.checked=!cb.checked;sync()}};return li}))};
@@ -786,13 +803,14 @@ const where=()=>new Promise(res=>{if(!navigator.geolocation)return res(null);
   navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),()=>res(null),{enableHighAccuracy:true,timeout:10000,maximumAge:30000})});
 $('#retGo').onclick=()=>busyBtn($('#retGo'),async()=>{const ids=[...$('#retList').querySelectorAll('input:checked')].map(x=>x.value);$('#retErr').textContent='';
   if(!ids.length){$('#retErr').textContent='반납할 책을 골라 주세요.';return}
-  $('#retGo').textContent='위치 확인 중…';const g=await where();$('#retGo').textContent='기록하는 중…';
-  try{const r=await api('giveBack',{token,loanIds:ids,...(g||{})});store.del('bc-loans');show('done');$('#doneMsg').textContent=`${r.returned.length}권 반납 완료!`;
+  $('#retGo').textContent='위치 확인 중…';progBar($('#retGo'),true);const g=await Promise.race([retPos||where(),new Promise(r=>setTimeout(()=>r(null),2500))]);retPos=null;
+  $('#retGo').textContent=`장부에 적는 중… (${ids.length}권)`;const t2=setTimeout(()=>{$('#retGo').textContent='거의 다 됐어요…'},2500);
+  try{const r=await api('giveBack',{token,loanIds:ids,...(g||{})});clearTimeout(t2);store.del('bc-loans');show('done');$('#doneMsg').textContent=`${r.returned.length}권 반납 완료!`;
     $('#doneList').replaceChildren(...r.returned.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
     const n=$('#doneNote');n.hidden=r.check==='어린이집';n.textContent=g?'어린이집 위치에서 조금 멀게 잡혀서, 선생님이 반납 책꽂이를 한 번 더 확인할 거예요.':'위치를 확인하지 못해서, 선생님이 반납 책꽂이를 한 번 더 확인할 거예요.';
     if(navigator.vibrate)navigator.vibrate(80)}
-  catch(e){$('#retErr').textContent='반납하지 못했어요: '+e.message}
-  finally{$('#retGo').textContent='반납하기'}});
+  catch(e){clearTimeout(t2);$('#retErr').textContent='반납하지 못했어요: '+e.message}
+  finally{progBar($('#retGo'),false);$('#retGo').textContent='반납하기'}});
 
 /* ----- 카메라 (버튼으로만 찍어요) ----- */
 const v=$('#v'),st=$('#status'),dlg=$('#dlg'),dlg2=$('#dlg2');
@@ -835,7 +853,7 @@ $('#reset').onclick=()=>{if(cart.length&&confirm('담은 책을 모두 비울까
 
 let lendPos=null; // 대여할 때도 어린이집인지 위치로 확인해요 (카메라 쓰는 동안 미리 잡아요, 좌표는 저장 안 해요)
 async function openCam(){
-  lendPos=null;cart=[];refreshCart();show('cam');say('카메라를 켜는 중…');$('#manual').hidden=true;
+  lendPos=null;cart=[];refreshCart();show('cam');warm(30000);say('카메라를 켜는 중…');$('#manual').hidden=true;
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('이 브라우저는 카메라를 쓸 수 없어요. [제목으로 찾기]를 써 주세요.');return}
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}},audio:false});
     v.srcObject=stream;await v.play();setupTorch();if(!lendPos)lendPos=where();say('책 제목이 바로 보이게, 겹치지 않게 놓고 찍어 주세요. 여러 권을 한 번에 찍어도 돼요.')}
@@ -920,12 +938,13 @@ dlg.oncancel=dlg2.oncancel=e=>e.preventDefault();
 
 /* ----- 대여 저장 ----- */
 $('#camDone').onclick=async()=>{
-  if(!cart.length)return;$('#camDone').disabled=true;say('기록하는 중…');
+  if(!cart.length)return;$('#camDone').disabled=true;say('위치 확인 중…');progBar(st,true);
   const g=lendPos?await Promise.race([lendPos,new Promise(r=>setTimeout(()=>r(null),1200))]):null;lendPos=null;
-  try{const r=await api('lend',{token,books:cart.map(({shot,color,...b})=>b),...(g||{})});store.del('bc-loans');closeCam();show('done');
+  say(`장부에 적는 중… (${cart.length}권)`);const t2=setTimeout(()=>say('거의 다 됐어요…'),2500);
+  try{const r=await api('lend',{token,books:cart.map(({shot,color,...b})=>b),...(g||{})});clearTimeout(t2);progBar(st,false);store.del('bc-loans');closeCam();show('done');
     $('#doneMsg').textContent=`${r.saved.length}권 대여 완료!`;$('#doneNote').hidden=false;$('#doneNote').textContent=r.due?`반납 기한: ${r.due.slice(5).replace('-','월 ')}일까지`:'';$('#doneList').replaceChildren(...r.saved.map(t=>Object.assign(document.createElement('li'),{textContent:t})));
     if(navigator.vibrate)navigator.vibrate(80)}
-  catch(e){say('⚠ 저장하지 못했어요: '+e.message);$('#camDone').disabled=false}
+  catch(e){clearTimeout(t2);progBar(st,false);say('⚠ 저장하지 못했어요: '+e.message);$('#camDone').disabled=false}
 };
 $('#doneHome').onclick=()=>goHome();
 
